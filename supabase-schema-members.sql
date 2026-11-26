@@ -167,6 +167,14 @@ create table if not exists public.member_profiles (
 create index if not exists member_profiles_supervisor_idx on public.member_profiles (supervisor_id);
 create index if not exists member_profiles_rank_idx on public.member_profiles (rank_code);
 
+-- ⚠️ 舊版建表時 rank_code 的 default 是 'REP'，而 `create table if not exists` 不會更新
+--    既有資料表的 DEFAULT；偏偏第 1 節會把職級 REP 改名成 AG、檔尾再刪掉沒人用的 REP，
+--    於是新帳號 insert 時拿到 rank_code='REP' → 違反 member_profiles_rank_code_fkey（23503），
+--    整筆建立帳號交易 rollback，Dashboard 只會顯示
+--    「Failed to create user: Database error creating new user」（實際錯誤在 Logs → source=auth）。
+--    這裡每次執行都校正一次，確保舊專案也被修好。
+alter table public.member_profiles alter column rank_code set default 'AG';
+
 comment on table public.member_profiles is
   '宸功人士名單／組織圖用的公開資料；刻意與 public.profiles 分開，避免 email 與 is_admin 外洩。';
 
@@ -191,6 +199,13 @@ begin
   values (new.id)
   on conflict (user_id) do nothing;
   return new;
+exception
+  when others then
+    -- 名單那一列補得回來（重跑本檔或檔尾回填 SQL），但帳號建不出來會擋住新人上線，
+    -- 因此這裡只留 warning（會進 Postgres log）並放行，不讓 auth.users 的 insert 失敗。
+    -- 例：舊版 rank_code default='REP' 造成的 FK 失敗就是這樣被擋下的。
+    raise warning 'create_member_profile 失敗（user_id=%）：%', new.id, sqlerrm;
+    return new;
 end;
 $$;
 

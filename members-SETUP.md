@@ -49,13 +49,15 @@
 |------|------|
 | `public.member_ranks` | 職級對照（由低到高）：`AG` 專員、`AS` 業務主任、`SAS` 業務襄理、`UM` 區經理、`AM` 處經理。`sort_order` 最大者＝最高職級（目前 `AM`），組織圖以它為根節點。舊版代碼會自動遷移（`REP → AG`、`CM → AM`） |
 | `public.member_profiles` | 每人一列（1:1 對 `auth.users`）：職級、主管、照片路徑、簡介、社群連結 |
-| `trg_auth_user_create_member` | 新帳號自動建立 `member_profiles`（預設 `AG`、無主管） |
+| `trg_auth_user_create_member` | 新帳號自動建立 `member_profiles`（預設 `AG`、無主管）；若寫入失敗只留 `warning`（Postgres log）並放行，**不會擋住帳號建立** |
 | `trg_member_profiles_no_cycle` | 組織圖防迴圈（往上追最多 32 層） |
 | `trg_member_profiles_protect` | 本人可改自己的職級／主管，但**最高職級只有管理員能設定**；不能改 `user_id`（service_role 與 SQL Editor 不受限） |
 | `public.get_member_directory()` | 組織圖的唯讀來源（只回顯示欄位） |
 | Storage bucket `avatars` | 頭像（public 讀取、本人可寫、單檔 2MB、JPEG／PNG／WebP） |
 
 腳本結尾會把既有 `profiles` 回填成 `member_profiles`，所以**不用手動一筆一筆新增**。
+腳本同時會把 `member_profiles.rank_code` 的 DEFAULT 校正回 `'AG'`（舊版建表留下 `'REP'`，
+在職級改名後會讓**新增帳號整個失敗**，詳見 Q13）。
 
 ### `supabase-schema-member-wishes.sql` 會建立
 
@@ -199,3 +201,40 @@ Storage → `avatars` → `<你的 uid>/avatar.jpg` 是否存在。
 **Q12. 可以分「通訊處」嗎？**
 → 目前沒有單位欄位，組織圖與時間軸都是**全體同仁**。若未來要分單位，
 建議在 `member_profiles` 增加 `unit_code`，再於 RPC 加過濾條件。
+
+**Q13. Dashboard → Authentication → Users → Add user 出現「Failed to create user: Database error creating new user」**
+
+→ 這是 Supabase Auth 的**泛用錯誤**：`auth.users` 的 INSERT 被 Postgres 拒絕，整筆交易 rollback，
+所以帳號其實**沒被建立**。真正的 Postgres 錯誤只會出現在 Dashboard → **Logs**（篩 `source = auth`，
+或看 Postgres logs），Auth API 不會回給前端。
+
+本專案在 `auth.users` 上有兩支 AFTER INSERT trigger，任何一支失敗都會造成這個症狀：
+
+| Trigger | 函式 | 寫入 |
+|---|---|---|
+| `on_auth_user_created` | `public.handle_new_user()` | `public.profiles` |
+| `trg_auth_user_create_member` | `private.create_member_profile()` | `public.member_profiles` |
+
+**最常見的實際原因（本站真的發生過）**：舊版建表時 `member_profiles.rank_code` 的 DEFAULT 是 `'REP'`，
+但職級已改名為 `AG` 並移除 `REP`；`create table if not exists` 不會更新既有 DEFAULT，於是每個新帳號
+insert 時都拿到 `'REP'` → `23503 violates foreign key constraint "member_profiles_rank_code_fkey"`。
+
+修法（在 SQL Editor 執行，或直接整份重跑 `supabase-schema-members.sql`）：
+
+```sql
+alter table public.member_profiles alter column rank_code set default 'AG';
+```
+
+接著重新檢查有沒有漏掉的資料列（應該都是 0）：
+
+```sql
+select
+  (select count(*) from auth.users u
+     left join public.profiles p on p.id = u.id where p.id is null) as users_without_profile,
+  (select count(*) from public.profiles p
+     left join public.member_profiles mp on mp.user_id = p.id where mp.user_id is null) as profiles_without_member;
+```
+
+> 不確定是不是這個原因時，可在 SQL Editor 用「會 rollback 的探針」重現：`begin;` → insert 一筆
+> `auth.users`（email 用 `probe-delete-me@example.com`）→ 看錯誤 → `rollback;`。
+> 錯誤訊息會直接指出是哪個 constraint / 哪支 trigger。切記一定要 `rollback`，否則會多一個測試帳號。

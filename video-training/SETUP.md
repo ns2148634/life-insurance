@@ -103,6 +103,7 @@ Supabase 專案：`dwesqvutdlvnmajxdcpn`
 | 業務員登入後被導回登入頁 | Session 遺失（例如瀏覽器隱私模式、或 `config.js` 的 URL / anon key 有誤）。 |
 | `accounts.html` 改姓名出現 `new row violates row-level security policy` | 少了 `admin update any profile` policy，重跑一次 `supabase-schema.sql`。 |
 | `accounts.html` 帳號數量比 Authentication → Users 少 | 該帳號沒有對應的 `profiles` 資料列；重跑 `supabase-schema.sql` 第 9 節補齊。 |
+| Dashboard 新增帳號出現 `Failed to create user: Database error creating new user` | `auth.users` 的 AFTER INSERT trigger 寫 `public.*` 時失敗，整筆交易 rollback（帳號**沒建成**）。實際 Postgres 錯誤只在 Logs → `source = auth`。本站最常見是舊版 `member_profiles.rank_code` 的 DEFAULT 仍為 `'REP'`（職級已改名 `AG`）：執行 `alter table public.member_profiles alter column rank_code set default 'AG';`（或整份重跑 `supabase-schema-members.sql`）後重試。詳見 `members-SETUP.md` Q13。 |
 | 首頁登入成功但沒有出現「帳號管理」連結 | `public.profiles.is_admin` 為 false。執行 `update public.profiles set is_admin = true where id = '<你的 user id>';` |
 | **影片進度條會動，但 `watch_progress` 一直是空的**、重新進入影片從 0 開始 | 寫入被 DB 擋掉，而舊版前端把錯誤吞掉了（所以只看到「有進度、沒存下來」）。開 DevTools → Console 看 `[watch_progress] 儲存失敗: ...`：<br>`42P10` = 表少了 `(user_id, video_id)` 主鍵（`upsert` 的 `onConflict` 對不上）<br>`42501` = RLS policy 不存在或權限不足<br>執行 `supabase-watch-progress-fix.sql`（整份貼上 Run，可重複執行）即可修好。 |
 | Watch 頁右上角顯示「進度儲存失敗：…」 | 這是**刻意保留**的提示（2026-10 修訂：不再靜默失敗）。錯誤碼對照同上，跑一次 `supabase-watch-progress-fix.sql` 後重新整理即可。 |
