@@ -229,7 +229,7 @@
   var HTML_ASSETS =
     '<section class="fcard">' +
     '<header class="fc-head">' +
-    '<div><h3 class="fc-title">01 · 預估資產總額</h3>' +
+    '<div><h3 class="fc-title">① 預估資產總額</h3>' +
     '<p class="fc-hint">不動產公告現值 ＋ 股票 ＋ 現金</p></div>' +
     '<span class="fc-badge" id="tx-assetsBadge">6,000 萬</span>' +
     '</header>' +
@@ -256,7 +256,7 @@
   var HTML_DED =
     '<section class="fcard">' +
     '<header class="fc-head">' +
-    '<div><h3 class="fc-title">02 · 免稅與扣除額</h3>' +
+    '<div><h3 class="fc-title">② 免稅與扣除額</h3>' +
     '<p class="fc-hint">依現行遺產稅制估算，可快速勾選</p></div>' +
     '<span class="fc-badge fc-badge-dim" id="tx-dedBadge">1,471 萬</span>' +
     '</header>' +
@@ -290,7 +290,7 @@
   var HTML_INS =
     '<section class="fcard">' +
     '<header class="fc-head">' +
-    '<div><h3 class="fc-title">03 · 人壽保險預留金額</h3>' +
+    '<div><h3 class="fc-title">③ 人壽保險預留金額</h3>' +
     '<p class="fc-hint">指定受益人之身故保險金</p></div>' +
     '<span class="fc-badge" id="tx-insBadge">300 萬</span>' +
     '</header>' +
@@ -496,7 +496,7 @@
       if (dedCard) {
         var synced = document.createElement('p');
         synced.className = 'calc-sync-note';
-        synced.textContent = '※ 配偶、子女、父母人數由上方「01 指定分配」同步；如需調整請回上一步。';
+        synced.textContent = '※ 配偶、子女、父母人數由上方 A2「給多少」同步；如需調整請回上一步。';
         dedCard.appendChild(synced);
       }
     }

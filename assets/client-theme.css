@@ -1536,6 +1536,65 @@
     }
   }
 
+
+  /* ---------- 傳承六問：淺色主題 ---------- */
+  html[data-cg-theme="light"] .sl-item {
+    background: var(--cg-surface);
+    border-color: var(--cg-gold-line);
+    box-shadow: var(--cg-shadow-sm);
+  }
+
+  html[data-cg-theme="light"] .sl-main b {
+    color: var(--cg-ink);
+  }
+
+  html[data-cg-theme="light"] .sl-main em {
+    color: var(--cg-hint);
+    font-size: 13px;
+  }
+
+  html[data-cg-theme="light"] .sg-title {
+    color: var(--cg-ink);
+  }
+
+  html[data-cg-theme="light"] .sg-lead {
+    color: var(--cg-hint);
+    font-size: 14px;
+  }
+
+  html[data-cg-theme="light"] .sg-count {
+    color: var(--cg-hint);
+    border-color: var(--cg-gold-line);
+    font-size: 12.5px;
+  }
+
+  html[data-cg-theme="light"] .step-ask {
+    font-size: 15px;
+  }
+
+  html[data-cg-theme="light"] .sf-node {
+    font-size: 13.5px;
+  }
+
+  html[data-cg-theme="light"] .step-quote {
+    font-size: 15px;
+  }
+
+  html[data-cg-theme="light"] .step-cta {
+    background: var(--cg-brand);
+    border-color: var(--cg-brand);
+    color: #fff;
+    font-size: 14px;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+
+  html[data-cg-theme="light"] .step-cta:hover,
+  html[data-cg-theme="light"] .step-cta:focus-visible {
+    background: var(--cg-brand-dark);
+    border-color: var(--cg-brand-dark);
+  }
+
 }
 
 @media print {

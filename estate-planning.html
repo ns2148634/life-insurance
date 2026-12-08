@@ -13,7 +13,7 @@
 <script src="./assets/client-theme.js"></script>
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="./icon-192.png">
-<title>資產傳承三步驟｜宸功保險</title>
+<title>資產傳承：二大重點 × 六問｜宸功保險</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
@@ -76,7 +76,7 @@ main{max-width:1180px;margin:0 auto;padding:8px 32px 64px;}
   background:var(--amber-dim);font-weight:600;}
 .s-title{font-family:'Noto Serif TC',serif;font-size:clamp(21px,2.5vw,27px);font-weight:700;letter-spacing:.5px;}
 .s-sub{font-size:13.5px;color:var(--hint);margin-top:7px;line-height:1.8;}
-/* ---------- A. 三步驟手風琴 ---------- */
+/* ---------- A. 二大重點 × 六問手風琴 ---------- */
 .step{position:relative;background:var(--ink-card);border:1px solid var(--border);border-radius:var(--rl);
   overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;}
 .step::before{content:'';position:absolute;left:22px;right:22px;top:0;height:2px;
@@ -122,6 +122,47 @@ main{max-width:1180px;margin:0 auto;padding:8px 32px 64px;}
 .steps-order{margin-top:20px;font-size:13px;line-height:1.9;color:var(--hint);
   border-left:2px solid var(--amber-line);padding-left:14px;}
 .steps-order b{color:var(--amber-lt);}
+
+/* ---------- A2. 二大重點 × 六問 ---------- */
+.steps-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px;}
+.sl-item{display:flex;align-items:center;gap:11px;padding:13px 15px;border-radius:13px;
+  border:1px solid var(--border);background:rgba(255,255,255,.028);}
+.sl-no{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:10px;
+  font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--amber-lt);
+  background:var(--amber-dim);border:1px solid var(--amber-line);}
+.sl-main{min-width:0;}
+.sl-main b{display:block;font-family:'Noto Serif TC',serif;font-size:16px;letter-spacing:.5px;}
+.sl-main em{display:block;font-style:normal;font-size:12px;color:var(--hint);margin-top:3px;}
+.steps-group{display:grid;gap:8px;}
+.steps-group + .steps-group{margin-top:16px;}
+.steps-group-head{display:flex;align-items:center;gap:12px;padding:2px 2px 10px;}
+.sg-no{width:32px;height:32px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;
+  font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--amber-lt);
+  background:var(--amber-dim);border:1px solid var(--amber-line);}
+.sg-main{min-width:0;flex:1;}
+.sg-title{font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700;letter-spacing:.6px;}
+.sg-lead{font-size:12.5px;color:var(--hint);margin-top:3px;}
+.sg-count{flex:0 0 auto;font-size:11.5px;color:var(--hint);border:1px solid var(--border);
+  border-radius:999px;padding:4px 9px;}
+.steps-gap{height:12px;}
+.step-ask{display:flex;gap:9px;align-items:flex-start;margin:0 24px 13px;padding:11px 14px;
+  border-radius:10px;border:1px solid var(--amber-line);background:var(--amber-dim);
+  font-size:13.5px;line-height:1.75;color:var(--amber-lt);}
+.step-ask b{flex:0 0 auto;font-size:10.5px;letter-spacing:1.5px;color:var(--amber);margin-top:3px;}
+.step-ask span{min-width:0;}
+.step-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 24px 16px;}
+.sf-node{font-size:12px;line-height:1.5;padding:6px 10px;border-radius:8px;
+  border:1px solid var(--gold-line);background:rgba(194,151,79,.07);color:var(--gold-lt);}
+.sf-arrow{font-size:12px;color:var(--hint);}
+.step-quote{margin:0 24px 16px;padding:11px 14px;border-left:3px solid var(--gold);
+  background:rgba(194,151,79,.06);border-radius:0 10px 10px 0;
+  font-family:'Noto Serif TC',serif;font-size:14px;line-height:1.8;color:var(--gold-lt);}
+.step-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 14px;}
+.step-cta{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--amber-line);background:var(--amber-dim);color:var(--amber-lt);
+  font-size:12.5px;text-decoration:none;transition:background .2s ease,border-color .2s ease;}
+.step-cta:hover,.step-cta:focus-visible{background:rgba(245,158,11,.18);border-color:var(--amber);outline:none;}
+
 /* ---------- B. 試算器 ---------- */
 .calc{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:20px;align-items:start;}
 .calc-col{display:grid;gap:16px;min-width:0;}
@@ -474,6 +515,21 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;}
 }
 .steps{display:grid;gap:8px;}
+/* ---------- A3. 六問：手機 ---------- */
+@media (max-width:720px){
+  .steps-legend{grid-template-columns:1fr;}
+  .sl-item{padding:11px 12px;}
+  .steps-group-head{gap:9px;}
+  .sg-title{font-size:17px;}
+  .sg-lead{font-size:11.5px;}
+  .sg-count{font-size:10.5px;padding:3px 7px;}
+  .step-ask{margin:0 16px 12px;font-size:13px;}
+  .step-flow{margin:0 16px 14px;gap:5px;}
+  .sf-node{font-size:11px;padding:5px 8px;}
+  .step-quote{margin:0 16px 14px;font-size:13px;}
+  .step-actions{padding:0 16px 12px;}
+  .step-cta{width:100%;justify-content:center;min-height:42px;}
+}
 </style>
 <!-- 客戶端顧問模式：tokens 與淺色覆寫必須在頁面 inline style 之後載入 -->
 <link rel="stylesheet" href="./assets/cg-tokens.css">
@@ -490,12 +546,13 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
     <a class="back-link" href="./index.html">← 回工具總覽</a>
   </div>
   <p class="kicker">Estate Planning · 客戶顧問</p>
-  <h1>資產傳承<span>三步驟</span></h1>
-  <p class="sub">傳承不是把錢留下來就好，而是要讓「給的人安心、收的人順利」。先盤點、再試算、最後補上稅源缺口，三步就能把想法變成可執行的安排。</p>
+  <h1>資產傳承：<span>二大重點 × 六問</span></h1>
+  <p class="sub">分配（給誰／給多少／怎麼給）× 稅務（誰繳／繳多少／怎麼繳）。先把人與金額寫清楚，再算稅、備稅源；六問走完，就能把想法變成可執行的安排。</p>
   <div class="hero-meta">
-    <div class="hero-chip"><b>3 Steps</b><span>盤點 → 試算 → 補缺口</span></div>
+    <div class="hero-chip"><b>2 × 3</b><span>二大重點 × 六問</span></div>
+    <div class="hero-chip"><b>1,333 萬</b><span>遺產稅免稅額｜115 年</span></div>
     <div class="hero-chip"><b>10 / 15 / 20%</b><span>遺產稅累進稅率</span></div>
-    <div class="hero-chip"><b>0 元</b><span>指定受益人之身故保險金｜不計入遺產</span></div>
+    <div class="hero-chip"><b>0 元</b><span>指定受益人之身故保險金｜原則上不計入遺產</span></div>
     <div class="hero-chip"><b>3,740 萬</b><span>每戶死亡給付額度｜依繼承人數</span></div>
   </div>
 </header>
@@ -506,8 +563,8 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
     <div class="section-head">
       <span class="s-no">01</span>
       <div>
-        <h2 class="s-title">傳承三步驟</h2>
-        <p class="s-sub">先看清楚、再算清楚、最後留下來。展開每一步，看實務上要準備哪些事。</p>
+        <h2 class="s-title">二大重點 × 六問</h2>
+        <p class="s-sub">A 分配：給誰、給多少、怎麼給；B 稅務：誰繳、繳多少、怎麼繳。展開每一問，看實務上要準備什麼。</p>
       </div>
     </div>
     <div id="stepsMount"></div>
@@ -517,8 +574,8 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
     <div class="section-head">
       <span class="s-no">02</span>
       <div>
-        <h2 class="s-title">遺產稅與預留稅源試算</h2>
-        <p class="s-sub">家庭成員同步自 01 指定分配；拉動滑桿或直接輸入金額，即時算出遺產稅、保險金覆蓋率與最低稅負（每戶 3,740 萬死亡給付額度，受益人≠要保人時適用）。</p>
+        <h2 class="s-title">稅務試算：繳多少、夠不夠繳</h2>
+        <p class="s-sub">家庭成員同步自 A2「給多少」；拉動滑桿或直接輸入金額，即時算出遺產稅、最低稅負與稅源缺口（每戶 3,740 萬死亡給付額度，受益人≠要保人時適用）。</p>
       </div>
     </div>
     <div id="taxCalcMount"></div>
@@ -527,15 +584,15 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
     <div class="section-head">
       <span class="s-no">03</span>
       <div>
-        <h2 class="s-title">下一步：把數字變成安排</h2>
-        <p class="s-sub">三題確認，約 30 秒。顧問會帶著這份分配、稅額試算與健康度分數，討論保額、受益人與稅源配置。</p>
+        <h2 class="s-title">下一步：把六問變成安排</h2>
+        <p class="s-sub">三題快速檢核，約 30 秒。顧問會帶著這份分配、稅額試算與健康度分數，討論保額、受益人與稅源配置。</p>
       </div>
     </div>
 
     <div class="plan-q" id="insPlan">
       <div class="plan-q-head">
         <span class="plan-q-kicker">保險稅務 · 三題確認</span>
-        <h3 class="plan-q-title">三個問題，找出保險稅務的破口</h3>
+        <h3 class="plan-q-title">三題快速檢核，找出稅務破口</h3>
         <p class="plan-q-sub">身故給付留給指定受益人，遺產稅原則上不計入（保險法 §112）；受益人≠要保人時，所得稅另看每戶 3,740 萬的死亡給付額度。三題約 30 秒，答完會在摘要帶出健康度與補強建議。</p>
       </div>
 
@@ -616,8 +673,8 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
 </main>
 
 <footer>
-  <div><b>宸功保險</b>　資產傳承三步驟 · Estate Planning</div>
-  <div>本頁試算僅供諮詢參考，實際稅額與核保條件以主管機關及保險公司核定為準。</div>
+  <div><b>宸功保險</b>　資產傳承：二大重點 × 六問 · Estate Planning</div>
+  <div>資料年度 115 年（2026）｜試算僅供規劃參考，實際稅額、扣除額與核保條件以稽徵機關及保險公司核定為準。</div>
 </footer>
 
 <div id="printArea" aria-hidden="true"></div>
@@ -655,7 +712,7 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
     },
     gap: {
       label: '稅源對得上',
-      advice: '回到 02 看合計稅負，保額至少對上缺口；預算有限可先用定期壽險補足。'
+      advice: '回到稅務試算看合計稅負，保額至少對上缺口；預算有限可先用定期壽險補足。'
     }
   };
 
@@ -673,13 +730,13 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
     none: {
       label: '尚未安排',
       hint:
-        '尚未安排：先用 02 算出稅源缺口，再以壽險補足；受益人務必寫明姓名、順位、比例，不要只寫「法定繼承人」。'
+        '尚未安排：先用稅務試算算出稅源缺口，再以壽險補足；受益人務必寫明姓名、順位、比例，不要只寫「法定繼承人」。'
     },
     unknown: {
       label: '不知道有這條',
       hint:
         '先記兩個數字：死亡給付每戶超過 3,740 萬的部分才計入基本所得額，再超過 750 萬才按 20% 計算（750 萬也每戶各自計算）。' +
-        '回 02 看保額落在哪一段，並確認受益人≠要保人，保險金才不會回到遺產課稅。'
+        '回稅務試算看保額落在哪一段，並確認受益人≠要保人，保險金才不會回到遺產課稅。'
     }
   };
 
@@ -840,7 +897,7 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
     var r = calcApi.getResult();
     if (r.insurance <= 0) {
       el.planCheck.textContent =
-        '目前保額 0 萬：先回到 02 設定保額，才能檢視 3,740 萬 × ' + r.amtHouseholds + ' 戶額度與稅源缺口。';
+        '目前保額 0 萬：先回到稅務試算設定保額，才能檢視 3,740 萬 × ' + r.amtHouseholds + ' 戶額度與稅源缺口。';
       return;
     }
     var text =
@@ -985,7 +1042,7 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
         '</p>';
     } else {
       heirHTML =
-        '<p style="font-size:10.5px;line-height:1.8;color:#374151">尚未設定法定繼承人（本頁 01 指定分配）。</p>';
+        '<p style="font-size:10.5px;line-height:1.8;color:#374151">尚未設定法定繼承人（本頁 A2 給多少）。</p>';
     }
 
     var insHTML =
@@ -1009,6 +1066,17 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
       '死亡給付每戶超過 3,740 萬的部分才計入基本所得額，且再超過 750 萬後才計算所得稅' +
       '（750 萬亦每戶各自計算，僅就高於一般所得稅額的差額補繳）；滿期金、生存金、解約金則全額計入。' +
       '額度依受益人申報戶數計算，預設＝法定繼承人數。</p>';
+
+    var sixHTML =
+      '<table class="pp-table">' +
+      '<thead><tr><th>分配</th><th>客戶現況／待辦</th><th>稅務</th><th>客戶現況／待辦</th></tr></thead>' +
+      '<tbody>' +
+      '<tr><th>A1 給誰</th><td>&nbsp;</td><th>B1 誰繳</th><td>&nbsp;</td></tr>' +
+      '<tr><th>A2 給多少</th><td>&nbsp;</td><th>B2 繳多少</th><td>&nbsp;</td></tr>' +
+      '<tr><th>A3 怎麼給</th><td>&nbsp;</td><th>B3 怎麼繳</th><td>&nbsp;</td></tr>' +
+      '</tbody></table>' +
+      '<p style="font-size:9.5px;line-height:1.7;color:#6b7280;margin-top:4px">' +
+      '由顧問與客戶現場討論後填寫；實際稅額與核保條件以稽徵機關及保險公司核定為準。</p>';
 
     var quiz = quizInfo();
     var answerLabel = function (key) {
@@ -1043,7 +1111,7 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
       '<div class="pp">' +
       '<div class="pp-head">' +
       '<div><div class="pp-brand">Chenggong Insurance</div>' +
-      '<div class="pp-title">資產傳承三步驟 · 諮詢摘要</div></div>' +
+      '<div class="pp-title">資產傳承：二大重點 × 六問 · 諮詢摘要</div></div>' +
       '<div class="pp-meta">' + todayText() + '<br>諮詢顧問：____________</div>' +
       '</div>' +
 
@@ -1068,13 +1136,15 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
       ppRow('保額 ÷ 年繳保費', r.leverage > 0 ? r.leverage.toFixed(1).replace(/\.0$/, '') + ' 倍' : '—') +
       '</div></div>' +
 
-      '<div class="pp-sec"><div class="pp-h">二、法定繼承人分配</div>' + heirHTML + '</div>' +
+      '<div class="pp-sec"><div class="pp-h">二、六問共識</div>' + sixHTML + '</div>' +
 
-      '<div class="pp-sec"><div class="pp-h">三、保險三層稅務檢視</div>' + insHTML + '</div>' +
+      '<div class="pp-sec"><div class="pp-h">三、法定繼承人分配</div>' + heirHTML + '</div>' +
 
-      '<div class="pp-sec"><div class="pp-h">四、諮詢資訊與三題答案</div>' + answerHTML + contactHTML + '</div>' +
+      '<div class="pp-sec"><div class="pp-h">四、保險三層稅務檢視</div>' + insHTML + '</div>' +
 
-      '<p class="pp-note">本摘要依現行遺產稅率、定額扣除額與所得基本稅額條例試算' +
+      '<div class="pp-sec"><div class="pp-h">五、諮詢資訊與三題答案</div>' + answerHTML + contactHTML + '</div>' +
+
+      '<p class="pp-note">資料年度 115 年（2026）。本摘要依現行遺產稅率、定額扣除額與所得基本稅額條例試算' +
       '（死亡給付每戶 3,740 萬、基本所得額免稅額每戶 750 萬、稅率 20%；死亡給付額度以受益人≠要保人為前提，' +
       '並依受益人申報戶數計算），不含農地、公共設施保留地、' +
       '債務與實物抵繳等個案調整；基本稅額僅就高於一般所得稅額的差額補繳。' +
@@ -1149,6 +1219,9 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
         households: Math.max(1, (heirResult && heirResult.totals.heirsCount) || 0)
       });
     }
+    /* 配置器是掛載後才插入第 2 張卡的面板，若該面板收合，
+       需重新套用 Tab 順序（不支援 inert 的瀏覽器才需要）。 */
+    if (stepsApi && stepsApi.syncFocusables) stepsApi.syncFocusables();
   }
 
   paintQuiz();

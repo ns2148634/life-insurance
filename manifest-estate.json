@@ -1,7 +1,7 @@
 {
-  "name": "資產傳承三步驟｜宸功保險",
+  "name": "資產傳承：二大重點 × 六問｜宸功保險",
   "short_name": "資產傳承",
-  "description": "客戶傳承諮詢：指定分配、遺產稅試算與稅源缺口",
+  "description": "客戶傳承諮詢：分配（給誰／給多少／怎麼給）× 稅務（誰繳／繳多少／怎麼繳）",
   "start_url": "./estate-planning.html",
   "scope": "./",
   "display": "standalone",

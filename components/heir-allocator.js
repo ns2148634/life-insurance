@@ -1,6 +1,6 @@
 /*!
  * components/heir-allocator.js
- * 法定繼承人「指定分配」互動模組：應繼分（民法 §1144）／特留分（民法 §1223）
+ * 法定繼承人與應繼分／特留分互動模組：應繼分（民法 §1144）／特留分（民法 §1223）
  * 原生 JS、零依賴；掛載後提供 window.EstateHeirs。
  */
 (function (root, factory) {
