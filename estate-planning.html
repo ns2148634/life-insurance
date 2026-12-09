@@ -284,8 +284,6 @@ main{max-width:1180px;margin:0 auto;padding:0 32px 64px;}
 .adv-tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px;}
 .adv-tools span{font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--gold-line);
   color:var(--gold-lt);background:rgba(194,151,79,.06);}
-.adv-card.is-static{cursor:default;min-height:0;}
-.adv-card.is-static:hover{transform:none;border-color:var(--border);}
 .pick-box{margin-top:16px;padding:16px 18px;border-radius:12px;border:1px dashed var(--amber-line);
   background:rgba(0,0,0,.14);}
 .pick-box h4{font-family:'Noto Serif TC',serif;font-size:15px;color:var(--amber-lt);line-height:1.6;}
@@ -548,7 +546,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
   </div>
   <p class="kicker">Estate Planning · 客戶顧問</p>
   <h1>資產傳承：<span>二大重點 × 六問</span></h1>
-  <p class="sub">先分好，再算稅。依序回答 <b>分配</b>（給誰／給多少／怎麼給）與 <b>稅務</b>（誰繳／繳多少／拿什麼繳），最後用保險補上 <b>3,740 萬</b>的傳承額度。四個頁面、六個問題，約 10 分鐘。</p>
+  <p class="sub">先分好，再算稅。依序回答 <b>分配</b>（給誰／給多少／怎麼給）與 <b>稅務</b>（誰繳／繳多少／怎麼繳），最後用保險補上 <b>3,740 萬</b>的傳承額度。四個頁面、六個問題，約 10 分鐘。</p>
 </header>
 
 <nav class="pager" aria-label="頁面導覽">
@@ -592,7 +590,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
         <button type="button" class="chip" data-assets="20000">2 億</button>
         <button type="button" class="chip" data-assets="30000">3 億</button>
       </div>
-      <p class="calc-note">總資產會同步到 A2 分配、B2 遺產稅與 B3 稅源缺口；保險頁的保額則是另外設定。</p>
+      <p class="calc-note">總資產會同步到 A2 分配、B2 遺產稅與 B3 繳納方式；保險頁的保額則是另外設定。</p>
     </div>
 
     <div class="points">
@@ -638,7 +636,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
           <span class="pc-no">B</span>
           <div>
             <h3>稅務</h3>
-            <p>誰繳・繳多少・拿什麼繳</p>
+            <p>誰繳・繳多少・怎麼繳</p>
           </div>
         </div>
         <button type="button" class="q-row" data-goto="3" data-tab="b1">
@@ -662,8 +660,8 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
         <button type="button" class="q-row" data-goto="3" data-tab="b3">
           <span class="qr-no">6</span>
           <span class="qr-main">
-            <span class="qr-title">拿什麼繳？</span>
-            <span class="qr-sub">現金夠不夠？實物抵繳與預留稅源</span>
+            <span class="qr-title">怎麼繳？</span>
+            <span class="qr-sub">現金、保險、實物抵繳與分期</span>
           </span>
           <span class="qr-meta" data-meta="b3">—</span>
           <span class="qr-arrow" aria-hidden="true">→</span>
@@ -845,7 +843,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
           <b id="a2Free">—</b>
         </div>
 
-        <p class="heir-note">※ 配偶與各順位共同繼承時，應繼分比例不同（與子女各 1/2、與父母各 1/2、與兄弟姊妹各 1/2、與祖父母各 1/3）。特留分則依民法第 1223 條按應繼分打折計算。<br>※ 兄弟姊妹之特留分自 116/2/17 起取消（依 114 年修法），本表已同步；實際適用請以立法院公布條文與法務部函釋為準。</p>
+        <p class="heir-note">※ 配偶與各順位共同繼承時，應繼分不同：與子女同為繼承時按人數平均（配偶與每位子女相同）、與父母或兄弟姊妹為 1/2、與祖父母為 2/3（祖父母均分 1/3）。特留分依民法第 1223 條按應繼分打折計算。<br>※ 兄弟姊妹之特留分：民法第 1223 條於 115/8/17 修正公布、116/2/17 施行；施行前仍為應繼分 1/3，施行後取消，本表依日期自動切換。<br>※ 比例以分數為準，百分比為四捨五入值。</p>
       </div>
 
       <div class="page-nav">
@@ -871,7 +869,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
           </span>
           <span class="adv-name">信託</span>
-          <span class="adv-desc">把控制權留在制度裡，可設定分期、條件與用途，避免一次給完。</span>
+          <span class="adv-desc">把控制權留在制度裡，可設定分期、條件與用途；但簽約、管理與稅務申報都有成本。</span>
           <span class="adv-tools"><span>他益信託</span><span>安養信託</span></span>
         </button>
         <button type="button" class="adv-card" data-adv="gift" aria-pressed="false">
@@ -890,14 +888,6 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
           <span class="adv-desc">指定受益人後，死亡給付不計入遺產，同時預留稅源、分期給付。</span>
           <span class="adv-tools"><span>指定受益人</span><span>分期給付</span></span>
         </button>
-        <div class="adv-card is-static">
-          <span class="adv-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
-          </span>
-          <span class="adv-name">保障型保險</span>
-          <span class="adv-desc">先保住賺錢的人與家人的生活費，再談分配；這是最常被跳過的一步。</span>
-          <span class="adv-tools"><span>壽險</span><span>失能扶助</span></span>
-        </div>
       </div>
 
       <div class="pick-box" id="advPick">
@@ -915,7 +905,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
     <div class="page-head">
       <span class="s-no">B</span>
       <div>
-        <h2 class="s-title" id="p3Title" tabindex="-1">稅務：誰繳 · 繳多少 · 拿什麼繳</h2>
+        <h2 class="s-title" id="p3Title" tabindex="-1">稅務：誰繳 · 繳多少 · 怎麼繳</h2>
         <p class="s-sub">遺產稅是「先繳稅、後過戶」。知道要繳多少只是第一步，知道錢從哪裡來才是關鍵。</p>
       </div>
     </div>
@@ -923,7 +913,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
     <div class="seg" role="tablist" aria-label="稅務三問">
       <button type="button" class="seg-btn on" role="tab" id="tabB1" data-seg="b1" aria-selected="true" aria-controls="paneB1">B1 誰繳</button>
       <button type="button" class="seg-btn" role="tab" id="tabB2" data-seg="b2" aria-selected="false" aria-controls="paneB2" tabindex="-1">B2 繳多少</button>
-      <button type="button" class="seg-btn" role="tab" id="tabB3" data-seg="b3" aria-selected="false" aria-controls="paneB3" tabindex="-1">B3 拿什麼繳</button>
+      <button type="button" class="seg-btn" role="tab" id="tabB3" data-seg="b3" aria-selected="false" aria-controls="paneB3" tabindex="-1">B3 怎麼繳</button>
     </div>
 
     <!-- B1 -->
@@ -1072,36 +1062,48 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
 
       <div class="page-nav">
         <button type="button" class="nav-btn" data-goto="3" data-tab="b1">← 上一問：誰繳</button>
-        <button type="button" class="nav-btn primary" data-goto="3" data-tab="b3">下一問：拿什麼繳 →</button>
+        <button type="button" class="nav-btn primary" data-goto="3" data-tab="b3">下一問：怎麼繳 →</button>
       </div>
     </div>
 <!-- B3 -->
     <div class="tabpane" id="paneB3" data-pane="b3" role="tabpanel" aria-labelledby="tabB3">
-      <p class="ask-line"><b>先問</b>稅金要用哪裡的錢繳？現金不夠時，還有哪些路？</p>
+      <p class="ask-line"><b>先問</b>稅金要在期限內繳出來，錢從哪裡來？遺產裡的現金，未繳清遺產稅前不能自由動用。</p>
 
       <div class="calc">
         <div class="calc-col">
           <div class="fcard">
             <div class="fc-head">
               <div>
-                <h3 class="fc-title">現金水位 vs 應納稅額</h3>
-                <p class="fc-hint">遺產中的不動產、股票占比越高，現金缺口通常越大。</p>
+                <h3 class="fc-title">五種繳納方式</h3>
+                <p class="fc-hint">先看速度與成本，再決定順序；不要等到期限到了才找錢。</p>
               </div>
-              <span class="fc-badge" id="b3TaxView">—</span>
             </div>
-            <div class="inline-ctrl">
-              <span>可動用現金占總資產<em>存款、貨幣基金、可快速變現的股票</em></span>
-              <b class="ctrl-val" id="b3CashVal">20%</b>
-            </div>
-            <input type="range" class="rng rng-sm" id="b3CashRatio" min="0" max="100" step="1" value="20" aria-label="可動用現金占總資產比例">
-            <div class="p4-rows">
-              <div class="p4-row"><span>可動用現金</span><b id="b3Cash">—</b></div>
-              <div class="p4-row"><span>應納遺產稅（B2）</span><b id="b3Need">—</b></div>
-              <div class="p4-row total"><span>稅源缺口</span><b id="b3Short">—</b></div>
-            </div>
-            <div class="gap-box" id="gapBox">
-              <b id="gapTitle">—</b>
-              <span id="gapDesc">—</span>
+            <div class="src-grid">
+              <div class="src">
+                <b>① 自有現金</b>
+                <p>最快、不計息，但要生前就先準備。遺產中的存款不是隨時能領：未繳清遺產稅前不得分割、移轉，實務上須全體繼承人同意並向國稅局申請，才能用來繳稅。</p>
+                <em>適合：稅額不大、手邊本來就有現金</em>
+              </div>
+              <div class="src">
+                <b>② 保險給付（預留稅源）</b>
+                <p>要保人＝被保險人、指定受益人，死亡給付原則上不計入遺產，理賠通常早於繳稅期限。仍要注意實質課稅原則（重病投保、躉繳、高齡投保等可能被計入）。</p>
+                <em>適合：資產以不動產為主、現金不足</em>
+              </div>
+              <div class="src">
+                <b>③ 實物抵繳</b>
+                <p>用遺產中的課徵標的物抵稅。有 30 萬元門檻、期限與比例上限，不是有資產就能全額抵（規則見右側）。</p>
+                <em>適合：現金確實不夠、遺產中有可抵繳標的</em>
+              </div>
+              <div class="src">
+                <b>④ 分期繳納</b>
+                <p>應納稅額 30 萬元以上、確有困難，可申請 18 期以內，每期間隔不超過 2 個月，並自期限屆滿次日起加計利息。</p>
+                <em>適合：一時變現困難、但現金流會進來</em>
+              </div>
+              <div class="src">
+                <b>⑤ 借款／貸款</b>
+                <p>以不動產抵押或繼承人信用借款。要付利息，且未辦繼承登記前核貸不易，通常是最後手段。</p>
+                <em>適合：其他方式都來不及</em>
+              </div>
             </div>
           </div>
         </div>
@@ -1110,42 +1112,21 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
           <div class="fcard">
             <div class="fc-head">
               <div>
-                <h3 class="fc-title">稅源覆蓋率</h3>
-                <p class="fc-hint">現金能覆蓋多少比例的遺產稅；100% 代表不必變賣資產。</p>
+                <h3 class="fc-title">實物抵繳的規則與上限</h3>
+                <p class="fc-hint">可以抵，不等於可以全額抵；上限與准駁都由稽徵機關認定。</p>
               </div>
             </div>
-            <div class="cover">
-              <div class="cover-head"><span>現金 ÷ 應納稅額</span><b id="coverPct">—</b></div>
-              <div class="cover-track"><i id="coverBar"></i></div>
-              <p class="cover-note" id="coverNote">—</p>
-            </div>
-          </div>
-
-          <div class="fcard">
-            <div class="fc-head">
-              <div>
-                <h3 class="fc-title">三種補稅源的方式</h3>
-                <p class="fc-hint">現金不足時，通常會依序考慮這三條路。</p>
-              </div>
-            </div>
-            <div class="src-grid">
-              <div class="src">
-                <b>① 預留現金</b>
-                <p>生前保留一定比例的現金或定存，最直接，但會被通膨侵蝕、也可能被其他用途挪用。</p>
-                <em>適合：資產以現金為主、稅額不高者</em>
-              </div>
-              <div class="src">
-                <b>② 保險預留稅源</b>
-                <p>以指定受益人的死亡給付作為稅源，不計入遺產、理賠快，給付時間通常早於繳稅期限。</p>
-                <em>適合：資產以不動產為主、現金不足者</em>
-              </div>
-              <div class="src">
-                <b>③ 分期或實物抵繳</b>
-                <p>現金不足繳納時，可申請分期；或符合要件時以遺產中的公共設施保留地等實物抵繳。</p>
-                <em>適合：一時變現困難、但遺產本身有價值者</em>
-              </div>
-            </div>
-            <p class="quota-note">實物抵繳須符合「現金繳納確有困難」等要件，且採計價格與市價常有落差，不宜當成主要規劃。</p>
+            <ol class="law-list">
+              <li><span class="law-no">1</span><span><b>門檻</b><em>應納稅額 30 萬元以上，且現金繳納確有困難（需檢附證明）。</em></span></li>
+              <li><span class="law-no">2</span><span><b>期限</b><em>必須在繳納期限內提出申請，逾期不受理。</em></span></li>
+              <li><span class="law-no">3</span><span><b>標的</b><em>以遺產中的課徵標的物為原則；其他實物須易於變價、保管並經核准，未上市股票、持分土地常被否准。</em></span></li>
+              <li><span class="law-no">4</span><span><b>上限</b><em>抵繳金額不得超過應納稅額；以課徵標的物抵繳時，按「該物價值 ÷ 全部課徵標的物價值 × 應納稅額」計算，超過部分不能抵。</em></span></li>
+              <li><span class="law-no">5</span><span><b>公共設施保留地</b><em>同樣受比例限額限制，不是「有多少地就能抵多少稅」。</em></span></li>
+              <li><span class="law-no">6</span><span><b>估價</b><em>以申請抵繳日的價值為準（土地公告現值、房屋評定現值），通常低於市價。</em></span></li>
+              <li><span class="law-no">7</span><span><b>差額</b><em>抵繳不足的部分仍要現金補繳；可否抵繳、抵多少，由國稅局認定。</em></span></li>
+              <li><span class="law-no">8</span><span><b>定位</b><em>實物抵繳是繳稅手段，不是節稅；能抵不代表划算。</em></span></li>
+            </ol>
+            <p class="quota-note">法源：遺產及贈與稅法第 30 條。實物抵繳的標的、計價與限額，以財政部函釋及稽徵機關核定為準。</p>
           </div>
         </div>
       </div>
@@ -1161,7 +1142,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
     <div class="page-head">
       <span class="s-no">C</span>
       <div>
-        <h2 class="s-title" id="p4Title" tabindex="-1">保險：把缺口補起來</h2>
+        <h2 class="s-title" id="p4Title" tabindex="-1">保險：把稅源備好</h2>
         <p class="s-sub">保險不是節稅工具，而是「執行工具」：讓稅繳得出來、讓分配照你的意思、讓錢在對的時間到對的人手上。</p>
       </div>
     </div>
@@ -1213,14 +1194,14 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
               <b><i id="p4QuotaCover">—</i><small>萬</small></b>
             </div>
             <div class="quota-item">
-              <span>補足稅源缺口</span>
+              <span>稅源需求（稅額）</span>
               <b><i id="p4QuotaGap">—</i><small>萬</small></b>
             </div>
           </div>
           <div class="p4-rows">
             <div class="p4-row"><span>年繳保費 × 年期 = 總繳保費</span><b id="p4TotalPremium">—</b></div>
             <div class="p4-row"><span>保額 ÷ 總繳保費（放大倍數）</span><b id="p4Leverage">—</b></div>
-            <div class="p4-row total"><span>保額對稅源缺口的覆蓋</span><b id="p4GapCover">—</b></div>
+            <div class="p4-row total"><span>保額 ÷ 應納稅額</span><b id="p4GapCover">—</b></div>
           </div>
           <div class="p4-formula" id="p4Formula">—</div>
           <p class="quota-note">若死亡給付超過每一申報戶 3,740 萬，超過部分需計入受益人基本所得額（最低稅負制），實際仍以國稅局認定為準。</p>
@@ -1327,7 +1308,6 @@ var state = {
   adv: null,
   flow: 'heir',
   tax: { farm:0, other:0 },
-  cashRatio: 20,
   p4: { cover:3740, premium:100, term:20 }
 };
 
@@ -1339,13 +1319,28 @@ function fmt(n){ return Math.round(Number(n)||0).toLocaleString('en-US'); }
 function fmt1(n){ var v = Math.round((Number(n)||0)*10)/10; return v.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:1}); }
 function wan(n){ return fmt(n) + ' 萬'; }
 function pct(n){ return fmt1(n) + '%'; }
+function pct2(n){ var v = Math.round((Number(n)||0)*100)/100; return v.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2}) + '%'; }
+function gcdInt(a, b){ while(b){ var t = a % b; a = b; b = t; } return a; }
+function frac(x){
+  x = Number(x) || 0;
+  if(x <= 0) return '0';
+  if(x >= 1) return '1';
+  for(var d=2; d<=120; d++){
+    var n = Math.round(x*d);
+    if(n > 0 && Math.abs(x*d - n) < 1e-9){
+      var g = gcdInt(n, d);
+      return (n/g) + '/' + (d/g);
+    }
+  }
+  return pct2(x*100);
+}
 function setText(id, text){ var el = document.getElementById(id); if(el) el.textContent = text; }
 function save(){
   try{
     var data = {
       page: state.page, tab: state.tab, assets: state.assets, family: state.family,
       custom: state.custom, ratios: state.ratios, adv: state.adv, flow: state.flow,
-      tax: state.tax, cashRatio: state.cashRatio, p4: state.p4
+      tax: state.tax, p4: state.p4
     };
     localStorage.setItem(STORE_KEY, JSON.stringify(data));
   }catch(e){}
@@ -1370,7 +1365,6 @@ function load(){
       state.tax.farm = clamp(d.tax.farm, 0, 30000);
       state.tax.other = clamp(d.tax.other, 0, 3000);
     }
-    if(typeof d.cashRatio === 'number') state.cashRatio = clamp(d.cashRatio, 0, 100);
     if(d.p4 && typeof d.p4 === 'object'){
       state.p4.cover = clamp(d.p4.cover, 0, 20000);
       state.p4.premium = clamp(d.p4.premium, 10, 1000);
@@ -1437,6 +1431,8 @@ function parseHash(){
 }
 /* ── 繼承人模型 ─────────────────────────────────────── */
 var GROUP_NAME = { children:'子女', parents:'父母', siblings:'兄弟姊妹', grandparents:'祖父母' };
+var SIB_RES_END = new Date('2027-02-17T00:00:00+08:00');
+function sibResOn(){ return Date.now() >= SIB_RES_END.getTime(); }
 function buildHeirs(){
   var f = state.family;
   var order = [['children',f.children],['parents',f.parents],['siblings',f.siblings],['grandparents',f.grandparents]];
@@ -1449,7 +1445,7 @@ function buildHeirs(){
     if(f.spouse > 0) list.push({ key:'spouse', label:'配偶', tag:'當然繼承人', share:1, res:0.5 });
     return { list:list, primary:null, count:0 };
   }
-  var spouseShare = primary === 'grandparents' ? 1/3 : 1/2;
+  var spouseShare = primary === 'children' ? 1/(n+1) : (primary === 'grandparents' ? 2/3 : 1/2);
   var rest = f.spouse > 0 ? 1 - spouseShare : 1;
   var each = rest / n;
   if(f.spouse > 0){
@@ -1459,7 +1455,7 @@ function buildHeirs(){
     var label = '', tag = '', res = each;
     if(primary === 'children'){ label = '子女 ' + (j+1); tag = '第一順位'; res = each*0.5; }
     else if(primary === 'parents'){ label = (n === 1 ? '父或母' : (j === 0 ? '父' : '母')); tag = '第二順位'; res = each*0.5; }
-    else if(primary === 'siblings'){ label = '兄弟姊妹 ' + (j+1); tag = '第三順位'; res = 0; }
+    else if(primary === 'siblings'){ label = '兄弟姊妹 ' + (j+1); tag = '第三順位'; res = sibResOn() ? 0 : each/3; }
     else { label = '祖父母 ' + (j+1); tag = '第四順位'; res = each/3; }
     list.push({ key:primary + '-' + j, label:label, tag:tag, share:each, res:res, group:primary });
   }
@@ -1500,10 +1496,22 @@ function renderA1(){
   } else {
     var pn = GROUP_NAME[heirs.primary];
     title = f.spouse > 0 ? ('配偶＋' + heirs.count + ' 名' + pn) : (heirs.count + ' 名' + pn);
-    var spouseTxt = f.spouse > 0 ? ('配偶 ' + pct(spouseShareOf(heirs)) + '、' + pn + '均分 ' + pct(100 - spouseShareOf(heirs))) : (pn + '均分 100%');
+    var sp = spouseShareOf(heirs);
+    var spouseTxt;
+    if(f.spouse > 0){
+      spouseTxt = heirs.primary === 'children'
+        ? ('配偶與 ' + heirs.count + ' 名子女平均，每人 ' + pct(sp))
+        : ('配偶 ' + pct(sp) + '、' + pn + '均分 ' + pct(100 - sp));
+    } else {
+      spouseTxt = heirs.primary === 'children'
+        ? ('子女平均，每人 ' + pct(100 / heirs.count))
+        : (pn + '均分 100%');
+    }
     note = '應繼分：' + spouseTxt + '。想改變分配比例可以立遺囑，但不得侵害特留分。';
     if(heirs.primary === 'siblings'){
-      note += ' 兄弟姊妹之特留分自 116/2/17 起取消，等於可把比例完全留給配偶或指定受益人。';
+      note += sibResOn()
+        ? ' 兄弟姊妹之特留分已於 116/2/17 取消，等於可把比例完全留給配偶或指定受益人。'
+        : ' 兄弟姊妹目前的特留分為應繼分 1/3，116/2/17 起取消；在此之前仍受保障。';
     }
   }
   setText('a1Heirs', title);
@@ -1552,6 +1560,7 @@ function renderA2(heirs){
   var editor = document.getElementById('ratioEditor');
   if(editor) editor.hidden = !state.custom;
   $$('.col-custom', table).forEach(function(el){ el.hidden = !state.custom; });
+  if(state.custom && rows.length) seedRatios(rows);
 
   var assets = state.assets;
   var html = '', shareSum = 0, amountSum = 0, resSum = 0, resAmountSum = 0, customSum = 0;
@@ -1566,9 +1575,11 @@ function renderA2(heirs){
     shareSum += sh; amountSum += amt; resSum += res; resAmountSum += ramt; customSum += cv;
     html += '<tr>'
       + '<th scope="row">' + h.label + '<em class="hr-tag">' + h.tag + '</em></th>'
-      + '<td><b>' + pct(sh) + '</b></td>'
+      + '<td><b>' + frac(h.share) + '</b><span>' + pct2(sh) + '</span></td>'
       + '<td><b>' + fmt(amt) + '</b><span>萬</span></td>'
-      + '<td><b>' + pct(res) + '</b></td>'
+      + '<td>' + (h.res > 0
+          ? '<b>' + frac(h.res) + '</b><span>' + pct2(res) + '</span>'
+          : '<b>0</b><span>無特留分</span>') + '</td>'
       + '<td><b>' + fmt(ramt) + '</b><span>萬</span></td>'
       + (state.custom
           ? '<td class="col-custom' + (cv < res ? ' is-low' : '') + '"><b>' + pct(cv) + '</b><span>' + fmt(cv/100*assets) + ' 萬</span></td>'
@@ -1577,9 +1588,9 @@ function renderA2(heirs){
   });
   body.innerHTML = html;
 
-  setText('a2ShareTotal', rows.length ? pct(shareSum) : '—');
+  setText('a2ShareTotal', rows.length ? pct2(shareSum) : '—');
   setText('a2AmountTotal', rows.length ? wan(amountSum) : '—');
-  setText('a2ResTotal', rows.length ? pct(resSum) : '—');
+  setText('a2ResTotal', rows.length ? pct2(resSum) : '—');
   setText('a2ResAmountTotal', rows.length ? wan(resAmountSum) : '—');
   setText('a2CustomTotal', rows.length ? pct(customSum) : '—');
 
@@ -1589,7 +1600,7 @@ function renderA2(heirs){
 
   if(state.custom){
     editor.hidden = !rows.length;
-    if(rows.length){ seedRatios(rows); renderRatioEditor(rows); }
+    if(rows.length){ renderRatioEditor(rows); }
   }
   return freedom;
 }
@@ -1672,7 +1683,7 @@ var ADV = {
     name: '信託',
     title: '信託：把控制權留在制度裡',
     body: '適合擔心一次給完被揮霍、被騙，或想指定用途（教育、醫療、生活費）的人。可設定定期定額、條件成就才給付，也能搭配保險金信託。',
-    note: '留意：成立與管理都有成本，契約條款要寫清楚；他益信託的贈與稅與所得稅須一併評估。'
+    note: '留意：成本包含簽約費、每年管理費／信託報酬，以及他益信託的贈與稅、所得稅與申報作業；資產規模不大時，成本可能不划算。'
   },
   gift: {
     name: '贈與',
@@ -1804,58 +1815,13 @@ function renderB2(t){
   setText('tierNote', '級距 ' + (t.tierIndex + 1) + ' · ' + t.rate + '%');
 }
 
-/* ── B3 拿什麼繳 ────────────────────────────────────── */
-function renderB3(t){
-  var cash = state.assets * state.cashRatio / 100;
-  var short = Math.max(0, t.tax - cash);
-  var cover = t.tax > 0 ? Math.min(100, cash / t.tax * 100) : 100;
-
-  setText('b3TaxView', wan(t.tax));
-  setText('b3CashVal', Math.round(state.cashRatio) + '%');
-  var ratio = document.getElementById('b3CashRatio');
-  if(ratio){
-    if(Number(ratio.value) !== state.cashRatio) ratio.value = String(state.cashRatio);
-    paintRange(ratio);
-  }
-  setText('b3Cash', wan(cash));
-  setText('b3Need', wan(t.tax));
-  setText('b3Short', wan(short));
-
-  var box = document.getElementById('gapBox');
-  if(box){
-    box.classList.toggle('bad', short > 0);
-    box.classList.toggle('ok', short <= 0);
-  }
-  setText('gapTitle', short > 0 ? ('現金不足，還缺 ' + wan(short)) : '現金足以支應稅金');
-  setText('gapDesc', short > 0
-    ? '建議以保險預留稅源，保額至少 ' + wan(short) + '；或預先規劃分期、實物抵繳。'
-    : '現金部位可覆蓋稅額；仍建議保留 10–20% 的緩衝，避免臨時支出排擠。');
-
-  var bar = document.getElementById('coverBar');
-  if(bar){
-    bar.style.width = Math.min(100, cover).toFixed(1) + '%';
-    bar.className = cover >= 100 ? 'ok' : (cover >= 60 ? 'warn' : 'bad');
-  }
-  var pctEl = document.getElementById('coverPct');
-  if(pctEl){
-    pctEl.textContent = pct(cover);
-    pctEl.className = cover >= 100 ? 'ok' : (cover >= 60 ? 'warn' : 'bad');
-  }
-  setText('coverNote', t.tax <= 0
-    ? '目前試算無應納稅額，現金部位沒有缺口。'
-    : (short > 0
-        ? '還有 ' + wan(short) + ' 的稅源缺口，需要另外準備。'
-        : '現金足以繳稅，不需要為繳稅變賣資產。'));
-
-  return { cash:cash, short:short, cover:cover };
-}
-
 /* ── P4 保險額度 ────────────────────────────────────── */
-function renderP4(t, b3){
+function renderP4(t){
   var p = state.p4;
   var totalPremium = p.premium * p.term;
   var leverage = totalPremium > 0 ? p.cover / totalPremium : 0;
-  var gapCover = b3.short > 0 ? Math.min(100, p.cover / b3.short * 100) : 100;
+  var gap = Math.max(0, t.tax);
+  var gapCover = gap > 0 ? p.cover / gap * 100 : 100;
 
   setText('p4CoverView', wan(p.cover));
   setText('p4CoverVal', wan(p.cover));
@@ -1871,12 +1837,13 @@ function renderP4(t, b3){
   });
 
   setText('p4QuotaCover', fmt(p.cover));
-  setText('p4QuotaGap', fmt(b3.short));
+  setText('p4QuotaGap', fmt(gap));
   setText('p4TotalPremium', wan(totalPremium));
   setText('p4Leverage', fmt1(leverage) + ' 倍');
-  setText('p4GapCover', pct(gapCover));
+  setText('p4GapCover', gap > 0 ? pct(gapCover) : '免稅');
   setText('p4Formula', '保額 ' + wan(p.cover) + ' ÷ 總繳 ' + wan(totalPremium)
-    + ' ≈ ' + fmt1(leverage) + ' 倍　·　可覆蓋稅源缺口 ' + pct(gapCover));
+    + ' ≈ ' + fmt1(leverage) + ' 倍　·　'
+    + (gap > 0 ? '保額為應納稅額的 ' + pct(gapCover) : '目前沒有應納稅額'));
 
   var excess = Math.max(0, p.cover - RULES.basicExempt);
   setText('srcEstate', excess > 0
@@ -1888,14 +1855,14 @@ function renderP4(t, b3){
 }
 
 /* ── 摘要同步 ───────────────────────────────────────── */
-function renderMeta(t, heirs, b3, freedom){
+function renderMeta(t, heirs, freedom){
   var map = {
     a1: familySummary(),
     a2: '可自由 ' + wan(freedom),
     a3: state.adv && ADV[state.adv] ? ADV[state.adv].name : '未選擇',
     b1: (FLOW[state.flow] || FLOW.heir).name,
     b2: '稅 ' + wan(t.tax),
-    b3: b3.short > 0 ? '缺口 ' + wan(b3.short) : '現金足夠'
+    b3: '5 種方式'
   };
   $$('[data-meta]').forEach(function(el){
     var k = el.getAttribute('data-meta');
@@ -1923,9 +1890,8 @@ function refresh(){
   renderB1();
   var t = calcTax();
   renderB2(t);
-  var b3 = renderB3(t);
-  renderP4(t, b3);
-  renderMeta(t, heirs, b3, freedom);
+  renderP4(t);
+  renderMeta(t, heirs, freedom);
   save();
 }
 
@@ -2003,9 +1969,6 @@ function bind(){
   if(farm) farm.addEventListener('input', function(e){ state.tax.farm = clamp(e.target.value, 0, state.assets); refresh(); });
   var other = document.getElementById('b2Other');
   if(other) other.addEventListener('input', function(e){ state.tax.other = clamp(e.target.value, 0, 3000); refresh(); });
-
-  var cash = document.getElementById('b3CashRatio');
-  if(cash) cash.addEventListener('input', function(e){ state.cashRatio = clamp(e.target.value, 0, 100); refresh(); });
 
   var cover = document.getElementById('p4Cover');
   if(cover) cover.addEventListener('input', function(e){ state.p4.cover = clamp(e.target.value, 0, 20000); refresh(); });

@@ -8,7 +8,7 @@
   - `insurance-needs.html`（人生收支曲線圖）第 3 頁可把客戶姓名、月收入、風險順序與保障內容「儲存客戶資料」，每次儲存都是新的一筆（保留歷程），存在 Supabase `public.insurance_plans`（RLS 只限本人；不含生日、性別等個資）；儲存後可在「人生圖資料」搜尋與回看
 - `client-plans.html` 人生圖資料（業務同仁登入後，搜尋自己儲存的客戶人生圖規劃：第 2 頁的風險優先順序、各項保障建議與月收入；可依姓名／風險／保障項目／金額關鍵字與期間篩選，展開查看每次規劃快照；RLS 只讀本人，管理員可讀全部）
   - 相關 SQL：`supabase-schema-insurance-plans.sql`（**第一次使用「儲存客戶資料」前需先執行**）
-- `estate-planning.html` 資產傳承：二大重點 × 六問（A 分配：給誰／給多少／怎麼給；B 稅務：誰繳／繳多少／怎麼繳；含法定繼承人分配與特留分試算、遺產稅＋每戶 3,740 萬死亡給付額度的最低稅負試算、稅源缺口、三題快速檢核與諮詢摘要列印；元件在 `components/`：`inheritance-steps.js`、`heir-allocator.js`、`tax-calculator.js`）
+- `estate-planning.html` 資產傳承：二大重點 × 六問（A 分配：給誰／給多少／怎麼給；B 稅務：誰繳／繳多少／怎麼繳；含法定繼承人分配與特留分試算、遺產稅＋每戶 3,740 萬死亡給付額度的最低稅負試算、稅源需求、三題快速檢核與諮詢摘要列印；元件在 `components/`：`inheritance-steps.js`、`heir-allocator.js`、`tax-calculator.js`）
 - `90day.html`（宸功出擊90天）的個人進度（目標設定、週次與模組打勾）跟著登入帳號存在 Supabase `public.cg90_progress`（一人一筆，RLS 保護），並在本機留一份 mirror
   - 相關 SQL：`supabase-schema-90day-progress.sql`（**第一次使用前需先在 SQL Editor 執行**）
 - `goal-system.html` 一定要宸功專區（分「個人專區」、「通訊處專區」、「通訊處排行」與「歷史資料」：個人區設定每月目標 FYC／保費／件數 → 自動換算每週行動量，並對照個人實績；另有年度目標與「12 個月目標一覽」，可把年度值平均帶入空白月份；通訊處區彙整全體同仁的目標總額與合計實績，只顯示合計、不列個人明細；排行區列出各項實績指標的前 10 名與數值；歷史資料區可回查月／季／年的個人目標與實績、通訊處合計與排行歷史（含「我的名次」））
