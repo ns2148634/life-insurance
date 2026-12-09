@@ -39,12 +39,12 @@ body{
   padding-bottom:env(safe-area-inset-bottom);
 }
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
-button{cursor:pointer;}
+button{cursor:pointer;background:none;border:none;}
 a{color:inherit;}
 
 /* ---------- Header ---------- */
-header{max-width:1180px;margin:0 auto;padding:34px 32px 30px;border-bottom:1px solid var(--border);}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:30px;}
+header{max-width:1180px;margin:0 auto;padding:32px 32px 26px;border-bottom:1px solid var(--border);}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:26px;}
 .crest-row{display:flex;align-items:center;gap:13px;}
 .crest{width:38px;height:38px;flex-shrink:0;border-radius:10px;overflow:hidden;
   border:1px solid var(--gold-line);box-shadow:0 2px 10px rgba(0,0,0,.28);}
@@ -57,124 +57,49 @@ header{max-width:1180px;margin:0 auto;padding:34px 32px 30px;border-bottom:1px s
 .back-link:hover,.back-link:focus-visible{border-color:var(--amber-line);color:var(--amber-lt);
   background:var(--amber-dim);outline:none;}
 .kicker{font-size:11.5px;letter-spacing:3.4px;color:var(--amber);text-transform:uppercase;font-weight:600;}
-h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(29px,4.6vw,48px);
-  line-height:1.3;letter-spacing:1px;margin:14px 0 14px;}
+h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(27px,4.2vw,44px);
+  line-height:1.32;letter-spacing:1px;margin:12px 0 10px;}
 h1 span{color:var(--amber);}
-.sub{color:var(--muted);font-size:15px;line-height:1.95;max-width:66ch;}
-.hero-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin-top:26px;}
-.hero-chip{background:rgba(255,255,255,.028);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
-.hero-chip b{display:block;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--amber-lt);
-  font-weight:600;letter-spacing:.5px;line-height:1.2;}
-.hero-chip span{display:block;font-size:12.5px;color:var(--hint);letter-spacing:.4px;margin-top:4px;}
+.sub{color:var(--muted);font-size:15px;line-height:1.95;max-width:70ch;}
+.sub b{color:var(--amber-lt);font-weight:600;}
 
-/* ---------- Section 共通 ---------- */
-main{max-width:1180px;margin:0 auto;padding:8px 32px 64px;}
-.section{padding-top:54px;scroll-margin-top:20px;}
-.section-head{display:flex;align-items:flex-start;gap:15px;margin-bottom:22px;}
-.s-no{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:2px;color:var(--amber);
+/* ---------- 分頁導覽 ---------- */
+.pager{position:sticky;top:0;z-index:50;max-width:1180px;margin:0 auto;padding:10px 32px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  background:rgba(13,26,38,.96);border-bottom:1px solid var(--border);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}
+.pg{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:8px 10px;
+  border:1px solid transparent;border-radius:11px;color:var(--muted);font-size:13px;font-weight:500;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;}
+.pg i{flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  border:1px solid var(--border);font-family:'Cormorant Garamond',serif;font-style:normal;
+  font-size:14px;font-weight:700;color:var(--hint);transition:all .18s ease;}
+.pg span{white-space:nowrap;}
+.pg:hover,.pg:focus-visible{border-color:var(--amber-line);background:var(--amber-dim);color:var(--text);outline:none;}
+.pg.on{border-color:var(--amber-line);background:var(--amber-dim);color:var(--amber-lt);font-weight:600;}
+.pg.on i{border-color:var(--amber);background:var(--amber);color:var(--ink);}
+
+/* ---------- 頁面 ---------- */
+main{max-width:1180px;margin:0 auto;padding:0 32px 64px;}
+.page{display:none;padding-top:30px;}
+.page.on{display:block;animation:pageIn .28s ease both;}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.page-head{display:flex;align-items:flex-start;gap:15px;margin-bottom:20px;}
+.s-no{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:2px;color:var(--amber);
   border:1px solid var(--amber-line);border-radius:999px;padding:6px 12px;flex:0 0 auto;margin-top:3px;
   background:var(--amber-dim);font-weight:600;}
-.s-title{font-family:'Noto Serif TC',serif;font-size:clamp(21px,2.5vw,27px);font-weight:700;letter-spacing:.5px;}
-.s-sub{font-size:13.5px;color:var(--hint);margin-top:7px;line-height:1.8;}
-/* ---------- A. 二大重點 × 六問手風琴 ---------- */
-.step{position:relative;background:var(--ink-card);border:1px solid var(--border);border-radius:var(--rl);
-  overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;}
-.step::before{content:'';position:absolute;left:22px;right:22px;top:0;height:2px;
-  background:linear-gradient(90deg,var(--amber),rgba(245,158,11,0));opacity:.5;}
-.step.open{border-color:var(--amber-line);box-shadow:0 18px 44px rgba(0,0,0,.32);
-  background:linear-gradient(160deg,rgba(245,158,11,.075),rgba(24,42,58,.92) 44%);}
-.step-head{display:flex;align-items:center;gap:15px;width:100%;background:none;border:none;
-  color:inherit;text-align:left;padding:22px 24px;min-height:74px;}
-.step-head:focus-visible{outline:2px solid var(--amber-line);outline-offset:-4px;}
-.step-no{font-family:'Cormorant Garamond',serif;font-size:28px;color:rgba(255,255,255,.2);
-  letter-spacing:1px;flex:0 0 auto;transition:color .25s ease;}
-.step.open .step-no{color:var(--amber);}
-.step-ico{width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border-radius:12px;
-  border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--muted);
-  transition:color .25s ease,border-color .25s ease,background .25s ease;}
-.step-ico svg{width:22px;height:22px;}
-.step.open .step-ico{border-color:var(--amber-line);background:var(--amber-dim);color:var(--amber);}
-.step-main{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;}
-.step-title{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;letter-spacing:.5px;}
-.step-lead{font-size:13px;color:var(--hint);}
-.step-chev{width:20px;height:20px;color:var(--hint);flex:0 0 auto;transition:transform .3s ease,color .3s ease;}
-.step-chev svg{width:20px;height:20px;display:block;}
-.step.open .step-chev{transform:rotate(180deg);color:var(--amber);}
-.step-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1);}
-.step.open .step-panel{grid-template-rows:1fr;}
-.step-panel-inner{overflow:hidden;}
-.step-desc{font-size:14.5px;line-height:1.95;color:var(--muted);padding:0 24px 16px;
-  border-bottom:1px dashed rgba(255,255,255,.08);margin-bottom:16px;}
-.step-points{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
-  gap:12px;padding:0 24px 18px;}
-.step-point{background:rgba(0,0,0,.18);border:1px solid var(--border);border-radius:12px;padding:13px 15px;}
-.sp-t{display:block;font-size:13.5px;font-weight:600;color:var(--amber-lt);margin-bottom:6px;letter-spacing:.4px;}
-.sp-d{display:block;font-size:13px;line-height:1.85;color:var(--muted);}
-.step-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 24px 16px;}
-.st-label{font-size:11.5px;letter-spacing:2px;color:var(--hint);text-transform:uppercase;margin-right:4px;}
-.step-tool{font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--gold-line);
-  color:var(--gold-lt);background:rgba(194,151,79,.07);}
-.step-warn{margin:0 24px 22px;font-size:12.5px;line-height:1.8;color:#e2ada2;
-  background:rgba(214,100,90,.08);border-left:2px solid rgba(214,100,90,.5);border-radius:0 10px 10px 0;
-  padding:11px 14px;}
-.step-link{height:26px;display:grid;place-items:center;}
-.step-link span{width:1px;height:26px;background:linear-gradient(180deg,var(--amber-line),transparent);}
-.steps-order{margin-top:20px;font-size:13px;line-height:1.9;color:var(--hint);
-  border-left:2px solid var(--amber-line);padding-left:14px;}
-.steps-order b{color:var(--amber-lt);}
-
-/* ---------- A2. 二大重點 × 六問 ---------- */
-.steps-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px;}
-.sl-item{display:flex;align-items:center;gap:11px;padding:13px 15px;border-radius:13px;
-  border:1px solid var(--border);background:rgba(255,255,255,.028);}
-.sl-no{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:10px;
-  font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--amber-lt);
-  background:var(--amber-dim);border:1px solid var(--amber-line);}
-.sl-main{min-width:0;}
-.sl-main b{display:block;font-family:'Noto Serif TC',serif;font-size:16px;letter-spacing:.5px;}
-.sl-main em{display:block;font-style:normal;font-size:12px;color:var(--hint);margin-top:3px;}
-.steps-group{display:grid;gap:8px;}
-.steps-group + .steps-group{margin-top:16px;}
-.steps-group-head{display:flex;align-items:center;gap:12px;padding:2px 2px 10px;}
-.sg-no{width:32px;height:32px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;
-  font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--amber-lt);
-  background:var(--amber-dim);border:1px solid var(--amber-line);}
-.sg-main{min-width:0;flex:1;}
-.sg-title{font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700;letter-spacing:.6px;}
-.sg-lead{font-size:12.5px;color:var(--hint);margin-top:3px;}
-.sg-count{flex:0 0 auto;font-size:11.5px;color:var(--hint);border:1px solid var(--border);
-  border-radius:999px;padding:4px 9px;}
-.steps-gap{height:12px;}
-.step-ask{display:flex;gap:9px;align-items:flex-start;margin:0 24px 13px;padding:11px 14px;
-  border-radius:10px;border:1px solid var(--amber-line);background:var(--amber-dim);
-  font-size:13.5px;line-height:1.75;color:var(--amber-lt);}
-.step-ask b{flex:0 0 auto;font-size:10.5px;letter-spacing:1.5px;color:var(--amber);margin-top:3px;}
-.step-ask span{min-width:0;}
-.step-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 24px 16px;}
-.sf-node{font-size:12px;line-height:1.5;padding:6px 10px;border-radius:8px;
-  border:1px solid var(--gold-line);background:rgba(194,151,79,.07);color:var(--gold-lt);}
-.sf-arrow{font-size:12px;color:var(--hint);}
-.step-quote{margin:0 24px 16px;padding:11px 14px;border-left:3px solid var(--gold);
-  background:rgba(194,151,79,.06);border-radius:0 10px 10px 0;
-  font-family:'Noto Serif TC',serif;font-size:14px;line-height:1.8;color:var(--gold-lt);}
-.step-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 14px;}
-.step-cta{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
-  border:1px solid var(--amber-line);background:var(--amber-dim);color:var(--amber-lt);
-  font-size:12.5px;text-decoration:none;transition:background .2s ease,border-color .2s ease;}
-.step-cta:hover,.step-cta:focus-visible{background:rgba(245,158,11,.18);border-color:var(--amber);outline:none;}
-
-/* ---------- B. 試算器 ---------- */
-.calc{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:20px;align-items:start;}
-.calc-col{display:grid;gap:16px;min-width:0;}
-.calc-output{position:sticky;top:18px;}
+.s-title{font-family:'Noto Serif TC',serif;font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:.5px;
+  outline:none;}
+.s-title:focus-visible{outline:2px solid var(--amber-line);outline-offset:3px;border-radius:4px;}
+.s-sub{font-size:13.5px;color:var(--hint);margin-top:7px;line-height:1.85;}
+/* ---------- P1 總覽 ---------- */
 .fcard{background:var(--ink-card);border:1px solid var(--border);border-radius:var(--rl);padding:20px 22px;}
-.fc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.fc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
 .fc-title{font-family:'Noto Serif TC',serif;font-size:16.5px;font-weight:700;letter-spacing:.4px;}
-.fc-hint{font-size:12px;color:var(--hint);margin-top:5px;line-height:1.6;}
+.fc-hint{font-size:12px;color:var(--hint);margin-top:5px;line-height:1.65;}
 .fc-badge{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--amber-lt);
   background:var(--amber-dim);border:1px solid var(--amber-line);border-radius:999px;
   padding:5px 12px;flex:0 0 auto;white-space:nowrap;letter-spacing:.3px;}
-.fc-badge-dim{color:var(--gold-lt);background:rgba(194,151,79,.08);border-color:var(--gold-line);}
 .money-row{display:flex;align-items:center;gap:16px;}
 .rng{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:6px;border-radius:999px;
   background:linear-gradient(90deg,var(--amber) var(--fill,60%),rgba(255,255,255,.10) var(--fill,60%));
@@ -185,8 +110,9 @@ main{max-width:1180px;margin:0 auto;padding:8px 32px 64px;}
 .rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--amber-lt);
   border:3px solid var(--ink-card);box-shadow:0 0 0 1px var(--amber-line);cursor:grab;}
 .rng:focus-visible{box-shadow:0 0 0 3px rgba(245,158,11,.22);}
-.rng-sm{height:5px;margin:10px 0 2px;}
+.rng-sm{height:5px;margin:8px 0;}
 .rng-sm::-webkit-slider-thumb{width:18px;height:18px;}
+.rng-sm::-moz-range-thumb{width:15px;height:15px;}
 .money-box{display:flex;align-items:baseline;gap:4px;padding:8px 12px;border-radius:10px;
   border:1px solid var(--border);background:rgba(0,0,0,.22);flex:0 0 auto;transition:border-color .2s ease;}
 .money-box:focus-within{border-color:var(--amber-line);}
@@ -194,101 +120,255 @@ main{max-width:1180px;margin:0 auto;padding:8px 32px 64px;}
   font-weight:700;color:var(--amber-lt);font-variant-numeric:tabular-nums;-moz-appearance:textfield;}
 .money-num::-webkit-outer-spin-button,.money-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
 .money-unit{font-size:11.5px;color:var(--hint);}
-.money-box-sm{padding:5px 10px;}
-.money-box-sm .money-num{width:58px;font-size:14px;}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
-.chip{font-size:12px;padding:7px 13px;min-height:32px;border-radius:999px;border:1px solid var(--border);
+.chip{font-size:12px;padding:7px 13px;min-height:34px;border-radius:999px;border:1px solid var(--border);
   background:rgba(255,255,255,.03);color:var(--muted);transition:all .18s ease;}
 .chip:hover,.chip:focus-visible{border-color:var(--amber-line);color:var(--amber-lt);
   background:var(--amber-dim);outline:none;}
-.sub-field{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.08);}
-.sub-label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);letter-spacing:.3px;}
-.sub-label b{color:var(--amber-lt);font-variant-numeric:tabular-nums;}
-.ded-fixed{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;
-  padding:10px 0 12px;border-bottom:1px dashed rgba(255,255,255,.08);color:var(--muted);}
-.ded-fixed b{color:var(--text);font-weight:600;}
-.ded-row{display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:13.5px;}
-.ded-row:last-child{border-bottom:none;padding-bottom:2px;}
-.ded-name{color:var(--muted);display:flex;flex-direction:column;gap:2px;}
-.ded-note{font-size:11px;color:var(--hint);}
-.ded-ctrl{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
-.ded-ctrl b{font-size:13.5px;color:var(--text);font-weight:600;}
-.ded-check{cursor:pointer;}
-.ded-check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:6px;
-  border:1px solid var(--border);background:rgba(0,0,0,.22);position:relative;cursor:pointer;
-  transition:all .18s ease;flex:0 0 auto;}
-.ded-check input:checked{background:var(--amber);border-color:var(--amber);}
-.ded-check input:checked::after{content:'';position:absolute;left:6px;top:2.5px;width:6px;height:10px;
-  border:2px solid var(--ink);border-top:0;border-left:0;transform:rotate(42deg);}
-.ded-check input:focus-visible{outline:2px solid var(--amber-line);outline-offset:2px;}
-.ded-check input:disabled{opacity:.35;cursor:not-allowed;}
+.calc-note{font-size:11.5px;line-height:1.8;color:var(--hint);margin-top:12px;}
+.asset-card{margin-bottom:18px;}
+
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;}
+.point-card{background:var(--ink-card);border:1px solid var(--border);border-radius:var(--rl);padding:20px 20px 12px;}
+.pc-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:8px;
+  border-bottom:1px dashed rgba(255,255,255,.09);}
+.pc-no{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;
+  font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--amber-lt);
+  background:var(--amber-dim);border:1px solid var(--amber-line);}
+.pc-head h3{font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;letter-spacing:.6px;}
+.pc-head p{font-size:12px;color:var(--hint);margin-top:2px;letter-spacing:.4px;}
+.q-row{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 4px;
+  border-bottom:1px solid rgba(255,255,255,.06);text-align:left;color:inherit;transition:background .16s ease;}
+.q-row:last-child{border-bottom:none;}
+.q-row:hover,.q-row:focus-visible{background:var(--amber-dim);outline:none;border-radius:8px;}
+.qr-no{flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  font-size:11px;font-weight:700;color:var(--amber);background:var(--amber-dim);
+  border:1px solid var(--amber-line);}
+.qr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.qr-title{font-size:14px;font-weight:600;color:var(--text);}
+.qr-sub{font-size:11.5px;color:var(--hint);}
+.qr-meta{flex:0 0 auto;max-width:44%;text-align:right;font-size:11px;color:var(--amber-lt);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
+.qr-arrow{flex:0 0 auto;font-size:14px;color:var(--hint);}
+
+.ins-banner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;width:100%;
+  margin-top:18px;padding:20px 22px;border-radius:var(--rl);border:1px solid var(--amber-line);
+  background:linear-gradient(135deg,var(--amber-dim),rgba(0,0,0,0) 72%);text-align:left;color:inherit;
+  transition:border-color .2s ease,transform .18s ease;}
+.ins-banner:hover,.ins-banner:focus-visible{border-color:var(--amber);transform:translateY(-1px);outline:none;}
+.ib-kicker{display:block;font-size:10.5px;letter-spacing:2.4px;color:var(--amber);text-transform:uppercase;}
+.ib-title{display:block;font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700;margin-top:4px;letter-spacing:.4px;}
+.ib-desc{display:block;font-size:12.5px;line-height:1.7;color:var(--hint);margin-top:5px;}
+.ib-arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--amber-line);background:var(--amber-dim);color:var(--amber-lt);font-size:17px;}
+.note-line{font-size:11.5px;line-height:1.85;color:var(--hint);margin-top:16px;}
+/* ---------- A. 分配 ---------- */
+.seg{display:inline-flex;gap:4px;padding:4px;margin-bottom:18px;max-width:100%;overflow-x:auto;
+  border:1px solid var(--border);border-radius:999px;background:rgba(0,0,0,.18);}
+.seg-btn{flex:0 0 auto;min-height:40px;padding:9px 16px;border-radius:999px;font-size:13px;
+  color:var(--muted);white-space:nowrap;transition:all .18s ease;}
+.seg-btn:hover,.seg-btn:focus-visible{color:var(--text);outline:none;}
+.seg-btn.on{background:var(--amber-dim);color:var(--amber-lt);font-weight:600;
+  box-shadow:inset 0 0 0 1px var(--amber-line);}
+.tabpane{display:none;}
+.tabpane.on{display:block;}
+.ask-line{display:flex;gap:9px;align-items:flex-start;margin-bottom:14px;padding:11px 14px;
+  border-radius:10px;border:1px solid var(--amber-line);background:var(--amber-dim);
+  font-size:14px;line-height:1.7;color:var(--amber-lt);}
+.ask-line b{flex:0 0 auto;font-size:10.5px;letter-spacing:1.5px;margin-top:3px;}
+
+.law-list{list-style:none;display:grid;gap:8px;}
+.law-list li{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:10px;
+  border:1px solid var(--border);background:rgba(255,255,255,.02);}
+.law-no{flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:var(--amber-lt);
+  border:1px solid var(--amber-line);background:var(--amber-dim);}
+.law-list b{display:block;font-size:13.5px;color:var(--text);}
+.law-list em{display:block;font-style:normal;font-size:11.5px;color:var(--hint);margin-top:2px;line-height:1.6;}
+.fcard + .fcard{margin-top:14px;}
+
+.family-list{display:grid;gap:0;}
+.f-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;
+  border-bottom:1px dashed rgba(255,255,255,.08);}
+.f-row:last-child{border-bottom:none;}
+.f-name{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--text);}
+.f-name em{font-style:normal;font-size:11px;color:var(--hint);}
 .stepper{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--border);border-radius:999px;
   padding:3px;background:rgba(0,0,0,.22);flex:0 0 auto;}
-.stepper button{width:28px;height:28px;border-radius:50%;border:none;background:transparent;
-  color:var(--muted);font-size:16px;line-height:1;display:grid;place-items:center;transition:all .16s ease;}
-.stepper button:hover,.stepper button:focus-visible{background:var(--amber-dim);color:var(--amber);outline:none;}
-.stepper b{min-width:16px;text-align:center;font-size:13.5px;color:var(--amber-lt);
+.stepper button{width:32px;height:32px;border-radius:50%;font-size:17px;line-height:1;
+  display:grid;place-items:center;color:var(--muted);transition:all .16s ease;}
+.stepper button:hover,.stepper button:focus-visible{background:var(--amber-dim);color:var(--amber);
+  outline:none;}
+.stepper button:disabled{opacity:.28;cursor:not-allowed;}
+.stepper button:disabled:hover{background:transparent;color:var(--muted);}
+.stepper b{min-width:18px;text-align:center;font-size:14px;color:var(--amber-lt);
   font-variant-numeric:tabular-nums;}
-.st-unit{font-size:10.5px;color:var(--hint);margin-right:3px;}
-.premium-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
-  padding-top:14px;border-top:1px dashed rgba(255,255,255,.08);font-size:13px;color:var(--muted);}
-.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;
-  min-height:44px;padding:11px 16px;border-radius:10px;border:1px solid var(--gold-line);
-  background:rgba(194,151,79,.07);color:var(--gold-lt);font-size:13px;font-weight:500;transition:all .2s ease;}
-.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(194,151,79,.14);border-color:var(--gold);outline:none;}
-.calc-note{font-size:11.5px;line-height:1.75;color:var(--hint);padding:0 2px;}
-.ins-flags{margin-top:12px;border-top:1px dashed rgba(255,255,255,.08);padding-top:4px;}
-.ins-flags .ded-row{padding:9px 0;font-size:12.5px;}
-.ins-quota{margin-top:14px;margin-bottom:0;padding:12px 14px;border:1px solid var(--border);
-  border-radius:12px;background:rgba(0,0,0,.18);}
-.ins-quota .cover-head b{font-size:17px;}
-.calc-sync-note{font-size:11px;line-height:1.7;color:var(--hint);margin-top:10px;
-  border-left:2px solid var(--amber-line);padding-left:9px;}
-.household-locked .stepper{display:none;}
-.household-locked #tx-spouse{opacity:.45;cursor:not-allowed;}
-.ins-tax{margin-top:16px;}
-/* ---------- B2. 試算結果面板 ---------- */
-.rcard{position:relative;background:linear-gradient(170deg,rgba(245,158,11,.10),var(--ink-card) 38%);
-  border:1px solid var(--amber-line);border-radius:var(--rl);padding:24px 24px 20px;overflow:hidden;}
+.law-result{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid var(--amber-line);
+  background:var(--amber-dim);}
+.lr-kicker{display:block;font-size:10.5px;letter-spacing:2px;color:var(--amber);}
+.law-result b{display:block;margin-top:4px;font-family:'Noto Serif TC',serif;font-size:18px;
+  color:var(--amber-lt);line-height:1.5;}
+.law-result p{margin-top:5px;font-size:12.5px;line-height:1.75;color:var(--muted);}
+.heir{border:1px solid var(--border);border-radius:var(--rl);background:var(--ink-card);padding:20px 22px 18px;}
+.heir-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;}
+.heir-title{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;letter-spacing:.3px;}
+.heir-sub{font-size:12px;line-height:1.75;color:var(--hint);margin-top:5px;max-width:62ch;}
+.heir-base{flex:0 0 auto;text-align:right;font-size:11.5px;color:var(--hint);}
+.heir-base b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--amber-lt);line-height:1.2;}
+.heir-base em{display:block;font-style:normal;font-size:10px;color:var(--hint);margin-top:2px;}
+.link-btn{align-self:flex-start;margin-top:8px;padding:4px 0;min-height:32px;font-size:12px;
+  color:var(--amber-lt);text-decoration:underline;text-underline-offset:3px;text-align:left;}
+.link-btn:hover,.link-btn:focus-visible{color:var(--amber);outline:none;}
+.heir-table-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.heir-table{width:100%;min-width:470px;border-collapse:collapse;font-size:12px;}
+.heir-caption{text-align:left;font-size:10.5px;letter-spacing:1.5px;color:var(--hint);padding-bottom:6px;}
+.heir-table th,.heir-table td{padding:8px 7px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);}
+.heir-table thead th{font-size:10.5px;font-weight:500;letter-spacing:1px;color:var(--hint);
+  border-bottom:1px solid rgba(255,255,255,.14);}
+.heir-table th:first-child,.heir-table td:first-child{text-align:left;}
+.heir-table tbody th{font-weight:500;color:var(--muted);}
+.heir-table tbody td b{display:block;font-family:'Cormorant Garamond',serif;font-size:16px;
+  color:var(--gold-lt);line-height:1.25;font-variant-numeric:tabular-nums;}
+.heir-table tbody td span{display:block;font-size:11px;color:var(--hint);margin-top:1px;}
+.hr-tag{display:inline-block;font-style:normal;font-size:9.5px;color:#d9a441;
+  border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:1px 6px;margin-left:5px;
+  vertical-align:1px;line-height:1.5;}
+.hr-empty{text-align:left!important;color:var(--hint);font-size:11.5px;line-height:1.7;}
+.heir-total th,.heir-total td{border-bottom:none;border-top:1px solid rgba(255,255,255,.16);padding-top:9px;}
+.heir-total td b{color:var(--amber-lt);}
+.heir-table .col-custom{display:none;}
+.heir-table.is-custom .col-custom{display:table-cell;}
+.heir-table.is-custom{min-width:560px;}
+.heir-table td.is-low b{color:var(--bad);}
+.heir-free{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 13px;border-radius:10px;
+  border:1px solid rgba(245,158,11,.25);background:rgba(245,158,11,.07);}
+.hf-l{flex:1;min-width:0;display:flex;flex-direction:column;}
+.hf-l span{font-size:12px;color:var(--muted);}
+.hf-l em{font-style:normal;font-size:10px;color:var(--hint);margin-top:1px;}
+.heir-free b{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--amber-lt);white-space:nowrap;}
+.heir-note{margin-top:10px;font-size:10.5px;line-height:1.75;color:var(--hint);}
+
+/* ---------- A2 自訂比例 ---------- */
+.ratio-editor{margin-top:4px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.08);}
+.ratio-head{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--hint);margin-bottom:4px;}
+.ratio-head b{color:var(--amber-lt);font-variant-numeric:tabular-nums;}
+.ratio-row{display:grid;grid-template-columns:minmax(72px,110px) 1fr 52px;align-items:center;gap:10px;padding:3px 0;}
+.ratio-name{font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ratio-val{font-size:13px;font-weight:700;color:var(--amber-lt);text-align:right;font-variant-numeric:tabular-nums;}
+.switch{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;min-height:44px;
+  font-size:12.5px;color:var(--muted);cursor:pointer;}
+.switch input{appearance:none;-webkit-appearance:none;position:relative;width:40px;height:22px;
+  border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.12);
+  transition:background .2s ease,border-color .2s ease;flex:0 0 auto;}
+.switch input::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;
+  border-radius:50%;background:var(--muted);transition:left .2s ease,background .2s ease;}
+.switch input:checked{background:var(--amber);border-color:var(--amber);}
+.switch input:checked::after{left:20px;background:var(--ink);}
+.switch input:focus-visible{outline:2px solid var(--amber-line);outline-offset:2px;}
+.warn-box{margin-top:12px;padding:10px 12px;border-radius:0 9px 9px 0;
+  border-left:2px solid rgba(214,100,90,.55);background:rgba(214,100,90,.08);
+  font-size:12px;line-height:1.75;color:#e2ada2;}
+/* ---------- A3 給付方式 ---------- */
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.adv-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;
+  padding:18px;min-height:172px;border-radius:var(--rl);border:1px solid var(--border);
+  background:var(--ink-card);color:inherit;transition:border-color .2s ease,background .2s ease,transform .18s ease;}
+.adv-card:hover,.adv-card:focus-visible{border-color:var(--amber-line);transform:translateY(-1px);outline:none;}
+.adv-card.on{border-color:var(--amber);background:linear-gradient(160deg,var(--amber-dim),var(--ink-card) 72%);
+  box-shadow:0 0 0 1px var(--amber-line);}
+.adv-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;
+  border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--amber-lt);}
+.adv-ico svg{width:20px;height:20px;display:block;}
+.adv-name{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;letter-spacing:.4px;}
+.adv-desc{font-size:12.5px;line-height:1.7;color:var(--hint);}
+.adv-tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px;}
+.adv-tools span{font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--gold-line);
+  color:var(--gold-lt);background:rgba(194,151,79,.06);}
+.adv-card.is-static{cursor:default;min-height:0;}
+.adv-card.is-static:hover{transform:none;border-color:var(--border);}
+.pick-box{margin-top:16px;padding:16px 18px;border-radius:12px;border:1px dashed var(--amber-line);
+  background:rgba(0,0,0,.14);}
+.pick-box h4{font-family:'Noto Serif TC',serif;font-size:15px;color:var(--amber-lt);line-height:1.6;}
+.pick-box p{margin-top:6px;font-size:12.5px;line-height:1.8;color:var(--muted);}
+.pick-box .pick-note{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.1);
+  font-size:11.5px;color:var(--hint);}
+.pick-empty{font-size:12.5px;line-height:1.8;color:var(--hint);}
+
+/* ---------- B1 誰繳 ---------- */
+.flow-grid{display:grid;gap:8px;}
+.flow-item{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:56px;padding:12px 14px;
+  border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.02);
+  color:inherit;text-align:left;transition:all .18s ease;}
+.flow-item:hover,.flow-item:focus-visible{border-color:var(--amber-line);outline:none;}
+.flow-item.on{border-color:var(--amber-line);background:var(--amber-dim);}
+.flow-no{flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:var(--amber-lt);
+  border:1px solid var(--amber-line);background:var(--amber-dim);}
+.flow-main{min-width:0;flex:1;}
+.flow-title{display:block;font-size:13.5px;font-weight:600;color:var(--text);}
+.flow-desc{display:block;margin-top:2px;font-size:11.5px;line-height:1.65;color:var(--hint);}
+.flow-result{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--amber-line);
+  background:var(--amber-dim);font-size:13px;line-height:1.75;color:var(--amber-lt);}
+.flow-result b{color:var(--amber-lt);}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:4px;}
+.term{border:1px solid var(--border);border-radius:10px;padding:11px 13px;background:rgba(255,255,255,.02);}
+.term b{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber-lt);line-height:1.2;}
+.term span{display:block;margin-top:2px;font-size:11.5px;color:var(--hint);line-height:1.6;}
+.warn-line{margin-top:12px;padding-left:11px;border-left:2px solid rgba(214,100,90,.5);
+  font-size:12.5px;line-height:1.8;color:#e2ada2;}
+/* ---------- B2 / B3 試算 ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start;}
+.calc-col{display:grid;gap:14px;min-width:0;}
+.ded-list{display:grid;gap:0;margin-top:2px;}
+.ded-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;
+  border-bottom:1px dashed rgba(255,255,255,.08);font-size:13px;color:var(--muted);}
+.ded-row:last-child{border-bottom:none;}
+.ded-row b{font-size:13.5px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;}
+.ded-total{border-top:1px solid var(--border);border-bottom:none!important;margin-top:2px;padding-top:11px;color:var(--text);}
+.ded-total b{color:var(--amber-lt);font-size:15px;}
+.rcard{position:relative;overflow:hidden;padding:24px 24px 20px;border-radius:var(--rl);
+  border:1px solid var(--amber-line);
+  background:linear-gradient(170deg,rgba(245,158,11,.10),var(--ink-card) 38%);}
 .rcard::after{content:'';position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;
   background:radial-gradient(circle,rgba(245,158,11,.16),transparent 68%);pointer-events:none;}
-.rc-head{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:18px;margin-bottom:16px;}
+.rc-head{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:16px;margin-bottom:14px;}
 .rc-kicker{display:block;font-size:11.5px;letter-spacing:2.6px;color:var(--amber);text-transform:uppercase;}
 .rc-tax{display:flex;align-items:baseline;gap:7px;margin:8px 0 4px;}
-.rc-tax span{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5.4vw,52px);font-weight:700;
+.rc-tax span{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,50px);font-weight:700;
   color:#fff;letter-spacing:.5px;line-height:1;font-variant-numeric:tabular-nums;}
 .rc-tax em{font-style:normal;font-size:13px;color:var(--hint);}
 .rc-tax-sub{font-size:12.5px;color:var(--muted);}
 .rc-tax-sub b{color:var(--amber-lt);font-weight:600;}
-.rc-rows{display:grid;gap:9px;margin-bottom:18px;}
+.rc-rows{display:grid;gap:9px;margin-bottom:16px;}
 .rc-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--muted);}
 .rc-row b{font-size:13.5px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;text-align:right;}
 .rc-row b.hl{color:var(--amber-lt);font-size:15px;}
 .rc-row.total{border-top:1px dashed rgba(255,255,255,.14);padding-top:10px;margin-top:2px;}
-.tier{margin-bottom:18px;}
+.rc-foot{font-size:10.5px;line-height:1.75;color:rgba(255,255,255,.3);margin-top:14px;
+  border-top:1px dashed rgba(255,255,255,.08);padding-top:12px;}
+.tier{margin-bottom:14px;}
 .tier-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--hint);
   margin-bottom:8px;}
 .tier-note{font-family:'Cormorant Garamond',serif;letter-spacing:1px;color:var(--gold-lt);}
 .tier-bar{display:flex;height:9px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);}
-.tier-bar i{flex:1 1 0%;min-width:0;transition:flex-grow .45s cubic-bezier(.4,0,.2,1),opacity .3s ease;}
+.tier-bar i{flex:1 1 0%;min-width:0;transition:flex-grow .45s cubic-bezier(.4,0,.2,1);}
 .tier-bar i:nth-child(1){background:var(--amber);}
 .tier-bar i:nth-child(2){background:var(--gold-lt);}
 .tier-bar i:nth-child(3){background:#e2695b;}
-.tier-bar.is-empty{opacity:.5;}
-.tier-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;}
+.tier-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;}
 .tl-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--hint);}
+.tl-item b{color:var(--text);font-variant-numeric:tabular-nums;}
 .tl-dot{width:7px;height:7px;border-radius:2px;flex:0 0 auto;}
 .tl-dot.d0{background:var(--amber);}
 .tl-dot.d1{background:var(--gold-lt);}
 .tl-dot.d2{background:#e2695b;}
-.cover{margin-bottom:16px;}
-.cover-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);
-  margin-bottom:8px;}
-.cover-head b{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--amber-lt);}
+.cover{margin-top:14px;}
+.cover-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;
+  font-size:12.5px;color:var(--muted);}
+.cover-head b{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--amber-lt);}
+.cover-head b.ok{color:var(--ok);}
 .cover-head b.warn{color:var(--warn);}
 .cover-head b.bad{color:var(--bad);}
-.cover-head b.ok{color:var(--ok);}
 .cover-track{height:8px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;}
 .cover-track i{display:block;height:100%;width:0;border-radius:999px;background:var(--amber);
   transition:width .5s cubic-bezier(.4,0,.2,1),background .3s ease;}
@@ -296,242 +376,163 @@ main{max-width:1180px;margin:0 auto;padding:8px 32px 64px;}
 .cover-track i.warn{background:var(--warn);}
 .cover-track i.bad{background:var(--bad);}
 .cover-note{font-size:11.5px;line-height:1.7;color:var(--hint);margin-top:8px;}
-.gap-box{display:grid;gap:4px;border-radius:12px;padding:13px 15px;margin-bottom:18px;font-size:13px;
-  border:1px solid var(--border);background:rgba(0,0,0,.2);}
+.gap-box{display:grid;gap:4px;margin-top:14px;padding:13px 15px;border-radius:12px;
+  border:1px solid var(--border);background:rgba(0,0,0,.2);font-size:13px;}
 .gap-box b{font-size:13.5px;color:var(--text);}
 .gap-box span{font-size:12px;line-height:1.7;color:var(--hint);}
 .gap-box.bad{border-color:rgba(214,100,90,.4);background:rgba(214,100,90,.08);}
 .gap-box.bad b{color:#f0b3a9;}
 .gap-box.ok{border-color:rgba(127,201,163,.35);background:rgba(127,201,163,.07);}
 .gap-box.ok b{color:#a8ddc1;}
-.lever{border-top:1px dashed rgba(255,255,255,.1);padding-top:16px;}
-.lever-title{font-size:12px;letter-spacing:2px;color:var(--gold-lt);text-transform:uppercase;margin-bottom:12px;}
-.lever-grid{display:grid;gap:8px;}
-.lever-item{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;}
-.lv-l{color:var(--hint);}
-.lv-v{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--gold-lt);
-  white-space:nowrap;}
-.lv-v.ok{color:var(--ok);}
-.lv-v.bad{color:var(--bad);}
-.lever-note{font-size:11px;line-height:1.75;color:var(--hint);margin-top:12px;}
-.lever-formula{font-size:12px;line-height:1.7;color:var(--gold-lt);margin-top:11px;padding:8px 11px;
-  border:1px dashed rgba(255,255,255,.12);border-radius:9px;background:rgba(0,0,0,.2);
-  font-variant-numeric:tabular-nums;}
-.cmp-lever{margin-top:16px;}
-.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;}
-.cmp-col{border:1px solid var(--border);border-radius:10px;padding:11px 12px;background:rgba(0,0,0,.18);}
-.cmp-col.is-good{border-color:rgba(127,201,163,.35);background:rgba(127,201,163,.07);}
-.cmp-tag{display:block;font-size:10.5px;letter-spacing:1.2px;color:var(--hint);}
-.cmp-col b{display:block;margin-top:5px;font-family:'Cormorant Garamond',serif;font-size:20px;
-  color:var(--text);line-height:1.2;font-variant-numeric:tabular-nums;}
-.cmp-col.is-good b{color:#a8ddc1;}
-.cmp-sub{display:block;font-size:10.5px;line-height:1.6;color:var(--hint);margin-top:3px;}
-.cmp-diff{font-size:12.5px;line-height:1.65;color:var(--amber-lt);margin-top:10px;font-weight:600;}
-.btn-ghost:disabled{opacity:.42;cursor:not-allowed;border-color:var(--border);color:var(--hint);
-  background:rgba(255,255,255,.02);}
-.rc-foot{font-size:10.5px;line-height:1.7;color:rgba(255,255,255,.26);margin-top:14px;
-  border-top:1px dashed rgba(255,255,255,.08);padding-top:12px;}
-/* ---------- C. 保險稅務三題 ---------- */
-.plan-q{background:var(--ink-card);border:1px solid var(--border);border-radius:var(--rl);
-  padding:24px 24px 22px;margin-bottom:18px;}
-.plan-q-head{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
-.plan-q-kicker{font-size:11px;letter-spacing:2px;color:var(--amber);text-transform:uppercase;}
-.plan-q-title{font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700;line-height:1.55;letter-spacing:.3px;}
-.plan-q-sub{font-size:12.5px;line-height:1.85;color:var(--hint);max-width:72ch;}
-.q-item + .q-item{margin-top:16px;}
-.q-text{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.7;
-  color:var(--text);margin-bottom:9px;}
-.q-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-  width:19px;height:19px;margin-top:2px;border-radius:50%;background:rgba(245,158,11,.14);
-  border:1px solid var(--amber-line);color:var(--amber);font-size:11px;font-weight:700;}
-.q-opts{display:grid;gap:8px;}
-.q-opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;min-height:46px;
-  padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.02);
-  color:var(--muted);font-size:13.5px;line-height:1.6;transition:all .2s ease;}
-.q-opt:hover,.q-opt:focus-visible{border-color:rgba(245,158,11,.28);color:var(--text);outline:none;}
-.qo-mark{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);
-  flex:0 0 auto;position:relative;transition:all .2s ease;}
-.q-opt.on{border-color:var(--amber-line);background:var(--amber-dim);color:#fff;}
-.q-opt.on .qo-mark{border-color:var(--amber);background:var(--amber);}
-.q-opt.on .qo-mark::after{content:'';position:absolute;left:5px;top:3px;width:5px;height:9px;
-  border:2px solid var(--ink);border-top:0;border-left:0;transform:rotate(42deg);}
-.qo-label{flex:1;min-width:0;}
-.qo-label b{display:block;font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px;}
-.q-opt.on .qo-label b{color:#fff;}
-.plan-check{margin-top:14px;border:1px dashed rgba(255,255,255,.12);border-radius:10px;
-  padding:11px 13px;font-size:12px;line-height:1.8;color:var(--muted);background:rgba(0,0,0,.16);}
-.plan-hint{margin-top:10px;font-size:12px;line-height:1.85;color:var(--amber-lt);
-  border-left:2px solid var(--amber-line);padding-left:11px;}
-/* ---------- C2. 指定分配試算 ---------- */
-.step-slot{padding:0 24px 18px;}
-.heir{border:1px solid var(--border);border-radius:14px;background:rgba(0,0,0,.18);padding:18px 18px 16px;}
-.heir-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;}
-.heir-title{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;letter-spacing:.3px;}
-.heir-sub{font-size:12px;line-height:1.75;color:var(--hint);margin-top:5px;max-width:60ch;}
-.heir-base{flex:0 0 auto;text-align:right;font-size:11.5px;color:var(--hint);}
-.heir-base b{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber-lt);line-height:1.2;}
-.heir-base em{display:block;font-style:normal;font-size:10px;color:rgba(255,255,255,.3);margin-top:2px;}
-.heir-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;}
-.heir-presets .chip{font-size:11.5px;padding:6px 11px;min-height:30px;}
-.heir-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px;}
-.heir-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px;
-  border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.02);}
-.heir-name{display:flex;flex-direction:column;font-size:12.5px;color:var(--text);}
-.heir-name em{font-style:normal;font-size:10px;color:var(--hint);margin-top:1px;}
-.heir-table-wrap{margin-top:14px;overflow-x:auto;}
-.heir-table{width:100%;min-width:280px;border-collapse:collapse;font-size:12px;}
-.heir-caption{text-align:left;font-size:10.5px;letter-spacing:1.5px;color:var(--hint);padding-bottom:6px;}
-.heir-table th,.heir-table td{padding:8px 8px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);}
-.heir-table thead th{font-size:10.5px;font-weight:500;letter-spacing:1px;color:var(--hint);
-  border-bottom:1px solid rgba(255,255,255,.14);}
-.heir-table th:first-child,.heir-table td:first-child{text-align:left;}
-.heir-table tbody th{font-weight:500;color:var(--muted);}
-.heir-table tbody td b{display:block;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold-lt);line-height:1.25;}
-.heir-table tbody td span{display:block;font-size:11px;color:var(--hint);margin-top:1px;}
-.hr-tag{display:inline-block;font-style:normal;font-size:9.5px;color:#d9a441;border:1px solid rgba(245,158,11,.35);
-  border-radius:999px;padding:1px 6px;margin-left:5px;vertical-align:1px;}
-.hr-empty{text-align:left;color:var(--hint);font-size:11.5px;line-height:1.7;}
-.heir-total th,.heir-total td{border-bottom:none;border-top:1px solid rgba(255,255,255,.16);padding-top:9px;}
-.heir-total td b{color:var(--amber-lt);}
-.heir-free{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 13px;border-radius:10px;
-  border:1px solid rgba(245,158,11,.25);background:rgba(245,158,11,.07);}
-.hf-l{flex:1;min-width:0;display:flex;flex-direction:column;}
-.hf-l span{font-size:12px;color:var(--muted);}
-.hf-l em{font-style:normal;font-size:10px;color:var(--hint);margin-top:1px;}
-.heir-free b{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--amber-lt);white-space:nowrap;}
-.heir-free small{font-size:10.5px;color:var(--hint);white-space:nowrap;}
-.heir-warn{margin-top:10px;font-size:11.5px;line-height:1.7;color:#e2ada2;
-  background:rgba(214,100,90,.08);border-left:2px solid rgba(214,100,90,.5);border-radius:0 8px 8px 0;padding:8px 11px;}
-.heir-amend{margin-top:10px;font-size:10.5px;line-height:1.7;color:var(--hint);}
-.heir-note{margin-top:9px;font-size:10.5px;line-height:1.7;color:rgba(255,255,255,.3);}
-.stepper button:disabled{opacity:.28;cursor:not-allowed;}
-.stepper button:disabled:hover{background:transparent;color:var(--muted);}
-/* ---------- D. 諮詢摘要 ---------- */
-.summary-row{display:grid;gap:18px;align-items:start;max-width:680px;}
-.summary{background:linear-gradient(170deg,rgba(194,151,79,.09),var(--ink-card) 46%);
-  border:1px solid var(--gold-line);border-radius:var(--rl);padding:24px 22px;}
-.sm-title{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:var(--gold-lt);
-  letter-spacing:.6px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);}
-.sm-list{display:grid;gap:11px;margin-top:14px;}
-.sm-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12.5px;
-  color:var(--hint);}
-.sm-row b{font-size:13.5px;color:var(--text);font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
-.sm-row b.amber{color:var(--amber-lt);}
-.sm-note{font-size:11px;line-height:1.75;color:rgba(255,255,255,.3);margin-top:16px;
-  border-top:1px dashed rgba(255,255,255,.08);padding-top:12px;}
-.sm-empty{font-size:12px;line-height:1.8;color:var(--hint);margin-top:14px;}
+.src-grid{display:grid;gap:9px;margin-top:12px;}
+.src{border:1px solid var(--border);border-radius:11px;padding:12px 14px;background:rgba(255,255,255,.02);}
+.src b{display:block;font-size:13.5px;color:var(--text);}
+.src p{margin-top:4px;font-size:12px;line-height:1.72;color:var(--hint);}
+.src em{display:block;margin-top:5px;font-style:normal;font-size:11px;line-height:1.6;color:var(--amber-lt);}
 
-/* ---------- Footer ---------- */
+/* ---------- P4 保險額度 ---------- */
+.quota-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px;}
+.quota-item{border:1px solid var(--border);border-radius:11px;padding:12px;background:rgba(255,255,255,.02);}
+.quota-item span{display:block;font-size:11px;color:var(--hint);}
+.quota-item b{display:block;margin-top:4px;font-family:'Cormorant Garamond',serif;font-size:24px;
+  color:var(--text);line-height:1.1;font-variant-numeric:tabular-nums;}
+.quota-item b small{font-size:12px;color:var(--hint);font-family:'Noto Sans TC',sans-serif;font-weight:400;}
+.quota-item b i{font-style:normal;}
+.quota-item.is-main{border-color:var(--amber-line);background:var(--amber-dim);}
+.quota-item.is-main b{color:var(--amber-lt);}
+.inline-ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 0;border-top:1px dashed rgba(255,255,255,.08);}
+.inline-ctrl span{font-size:13px;color:var(--muted);}
+.inline-ctrl em{display:block;font-style:normal;font-size:10.5px;color:var(--hint);margin-top:2px;}
+.p4-rows{display:grid;gap:8px;margin-top:14px;}
+.p4-row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);}
+.p4-row b{font-size:13.5px;color:var(--text);font-variant-numeric:tabular-nums;text-align:right;}
+.p4-row.total{border-top:1px dashed var(--border);padding-top:9px;margin-top:2px;}
+.p4-row.total b{color:var(--amber-lt);font-size:15px;}
+.p4-formula{margin-top:12px;padding:9px 12px;border-radius:9px;border:1px dashed var(--border);
+  background:rgba(0,0,0,.16);font-size:12px;line-height:1.7;color:var(--gold-lt);
+  font-variant-numeric:tabular-nums;}
+.quota-note{font-size:11px;line-height:1.75;color:var(--hint);margin-top:10px;
+  border-left:2px solid var(--amber-line);padding-left:9px;}
+.page-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:18px;
+  border-top:1px solid var(--border);}
+.nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;
+  padding:11px 18px;border-radius:11px;border:1px solid var(--border);background:var(--ink-card);
+  color:var(--muted);font-size:13px;font-weight:600;transition:all .18s ease;}
+.nav-btn:hover,.nav-btn:focus-visible{border-color:var(--amber-line);color:var(--amber-lt);outline:none;}
+.nav-btn.primary{border-color:var(--amber-line);background:var(--amber-dim);color:var(--amber-lt);}
+
 footer{max-width:1180px;margin:0 auto;padding:26px 32px 40px;border-top:1px solid var(--border);
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;color:rgba(255,255,255,.28);
-  line-height:1.8;}
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11.5px;
+  color:rgba(255,255,255,.28);line-height:1.8;}
 footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
 
-/* ---------- 列印 / PDF ---------- */
-#printArea{display:none;}
-@media print{
-  @page{size:A4;margin:14mm 13mm;}
-  html,body{background:#fff!important;color:#101820!important;min-height:0!important;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  header,main,footer,.no-print{display:none!important;}
-  #printArea{display:block!important;font-family:'Noto Sans TC',sans-serif;color:#101820;}
-  .pp{font-size:11px;line-height:1.6;}
-  .pp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;
-    border-bottom:2px solid #b45309;padding-bottom:9px;margin-bottom:14px;}
-  .pp-brand{font-size:11px;letter-spacing:3px;color:#b45309;text-transform:uppercase;}
-  .pp-title{font-family:'Noto Serif TC',serif;font-size:21px;font-weight:700;margin-top:4px;}
-  .pp-meta{font-size:10.5px;color:#5a6672;text-align:right;line-height:1.7;}
-  .pp-sec{margin-bottom:13px;page-break-inside:avoid;}
-  .pp-h{font-family:'Noto Serif TC',serif;font-size:13px;font-weight:700;color:#8a5a12;
-    border-left:3px solid #f59e0b;padding-left:8px;margin-bottom:8px;}
-  .pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
-  .pp-item{border:1px solid #e2d8c6;border-radius:6px;padding:8px 10px;background:#fdfbf7;}
-  .pp-k{display:block;font-size:9.5px;color:#6b7280;letter-spacing:.4px;}
-  .pp-v{display:block;font-size:13px;font-weight:700;color:#101820;margin-top:3px;}
-  .pp-v.amber{color:#b45309;}
-  .pp-rows{display:grid;gap:5px;font-size:11px;}
-  .pp-row{display:flex;justify-content:space-between;border-bottom:1px dotted #d8cfc0;padding-bottom:4px;}
-  .pp-row b{font-weight:600;}
-  .pp-table{width:100%;border-collapse:collapse;font-size:10px;}
-  .pp-table th,.pp-table td{border-bottom:1px solid #e2d8c6;padding:4px 6px;text-align:right;}
-  .pp-table th:first-child,.pp-table td:first-child{text-align:left;}
-  .pp-table thead th{color:#6b7280;font-weight:600;font-size:9.5px;}
-  .pp-table tfoot th,.pp-table tfoot td{font-weight:700;color:#b45309;border-bottom:none;
-    border-top:1.5px solid #b45309;}
-  .pp-ul{margin:0;padding-left:16px;font-size:10.5px;line-height:1.8;color:#374151;}
-  .pp-note{font-size:9.5px;line-height:1.7;color:#6b7280;border-top:1px solid #e5e0d6;padding-top:8px;margin-top:10px;}
-  .pp-foot{display:flex;justify-content:space-between;font-size:9.5px;color:#6b7280;margin-top:10px;}
-}
+/* ---------- 淺色模式微調（其餘由 client-theme.css 接手） ---------- */
+html[data-cg-theme="light"] .fcard,
+html[data-cg-theme="light"] .point-card,
+html[data-cg-theme="light"] .heir,
+html[data-cg-theme="light"] .adv-card,
+html[data-cg-theme="light"] .flow-item,
+html[data-cg-theme="light"] .law-list li,
+html[data-cg-theme="light"] .term,
+html[data-cg-theme="light"] .src,
+html[data-cg-theme="light"] .quota-item,
+html[data-cg-theme="light"] .nav-btn{background:var(--cg-surface);border-color:var(--cg-gold-line);}
+html[data-cg-theme="light"] .fcard{box-shadow:var(--cg-shadow-sm);}
+html[data-cg-theme="light"] .pager{background:rgba(247,244,234,.96);}
+html[data-cg-theme="light"] .pg.on{background:var(--amber-dim);}
+html[data-cg-theme="light"] .pg.on i{background:var(--cg-brand);border-color:var(--cg-brand);color:#fff;}
+html[data-cg-theme="light"] .seg{background:var(--cg-surface-alt);border-color:var(--cg-gold-line);}
+html[data-cg-theme="light"] .pc-head,
+html[data-cg-theme="light"] .f-row,
+html[data-cg-theme="light"] .ded-row,
+html[data-cg-theme="light"] .ratio-editor,
+html[data-cg-theme="light"] .inline-ctrl,
+html[data-cg-theme="light"] .cover-track,
+html[data-cg-theme="light"] .tier-bar{border-color:#e6dfd0;}
+html[data-cg-theme="light"] .q-row{border-bottom-color:#eae3d4;}
+html[data-cg-theme="light"] .cover-track{background:#e7e0d1;}
+html[data-cg-theme="light"] .pick-box,
+html[data-cg-theme="light"] .p4-formula,
+html[data-cg-theme="light"] .flow-result,
+html[data-cg-theme="light"] .law-result{background:var(--cg-surface-alt);}
+html[data-cg-theme="light"] .gap-box{background:var(--cg-surface-alt);border-color:var(--cg-gold-line);}
+html[data-cg-theme="light"] .gap-box.bad{background:#fbeeeb;border-color:rgba(163,58,43,.35);}
+html[data-cg-theme="light"] .gap-box.bad b{color:var(--cg-danger);}
+html[data-cg-theme="light"] .gap-box.ok{background:#eef7f1;border-color:rgba(31,107,74,.3);}
+html[data-cg-theme="light"] .gap-box.ok b{color:var(--cg-ok);}
+html[data-cg-theme="light"] .warn-box{background:#fbeeeb;border-left-color:rgba(163,58,43,.55);color:var(--cg-danger);}
+html[data-cg-theme="light"] .warn-line{border-left-color:rgba(163,58,43,.5);color:var(--cg-danger);}
+html[data-cg-theme="light"] .adv-ico{background:var(--cg-surface-alt);border-color:var(--cg-gold-line);}
+html[data-cg-theme="light"] .adv-card.on{background:linear-gradient(160deg,var(--amber-dim),var(--cg-surface) 72%);}
+html[data-cg-theme="light"] .ins-banner{background:linear-gradient(135deg,rgba(194,151,79,.16),var(--cg-surface) 72%);
+  box-shadow:var(--cg-shadow-sm);}
+html[data-cg-theme="light"] .switch input{background:#dcd5c5;}
+html[data-cg-theme="light"] .switch input::after{background:#fff;}
+html[data-cg-theme="light"] .switch input:checked{background:var(--cg-brand);border-color:var(--cg-brand);}
+html[data-cg-theme="light"] .switch input:checked::after{background:#fff;}
+html[data-cg-theme="light"] footer{color:var(--cg-hint);}
+html[data-cg-theme="dark"] .qr-sub,
+html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
+.ctrl-val{font-size:13.5px;font-weight:700;color:var(--amber-lt);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.chip[aria-pressed="true"]{border-color:var(--amber-line);background:var(--amber-dim);color:var(--amber-lt);}
+.inline-ctrl .seg{margin-bottom:0;padding:3px;}
+.inline-ctrl .seg-btn{min-height:32px;padding:6px 10px;font-size:12px;}
+.flow-item.is-static{cursor:default;}
+.flow-item.is-static:hover{border-color:var(--border);}
+
 /* ---------- RWD ---------- */
 @media (max-width:1024px){
   .calc{grid-template-columns:1fr;}
-  .calc-output{position:static;}
+  .calc-col{grid-template-columns:1fr;}
 }
 @media (max-width:860px){
   header,main,footer{padding-left:22px;padding-right:22px;}
-  .section{padding-top:46px;}
+  .pager{padding-left:22px;padding-right:22px;}
 }
 @media (max-width:640px){
-  header{padding:24px 18px 22px;}
-  main{padding:4px 18px 52px;}
-  footer{padding:22px 18px 32px;flex-direction:column;gap:8px;}
-  h1{font-size:28px;}
+  header{padding:22px 16px 20px;}
+  .topbar{margin-bottom:20px;}
+  .pager{padding:8px 12px;gap:4px;}
+  .pg{flex-direction:column;gap:2px;padding:6px 2px;min-height:50px;font-size:11px;}
+  .pg i{width:20px;height:20px;font-size:12px;}
+  main{padding:0 16px 48px;}
+  .page{padding-top:22px;}
+  h1{font-size:26px;}
   .sub{font-size:14px;}
-  .hero-meta{grid-template-columns:1fr 1fr;gap:9px;}
-  .hero-chip{padding:11px 13px;}
-  .hero-chip b{font-size:20px;}
-  .section-head{gap:11px;}
-  .s-no{font-size:13px;padding:4px 9px;}
-  .step-head{padding:18px 16px;gap:11px;}
-  .step-no{font-size:22px;}
-  .step-ico{width:38px;height:38px;border-radius:10px;}
-  .step-ico svg{width:19px;height:19px;}
-  .step-title{font-size:17px;}
-  .step-desc{padding:0 16px 14px;font-size:14px;}
-  .step-points{padding:0 16px 16px;grid-template-columns:1fr;}
-  .step-tools{padding:0 16px 14px;}
-  .step-warn{margin:0 16px 18px;}
+  .points{grid-template-columns:1fr;}
+  .q-row{gap:8px;padding:12px 2px;flex-wrap:wrap;}
+  .qr-meta{order:3;max-width:100%;padding-left:30px;font-size:10.5px;}
+  .qr-arrow{display:none;}
+  .page-head{gap:11px;}
+  .s-no{font-size:12px;padding:4px 9px;}
+  .s-title{font-size:20px;}
+  .seg{width:100%;}
+  .seg-btn{flex:1;padding:9px 8px;font-size:12.5px;}
   .fcard{padding:18px 16px;}
-  .rcard{padding:20px 18px 18px;}
-  .money-row{flex-wrap:wrap;gap:6px;}
-  .rng{flex:1 1 100%;margin:8px 0 4px;}
-  .money-box{margin-left:auto;}
-  .plan-q{padding:20px 16px 18px;}
-  .q-opt{font-size:13px;padding:11px 12px;}
-  .heir{padding:15px 13px 13px;}
-  .step-slot{padding:0 16px 16px;}
-  .heir-controls{grid-template-columns:1fr;}
-  .heir-table{font-size:11px;min-width:0;table-layout:fixed;}
-  .heir-table th,.heir-table td{padding:7px 5px;}
-  .heir-table th:first-child,.heir-table td:first-child{width:33%;}
-  .heir-table th:nth-child(2),.heir-table td:nth-child(2),
-  .heir-table th:nth-child(3),.heir-table td:nth-child(3){width:33.5%;}
-  .heir-table tbody td b{font-size:14px;}
-  .heir-table tbody td span{font-size:10px;}
-  .hr-tag{display:block;margin:3px 0 0;white-space:normal;line-height:1.5;}
-  .summary{padding:20px 18px;}
+  .heir{padding:16px 14px 14px;}
+  .heir-table{min-width:440px;}
+  .heir-table.is-custom{min-width:540px;}
+  .ratio-row{grid-template-columns:minmax(64px,1fr) 1.4fr 46px;}
+  .quota-grid{grid-template-columns:1fr;gap:6px;}
+  .quota-item{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .quota-item b{font-size:20px;margin-top:0;}
+  .adv-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .adv-card{padding:14px;min-height:150px;}
+  .adv-name{font-size:15px;}
+  .adv-desc{font-size:11.5px;}
+  .rcard{padding:20px 18px;}
+  .page-nav{flex-direction:column-reverse;}
+  .nav-btn{width:100%;}
+  footer{padding:22px 16px 32px;flex-direction:column;gap:8px;}
 }
-@media (prefers-reduced-motion: reduce){
+@media (max-width:420px){
+  .adv-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;}
 }
-.steps{display:grid;gap:8px;}
-/* ---------- A3. 六問：手機 ---------- */
-@media (max-width:720px){
-  .steps-legend{grid-template-columns:1fr;}
-  .sl-item{padding:11px 12px;}
-  .steps-group-head{gap:9px;}
-  .sg-title{font-size:17px;}
-  .sg-lead{font-size:11.5px;}
-  .sg-count{font-size:10.5px;padding:3px 7px;}
-  .step-ask{margin:0 16px 12px;font-size:13px;}
-  .step-flow{margin:0 16px 14px;gap:5px;}
-  .sf-node{font-size:11px;padding:5px 8px;}
-  .step-quote{margin:0 16px 14px;font-size:13px;}
-  .step-actions{padding:0 16px 12px;}
-  .step-cta{width:100%;justify-content:center;min-height:42px;}
-}
 </style>
-<!-- 客戶端顧問模式：tokens 與淺色覆寫必須在頁面 inline style 之後載入 -->
 <link rel="stylesheet" href="./assets/cg-tokens.css">
 <link rel="stylesheet" href="./assets/client-theme.css">
 <script src="./auth-guard.js"></script>
@@ -547,688 +548,1524 @@ footer b{color:var(--gold-lt);font-weight:500;letter-spacing:1px;}
   </div>
   <p class="kicker">Estate Planning · 客戶顧問</p>
   <h1>資產傳承：<span>二大重點 × 六問</span></h1>
-  <p class="sub">分配（給誰／給多少／怎麼給）× 稅務（誰繳／繳多少／怎麼繳）。先把人與金額寫清楚，再算稅、備稅源；六問走完，就能把想法變成可執行的安排。</p>
-  <div class="hero-meta">
-    <div class="hero-chip"><b>2 × 3</b><span>二大重點 × 六問</span></div>
-    <div class="hero-chip"><b>1,333 萬</b><span>遺產稅免稅額｜115 年</span></div>
-    <div class="hero-chip"><b>10 / 15 / 20%</b><span>遺產稅累進稅率</span></div>
-    <div class="hero-chip"><b>0 元</b><span>指定受益人之身故保險金｜原則上不計入遺產</span></div>
-    <div class="hero-chip"><b>3,740 萬</b><span>每戶死亡給付額度｜依繼承人數</span></div>
-  </div>
+  <p class="sub">先分好，再算稅。依序回答 <b>分配</b>（給誰／給多少／怎麼給）與 <b>稅務</b>（誰繳／繳多少／拿什麼繳），最後用保險補上 <b>3,740 萬</b>的傳承額度。四個頁面、六個問題，約 10 分鐘。</p>
 </header>
+
+<nav class="pager" aria-label="頁面導覽">
+  <button type="button" class="pg on" data-goto="1" aria-current="page"><i aria-hidden="true">1</i><span>總覽</span></button>
+  <button type="button" class="pg" data-goto="2"><i aria-hidden="true">2</i><span>分配</span></button>
+  <button type="button" class="pg" data-goto="3"><i aria-hidden="true">3</i><span>稅務</span></button>
+  <button type="button" class="pg" data-goto="4"><i aria-hidden="true">4</i><span>保險</span></button>
+</nav>
 
 <main>
 
-  <section class="section" id="steps">
-    <div class="section-head">
-      <span class="s-no">01</span>
+  <!-- ═══════════ P1 總覽 ═══════════ -->
+  <section class="page on" id="p1" data-page="1" aria-labelledby="p1Title">
+    <div class="page-head">
+      <span class="s-no">START</span>
       <div>
-        <h2 class="s-title">二大重點 × 六問</h2>
-        <p class="s-sub">A 分配：給誰、給多少、怎麼給；B 稅務：誰繳、繳多少、怎麼繳。展開每一問，看實務上要準備什麼。</p>
+        <h2 class="s-title" id="p1Title" tabindex="-1">先看整體，再逐題拆解</h2>
+        <p class="s-sub">總資產是分配的基礎，也是遺產稅的起點。先拉出一個大概，後面每一頁都會同步。</p>
       </div>
     </div>
-    <div id="stepsMount"></div>
+
+    <div class="fcard asset-card">
+      <div class="fc-head">
+        <div>
+          <h3 class="fc-title">你的總資產</h3>
+          <p class="fc-hint">不動產＋現金＋投資＋保單價值準備金，以市值估算（不是公告現值）。</p>
+        </div>
+        <span class="fc-badge" id="assetBadge">6,000 萬</span>
+      </div>
+      <div class="money-row">
+        <input type="range" class="rng js-asset-range" min="0" max="30000" step="100" value="6000" aria-label="總資產（萬元）">
+        <div class="money-box">
+          <input type="number" class="money-num js-asset-num" inputmode="numeric" min="0" max="30000" step="100" value="6000" aria-label="總資產（萬元）">
+          <span class="money-unit">萬元</span>
+        </div>
+      </div>
+      <div class="chips" id="assetChips">
+        <button type="button" class="chip" data-assets="3000">3,000 萬</button>
+        <button type="button" class="chip" data-assets="6000">6,000 萬</button>
+        <button type="button" class="chip" data-assets="10000">1 億</button>
+        <button type="button" class="chip" data-assets="20000">2 億</button>
+        <button type="button" class="chip" data-assets="30000">3 億</button>
+      </div>
+      <p class="calc-note">總資產會同步到 A2 分配、B2 遺產稅與 B3 稅源缺口；保險頁的保額則是另外設定。</p>
+    </div>
+
+    <div class="points">
+      <article class="point-card">
+        <div class="pc-head">
+          <span class="pc-no">A</span>
+          <div>
+            <h3>分配</h3>
+            <p>給誰・給多少・怎麼給</p>
+          </div>
+        </div>
+        <button type="button" class="q-row" data-goto="2" data-tab="a1">
+          <span class="qr-no">1</span>
+          <span class="qr-main">
+            <span class="qr-title">給誰？</span>
+            <span class="qr-sub">法律上的繼承順位與你的家庭狀況</span>
+          </span>
+          <span class="qr-meta" data-meta="a1">—</span>
+          <span class="qr-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="q-row" data-goto="2" data-tab="a2">
+          <span class="qr-no">2</span>
+          <span class="qr-main">
+            <span class="qr-title">給多少？</span>
+            <span class="qr-sub">應繼分、特留分，以及可自由處分的空間</span>
+          </span>
+          <span class="qr-meta" data-meta="a2">—</span>
+          <span class="qr-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="q-row" data-goto="2" data-tab="a3">
+          <span class="qr-no">3</span>
+          <span class="qr-main">
+            <span class="qr-title">怎麼給？</span>
+            <span class="qr-sub">提前給、一次給、分期給、條件給</span>
+          </span>
+          <span class="qr-meta" data-meta="a3">—</span>
+          <span class="qr-arrow" aria-hidden="true">→</span>
+        </button>
+      </article>
+
+      <article class="point-card">
+        <div class="pc-head">
+          <span class="pc-no">B</span>
+          <div>
+            <h3>稅務</h3>
+            <p>誰繳・繳多少・拿什麼繳</p>
+          </div>
+        </div>
+        <button type="button" class="q-row" data-goto="3" data-tab="b1">
+          <span class="qr-no">4</span>
+          <span class="qr-main">
+            <span class="qr-title">誰繳？</span>
+            <span class="qr-sub">遺產稅的申報義務人與時程</span>
+          </span>
+          <span class="qr-meta" data-meta="b1">—</span>
+          <span class="qr-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="q-row" data-goto="3" data-tab="b2">
+          <span class="qr-no">5</span>
+          <span class="qr-main">
+            <span class="qr-title">繳多少？</span>
+            <span class="qr-sub">免稅額、扣除額與累進稅率</span>
+          </span>
+          <span class="qr-meta" data-meta="b2">—</span>
+          <span class="qr-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="q-row" data-goto="3" data-tab="b3">
+          <span class="qr-no">6</span>
+          <span class="qr-main">
+            <span class="qr-title">拿什麼繳？</span>
+            <span class="qr-sub">現金夠不夠？實物抵繳與預留稅源</span>
+          </span>
+          <span class="qr-meta" data-meta="b3">—</span>
+          <span class="qr-arrow" aria-hidden="true">→</span>
+        </button>
+      </article>
+    </div>
+
+    <button type="button" class="ins-banner" data-goto="4">
+      <span>
+        <span class="ib-kicker">第三個重點 · Insurance</span>
+        <span class="ib-title">保險：3,740 萬的傳承額度</span>
+        <span class="ib-desc">免計入遺產、預留稅源、分期給付、放大傳承。指定受益人後，死亡給付每戶有 3,740 萬的額度。</span>
+      </span>
+      <span class="ib-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <p class="note-line">本工具為規劃參考，不構成稅務或法律意見。實際稅額、扣除額、抵繳與核保條件，以稽徵機關、法院及保險公司核定為準。資料會保存在本機瀏覽器，不會上傳。</p>
   </section>
-
-  <section class="section" id="calc">
-    <div class="section-head">
-      <span class="s-no">02</span>
+  <!-- ═══════════ P2 分配 ═══════════ -->
+  <section class="page" id="p2" data-page="2" aria-labelledby="p2Title">
+    <div class="page-head">
+      <span class="s-no">A</span>
       <div>
-        <h2 class="s-title">稅務試算：繳多少、夠不夠繳</h2>
-        <p class="s-sub">家庭成員同步自 A2「給多少」；拉動滑桿或直接輸入金額，即時算出遺產稅、最低稅負與稅源缺口（每戶 3,740 萬死亡給付額度，受益人≠要保人時適用）。</p>
+        <h2 class="s-title" id="p2Title" tabindex="-1">分配：給誰 · 給多少 · 怎麼給</h2>
+        <p class="s-sub">法律只保證最低比例，不會自動照你的意思分。先把人與比例寫清楚，再選工具。</p>
       </div>
     </div>
-    <div id="taxCalcMount"></div>
+
+    <div class="seg" role="tablist" aria-label="分配三問">
+      <button type="button" class="seg-btn on" role="tab" id="tabA1" data-seg="a1" aria-selected="true" aria-controls="paneA1">A1 給誰</button>
+      <button type="button" class="seg-btn" role="tab" id="tabA2" data-seg="a2" aria-selected="false" aria-controls="paneA2" tabindex="-1">A2 給多少</button>
+      <button type="button" class="seg-btn" role="tab" id="tabA3" data-seg="a3" aria-selected="false" aria-controls="paneA3" tabindex="-1">A3 怎麼給</button>
+    </div>
+
+    <!-- A1 -->
+    <div class="tabpane on" id="paneA1" data-pane="a1" role="tabpanel" aria-labelledby="tabA1">
+      <p class="ask-line"><b>先問</b>沒有遺囑時，法律會把財產分給誰？</p>
+
+      <div class="fcard">
+        <div class="fc-head">
+          <div>
+            <h3 class="fc-title">法定繼承順位</h3>
+            <p class="fc-hint">配偶是「當然繼承人」，會與下面各順位共同繼承；有前順位時，後順位不繼承。</p>
+          </div>
+        </div>
+        <ol class="law-list">
+          <li><span class="law-no">1</span><span><b>直系血親卑親屬</b><em>子女、孫子女（親等近者優先）</em></span></li>
+          <li><span class="law-no">2</span><span><b>父母</b><em>含養父母；不含繼父母</em></span></li>
+          <li><span class="law-no">3</span><span><b>兄弟姊妹</b><em>含同父異母、同母異父</em></span></li>
+          <li><span class="law-no">4</span><span><b>祖父母</b><em>含外祖父母</em></span></li>
+        </ol>
+      </div>
+
+      <div class="fcard">
+        <div class="fc-head">
+          <div>
+            <h3 class="fc-title">你的家庭狀況</h3>
+            <p class="fc-hint">調整人數，A2、B2 的扣除額與第 4 頁的申報戶數會同步。</p>
+          </div>
+          <span class="fc-badge" id="a1Count">3 人</span>
+        </div>
+        <div class="family-list" id="familyList">
+          <div class="f-row">
+            <span class="f-name">配偶<em>當然繼承人</em></span>
+            <span class="stepper" data-field="spouse">
+              <button type="button" data-step="-1" aria-label="減少配偶人數">−</button>
+              <b data-count aria-live="polite">1</b>
+              <button type="button" data-step="1" aria-label="增加配偶人數">＋</button>
+            </span>
+          </div>
+          <div class="f-row">
+            <span class="f-name">子女<em>含胎兒；每人可扣除 56 萬</em></span>
+            <span class="stepper" data-field="children">
+              <button type="button" data-step="-1" aria-label="減少子女人數">−</button>
+              <b data-count aria-live="polite">2</b>
+              <button type="button" data-step="1" aria-label="增加子女人數">＋</button>
+            </span>
+          </div>
+          <div class="f-row">
+            <span class="f-name">父母<em>每人可扣除 138 萬</em></span>
+            <span class="stepper" data-field="parents">
+              <button type="button" data-step="-1" aria-label="減少父母人數">−</button>
+              <b data-count aria-live="polite">0</b>
+              <button type="button" data-step="1" aria-label="增加父母人數">＋</button>
+            </span>
+          </div>
+          <div class="f-row">
+            <span class="f-name">兄弟姊妹<em>第三順位；116/2/17 起取消特留分</em></span>
+            <span class="stepper" data-field="siblings">
+              <button type="button" data-step="-1" aria-label="減少兄弟姊妹人數">−</button>
+              <b data-count aria-live="polite">0</b>
+              <button type="button" data-step="1" aria-label="增加兄弟姊妹人數">＋</button>
+            </span>
+          </div>
+          <div class="f-row">
+            <span class="f-name">祖父母<em>第四順位</em></span>
+            <span class="stepper" data-field="grandparents">
+              <button type="button" data-step="-1" aria-label="減少祖父母人數">−</button>
+              <b data-count aria-live="polite">0</b>
+              <button type="button" data-step="1" aria-label="增加祖父母人數">＋</button>
+            </span>
+          </div>
+        </div>
+        <div class="law-result">
+          <span class="lr-kicker">依你的家庭狀況</span>
+          <b id="a1Heirs">—</b>
+          <p id="a1Note" aria-live="polite">—</p>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button type="button" class="nav-btn" data-goto="1">← 回總覽</button>
+        <button type="button" class="nav-btn primary" data-goto="2" data-tab="a2">下一問：給多少 →</button>
+      </div>
+    </div>
+    <!-- A2 -->
+    <div class="tabpane" id="paneA2" data-pane="a2" role="tabpanel" aria-labelledby="tabA2">
+      <p class="ask-line"><b>先問</b>法律規定「至少」要留多少給誰？我又能自由分配多少？</p>
+
+      <div class="heir">
+        <div class="heir-head">
+          <div>
+            <h3 class="heir-title">應繼分 × 特留分試算</h3>
+            <p class="heir-sub">應繼分＝沒有遺囑時依法分得的比例；特留分＝遺囑也不能剝奪的最低保障。兩者之間的差額，就是你真正能自由運用的空間。</p>
+            <button type="button" class="link-btn" id="a2Reset">↺ 依家庭狀況重設比例</button>
+            <label class="switch" style="margin-top:8px;">
+              <input type="checkbox" id="a2Custom">
+              <span>自訂比例</span>
+            </label>
+          </div>
+          <div class="heir-base">
+            <span>計算基礎</span>
+            <b id="a2Base">6,000 萬</b>
+            <em>總資產（市值）</em>
+          </div>
+        </div>
+
+        <div class="heir-table-wrap">
+          <table class="heir-table" id="a2Table">
+            <caption class="heir-caption">單位：萬元／占比</caption>
+            <thead>
+              <tr>
+                <th scope="col">繼承人</th>
+                <th scope="col">應繼分</th>
+                <th scope="col">應繼金額</th>
+                <th scope="col">特留分</th>
+                <th scope="col">特留金額</th>
+                <th scope="col" class="col-custom">自訂比例</th>
+              </tr>
+            </thead>
+            <tbody id="a2Body"></tbody>
+            <tfoot>
+              <tr class="heir-total">
+                <th scope="row">合計</th>
+                <td><b id="a2ShareTotal">—</b><span>法定 100%</span></td>
+                <td><b id="a2AmountTotal">—</b><span>全部遺產</span></td>
+                <td><b id="a2ResTotal">—</b><span>法定保障</span></td>
+                <td><b id="a2ResAmountTotal">—</b><span>不得低於</span></td>
+                <td class="col-custom"><b id="a2CustomTotal">—</b><span>需為 100%</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="ratio-editor" id="ratioEditor" hidden>
+          <div class="ratio-head">
+            <span>拖動調整自訂比例</span>
+            <b id="ratioTotal">合計 100%</b>
+          </div>
+          <div id="ratioRows"></div>
+          <div class="warn-box" id="ratioWarn" hidden></div>
+        </div>
+
+        <div class="heir-free">
+          <span class="hf-l">
+            <span>可自由處分（不侵害特留分）</span>
+            <em>= 總資產 − 特留分合計</em>
+          </span>
+          <b id="a2Free">—</b>
+        </div>
+
+        <p class="heir-note">※ 配偶與各順位共同繼承時，應繼分比例不同（與子女各 1/2、與父母各 1/2、與兄弟姊妹各 1/2、與祖父母各 1/3）。特留分則依民法第 1223 條按應繼分打折計算。<br>※ 兄弟姊妹之特留分自 116/2/17 起取消（依 114 年修法），本表已同步；實際適用請以立法院公布條文與法務部函釋為準。</p>
+      </div>
+
+      <div class="page-nav">
+        <button type="button" class="nav-btn" data-goto="2" data-tab="a1">← 上一問：給誰</button>
+        <button type="button" class="nav-btn primary" data-goto="2" data-tab="a3">下一問：怎麼給 →</button>
+      </div>
+    </div>
+<!-- A3 -->
+    <div class="tabpane" id="paneA3" data-pane="a3" role="tabpanel" aria-labelledby="tabA3">
+      <p class="ask-line"><b>先問</b>同樣的錢，用遺囑、信託、贈與，還是保險給，結果差在哪？</p>
+
+      <div class="adv-grid">
+        <button type="button" class="adv-card" data-adv="will" aria-pressed="false">
+          <span class="adv-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>
+          </span>
+          <span class="adv-name">遺囑</span>
+          <span class="adv-desc">一次交代清楚，但要走特留分、遺囑有效性與執行程序。</span>
+          <span class="adv-tools"><span>自書／公證</span><span>遺囑執行人</span></span>
+        </button>
+        <button type="button" class="adv-card" data-adv="trust" aria-pressed="false">
+          <span class="adv-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span class="adv-name">信託</span>
+          <span class="adv-desc">把控制權留在制度裡，可設定分期、條件與用途，避免一次給完。</span>
+          <span class="adv-tools"><span>他益信託</span><span>安養信託</span></span>
+        </button>
+        <button type="button" class="adv-card" data-adv="gift" aria-pressed="false">
+          <span class="adv-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10v10M3 7h18v3H3zM12 7c-1.5 0-3.5-1-3.5-2.5S10 2.5 12 7zm0 0c1.5 0 3.5-1 3.5-2.5S14 2.5 12 7z"/></svg>
+          </span>
+          <span class="adv-name">贈與</span>
+          <span class="adv-desc">生前就開始分，可壓低遺產總額；但要算贈與稅、年度 244 萬免稅額與兩年內併計。</span>
+          <span class="adv-tools"><span>逐年贈與</span><span>分年移轉</span></span>
+        </button>
+        <button type="button" class="adv-card" data-adv="insurance" aria-pressed="false">
+          <span class="adv-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.7-7 10-7 10z"/></svg>
+          </span>
+          <span class="adv-name">保險</span>
+          <span class="adv-desc">指定受益人後，死亡給付不計入遺產，同時預留稅源、分期給付。</span>
+          <span class="adv-tools"><span>指定受益人</span><span>分期給付</span></span>
+        </button>
+        <div class="adv-card is-static">
+          <span class="adv-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+          </span>
+          <span class="adv-name">保障型保險</span>
+          <span class="adv-desc">先保住賺錢的人與家人的生活費，再談分配；這是最常被跳過的一步。</span>
+          <span class="adv-tools"><span>壽險</span><span>失能扶助</span></span>
+        </div>
+      </div>
+
+      <div class="pick-box" id="advPick">
+        <p class="pick-empty">點選上方一種工具，這裡會說明它適合誰、要留意什麼。</p>
+      </div>
+
+      <div class="page-nav">
+        <button type="button" class="nav-btn" data-goto="2" data-tab="a2">← 上一問：給多少</button>
+        <button type="button" class="nav-btn primary" data-goto="3" data-tab="b1">進入稅務：誰繳 →</button>
+      </div>
+    </div>
   </section>
-  <section class="section" id="consult">
-    <div class="section-head">
-      <span class="s-no">03</span>
+  <!-- ═══════════ P3 稅務 ═══════════ -->
+  <section class="page" id="p3" data-page="3" aria-labelledby="p3Title">
+    <div class="page-head">
+      <span class="s-no">B</span>
       <div>
-        <h2 class="s-title">下一步：把六問變成安排</h2>
-        <p class="s-sub">三題快速檢核，約 30 秒。顧問會帶著這份分配、稅額試算與健康度分數，討論保額、受益人與稅源配置。</p>
+        <h2 class="s-title" id="p3Title" tabindex="-1">稅務：誰繳 · 繳多少 · 拿什麼繳</h2>
+        <p class="s-sub">遺產稅是「先繳稅、後過戶」。知道要繳多少只是第一步，知道錢從哪裡來才是關鍵。</p>
       </div>
     </div>
 
-    <div class="plan-q" id="insPlan">
-      <div class="plan-q-head">
-        <span class="plan-q-kicker">保險稅務 · 三題確認</span>
-        <h3 class="plan-q-title">三題快速檢核，找出稅務破口</h3>
-        <p class="plan-q-sub">身故給付留給指定受益人，遺產稅原則上不計入（保險法 §112）；受益人≠要保人時，所得稅另看每戶 3,740 萬的死亡給付額度。三題約 30 秒，答完會在摘要帶出健康度與補強建議。</p>
-      </div>
-
-      <div class="q-item" data-q="beneficiary">
-        <p class="q-text"><span class="q-no">1</span>身故保險金有指定受益人，姓名、順位、比例都寫清楚了嗎？</p>
-        <div class="q-opts" role="radiogroup" aria-label="受益人是否指定">
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="full" data-score="2">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>都已寫清楚</b>姓名、順位、比例都指定，且每年確認名單</span>
-          </button>
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="partial" data-score="1">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>只寫了一部分</b>有指定受益人，但比例或順位還沒確認</span>
-          </button>
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="none" data-score="0">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>只寫法定繼承人</b>或保單還沒填受益人</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="q-item" data-q="gap">
-        <p class="q-text"><span class="q-no">2</span>保額對得上 02 算出的稅源缺口嗎？</p>
-        <div class="q-opts" role="radiogroup" aria-label="保額是否對上稅源缺口">
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="full" data-score="2">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>已足額</b>保額不低於合計稅負，稅源不靠變賣資產</span>
-          </button>
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="partial" data-score="1">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>只補一部分</b>有保單，但保額低於缺口</span>
-          </button>
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="none" data-score="0">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>還沒試算</b>不確定要繳多少稅、缺口多大</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="q-item" data-q="quota">
-        <p class="q-text"><span class="q-no">3</span>保險的免稅額，您安排了嗎？</p>
-        <div class="q-opts" role="radiogroup" aria-label="保險的免稅額是否已安排">
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="arranged" data-score="2">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>已安排</b>保額對準稅源，受益人姓名、順位、比例都已指定</span>
-          </button>
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="partial" data-score="1">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>部分安排</b>有保單，但額度或受益人還沒確認</span>
-          </button>
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="none" data-score="0">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>尚未安排</b>還沒有保單，或不確定受益人怎麼填</span>
-          </button>
-          <button type="button" class="q-opt" role="radio" aria-checked="false" data-plan="unknown" data-score="0">
-            <span class="qo-mark" aria-hidden="true"></span>
-            <span class="qo-label"><b>不知道有這條</b>沒聽過 3,740 萬與 750 萬的差別</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="plan-check" id="insPlanCheck">—</div>
-      <p class="plan-hint" id="insPlanHint" hidden></p>
+    <div class="seg" role="tablist" aria-label="稅務三問">
+      <button type="button" class="seg-btn on" role="tab" id="tabB1" data-seg="b1" aria-selected="true" aria-controls="paneB1">B1 誰繳</button>
+      <button type="button" class="seg-btn" role="tab" id="tabB2" data-seg="b2" aria-selected="false" aria-controls="paneB2" tabindex="-1">B2 繳多少</button>
+      <button type="button" class="seg-btn" role="tab" id="tabB3" data-seg="b3" aria-selected="false" aria-controls="paneB3" tabindex="-1">B3 拿什麼繳</button>
     </div>
 
-    <div class="summary-row">
-      <aside class="summary">
-        <h3 class="sm-title">諮詢摘要</h3>
-        <div class="sm-list" id="smList">
-          <p class="sm-empty">調整上方分配與試算後，這裡會自動彙整成一份摘要，方便您與顧問討論。</p>
+    <!-- B1 -->
+    <div class="tabpane on" id="paneB1" data-pane="b1" role="tabpanel" aria-labelledby="tabB1">
+      <p class="ask-line"><b>先問</b>人走了以後，這筆稅是誰的事？多久內要辦完？</p>
+
+      <div class="fcard">
+        <div class="fc-head">
+          <div>
+            <h3 class="fc-title">誰負責申報與繳納</h3>
+            <p class="fc-hint">選一個最接近的角色，看他的義務與時間表。</p>
+          </div>
         </div>
-        <button type="button" class="btn-ghost" id="printBtn">列印／存成 PDF</button>
-        <p class="sm-note">摘要僅保存在本機瀏覽器，重新整理不會消失，也不會上傳。</p>
-      </aside>
+        <div class="flow-grid" id="b1Flow">
+          <button type="button" class="flow-item on" data-flow="heir" aria-pressed="true">
+            <span class="flow-no">1</span>
+            <span class="flow-main">
+              <span class="flow-title">繼承人</span>
+              <span class="flow-desc">配偶、子女等法定繼承人；拋棄繼承者原則上不負繳納義務。</span>
+            </span>
+          </button>
+          <button type="button" class="flow-item" data-flow="executor" aria-pressed="false">
+            <span class="flow-no">2</span>
+            <span class="flow-main">
+              <span class="flow-title">遺囑執行人</span>
+              <span class="flow-desc">遺囑指定者；有遺囑執行人時，由他負責申報與管理遺產。</span>
+            </span>
+          </button>
+          <button type="button" class="flow-item" data-flow="manager" aria-pressed="false">
+            <span class="flow-no">3</span>
+            <span class="flow-main">
+              <span class="flow-title">遺產管理人</span>
+              <span class="flow-desc">沒有繼承人或繼承人不明時，由法院選任或親屬會議選定。</span>
+            </span>
+          </button>
+        </div>
+        <div class="flow-result" id="b1Result" aria-live="polite">—</div>
+      </div>
+
+      <div class="fcard">
+        <div class="fc-head">
+          <div>
+            <h3 class="fc-title">時間軸與罰則</h3>
+            <p class="fc-hint">三個期限記住就不會漏：死亡日、申報日、繳納日。</p>
+          </div>
+        </div>
+        <div class="term-grid">
+          <div class="term"><b id="b1Term">6 個月</b><span>申報期限（必要時可延長 3 個月）</span></div>
+          <div class="term"><b id="b1Limit">30 萬</b><span>應納稅額達此金額可申請分期（最長 36 期）</span></div>
+          <div class="term"><b id="b1Rate">15%</b><span>滯納金上限（每逾 2 日加徵 1%）</span></div>
+        </div>
+        <div class="warn-line">死亡前兩年內贈與配偶、子女、父母、兄弟姊妹、祖父母及配偶之子女等之財產，須併入遺產總額課稅（遺產及贈與稅法第 15 條）。死亡前兩年內的贈與，也可能被納入遺產計算。</div>
+      </div>
+
+      <div class="page-nav">
+        <button type="button" class="nav-btn" data-goto="2" data-tab="a3">← 回分配</button>
+        <button type="button" class="nav-btn primary" data-goto="3" data-tab="b2">下一問：繳多少 →</button>
+      </div>
+    </div>
+<!-- B2 -->
+    <div class="tabpane" id="paneB2" data-pane="b2" role="tabpanel" aria-labelledby="tabB2">
+      <p class="ask-line"><b>先問</b>以現在的資產，遺產稅大概要繳多少？</p>
+
+      <div class="calc">
+        <div class="calc-col">
+          <div class="fcard">
+            <div class="fc-head">
+              <div>
+                <h3 class="fc-title">課稅基礎</h3>
+                <p class="fc-hint">總資產沿用第 1 頁；這裡只調整扣除項目。</p>
+              </div>
+              <span class="fc-badge" id="b2AssetView">6,000 萬</span>
+            </div>
+            <div class="inline-ctrl">
+              <span>配偶計入扣除<em>配偶扣除額 553 萬（同步 A1）</em></span>
+              <label class="switch">
+                <input type="checkbox" id="b2Spouse" checked>
+                <span>計入</span>
+              </label>
+            </div>
+            <div class="inline-ctrl">
+              <span>農地與公共設施保留地<em>全額不計入遺產總額</em></span>
+              <b class="ctrl-val" id="b2FarmVal">0 萬</b>
+            </div>
+            <input type="range" class="rng rng-sm" id="b2Farm" min="0" max="6000" step="100" value="0" aria-label="農地與公設保留地（萬元）">
+            <div class="inline-ctrl">
+              <span>其他扣除（負債、未繳稅捐、喪葬費）<em>喪葬費上限 138 萬</em></span>
+              <b class="ctrl-val" id="b2OtherVal">0 萬</b>
+            </div>
+            <input type="range" class="rng rng-sm" id="b2Other" min="0" max="3000" step="50" value="0" aria-label="其他扣除（萬元）">
+          </div>
+
+          <div class="fcard">
+            <div class="fc-head">
+              <div>
+                <h3 class="fc-title">免稅額與扣除額明細</h3>
+                <p class="fc-hint">114 年起適用；扣除額度每遇消費者物價指數累計上漲達 10% 會調整。</p>
+              </div>
+            </div>
+            <div class="ded-list">
+              <div class="ded-row"><span>免稅額</span><b id="dedBase">—</b></div>
+              <div class="ded-row"><span>配偶扣除額</span><b id="dedSpouse">—</b></div>
+              <div class="ded-row"><span>直系血親卑親屬扣除額</span><b id="dedChildren">—</b></div>
+              <div class="ded-row"><span>父母扣除額</span><b id="dedParents">—</b></div>
+              <div class="ded-row"><span>喪葬費扣除額</span><b id="dedFuneral">—</b></div>
+              <div class="ded-row"><span>農地／公設保留地</span><b id="dedFarm">—</b></div>
+              <div class="ded-row"><span>其他扣除</span><b id="dedOther">—</b></div>
+              <div class="ded-row ded-total"><span>可扣除合計</span><b id="dedTotal">—</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-col">
+          <div class="rcard">
+            <div class="rc-head">
+              <span class="rc-kicker">預估遺產稅</span>
+              <div class="rc-tax"><span id="rcTax">—</span><em>萬元</em></div>
+              <p class="rc-tax-sub">有效稅率 <b id="rcEff">—</b>　·　課稅淨額 <b id="rcNetHead">—</b></p>
+            </div>
+            <div class="rc-rows">
+              <div class="rc-row"><span>遺產總額</span><b id="rcGross">—</b></div>
+              <div class="rc-row"><span>免稅額＋扣除額</span><b id="rcDed">—</b></div>
+              <div class="rc-row"><span>課稅遺產淨額</span><b id="rcNet">—</b></div>
+              <div class="rc-row total"><span>應納遺產稅額</span><b class="hl" id="rcTax2">—</b></div>
+            </div>
+            <div class="rc-foot">※ 未計入兩年內贈與併計、境外財產、信託利益、股票未上市櫃評價與遺產估價差異。實際稅額以國稅局核定為準。</div>
+          </div>
+
+          <div class="fcard tier">
+            <div class="tier-head">
+              <span>三級累進稅率</span>
+              <span class="tier-note" id="tierNote">級距 1</span>
+            </div>
+            <div class="tier-bar" aria-hidden="true">
+              <i data-tier="0"></i><i data-tier="1"></i><i data-tier="2"></i>
+            </div>
+            <div class="tier-legend">
+              <span class="tl-item"><i class="tl-dot d0"></i>10%　<b id="tier0">—</b></span>
+              <span class="tl-item"><i class="tl-dot d1"></i>15%　<b id="tier1">—</b></span>
+              <span class="tl-item"><i class="tl-dot d2"></i>20%　<b id="tier2">—</b></span>
+            </div>
+            <p class="cover-note">級距以「課稅遺產淨額」為準：5,000 萬以下 10%、5,000 萬～1 億 15%（累進差額 250 萬）、1 億以上 20%（累進差額 750 萬）。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button type="button" class="nav-btn" data-goto="3" data-tab="b1">← 上一問：誰繳</button>
+        <button type="button" class="nav-btn primary" data-goto="3" data-tab="b3">下一問：拿什麼繳 →</button>
+      </div>
+    </div>
+<!-- B3 -->
+    <div class="tabpane" id="paneB3" data-pane="b3" role="tabpanel" aria-labelledby="tabB3">
+      <p class="ask-line"><b>先問</b>稅金要用哪裡的錢繳？現金不夠時，還有哪些路？</p>
+
+      <div class="calc">
+        <div class="calc-col">
+          <div class="fcard">
+            <div class="fc-head">
+              <div>
+                <h3 class="fc-title">現金水位 vs 應納稅額</h3>
+                <p class="fc-hint">遺產中的不動產、股票占比越高，現金缺口通常越大。</p>
+              </div>
+              <span class="fc-badge" id="b3TaxView">—</span>
+            </div>
+            <div class="inline-ctrl">
+              <span>可動用現金占總資產<em>存款、貨幣基金、可快速變現的股票</em></span>
+              <b class="ctrl-val" id="b3CashVal">20%</b>
+            </div>
+            <input type="range" class="rng rng-sm" id="b3CashRatio" min="0" max="100" step="1" value="20" aria-label="可動用現金占總資產比例">
+            <div class="p4-rows">
+              <div class="p4-row"><span>可動用現金</span><b id="b3Cash">—</b></div>
+              <div class="p4-row"><span>應納遺產稅（B2）</span><b id="b3Need">—</b></div>
+              <div class="p4-row total"><span>稅源缺口</span><b id="b3Short">—</b></div>
+            </div>
+            <div class="gap-box" id="gapBox">
+              <b id="gapTitle">—</b>
+              <span id="gapDesc">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-col">
+          <div class="fcard">
+            <div class="fc-head">
+              <div>
+                <h3 class="fc-title">稅源覆蓋率</h3>
+                <p class="fc-hint">現金能覆蓋多少比例的遺產稅；100% 代表不必變賣資產。</p>
+              </div>
+            </div>
+            <div class="cover">
+              <div class="cover-head"><span>現金 ÷ 應納稅額</span><b id="coverPct">—</b></div>
+              <div class="cover-track"><i id="coverBar"></i></div>
+              <p class="cover-note" id="coverNote">—</p>
+            </div>
+          </div>
+
+          <div class="fcard">
+            <div class="fc-head">
+              <div>
+                <h3 class="fc-title">三種補稅源的方式</h3>
+                <p class="fc-hint">現金不足時，通常會依序考慮這三條路。</p>
+              </div>
+            </div>
+            <div class="src-grid">
+              <div class="src">
+                <b>① 預留現金</b>
+                <p>生前保留一定比例的現金或定存，最直接，但會被通膨侵蝕、也可能被其他用途挪用。</p>
+                <em>適合：資產以現金為主、稅額不高者</em>
+              </div>
+              <div class="src">
+                <b>② 保險預留稅源</b>
+                <p>以指定受益人的死亡給付作為稅源，不計入遺產、理賠快，給付時間通常早於繳稅期限。</p>
+                <em>適合：資產以不動產為主、現金不足者</em>
+              </div>
+              <div class="src">
+                <b>③ 分期或實物抵繳</b>
+                <p>現金不足繳納時，可申請分期；或符合要件時以遺產中的公共設施保留地等實物抵繳。</p>
+                <em>適合：一時變現困難、但遺產本身有價值者</em>
+              </div>
+            </div>
+            <p class="quota-note">實物抵繳須符合「現金繳納確有困難」等要件，且採計價格與市價常有落差，不宜當成主要規劃。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button type="button" class="nav-btn" data-goto="3" data-tab="b2">← 上一問：繳多少</button>
+        <button type="button" class="nav-btn primary" data-goto="4">下一頁：保險額度 →</button>
+      </div>
+    </div>
+  </section>
+  <!-- ═══════════ P4 保險 ═══════════ -->
+  <section class="page" id="p4" data-page="4" aria-labelledby="p4Title">
+    <div class="page-head">
+      <span class="s-no">C</span>
+      <div>
+        <h2 class="s-title" id="p4Title" tabindex="-1">保險：把缺口補起來</h2>
+        <p class="s-sub">保險不是節稅工具，而是「執行工具」：讓稅繳得出來、讓分配照你的意思、讓錢在對的時間到對的人手上。</p>
+      </div>
+    </div>
+
+    <div class="calc">
+      <div class="calc-col">
+        <div class="fcard">
+          <div class="fc-head">
+            <div>
+              <h3 class="fc-title">保單設定</h3>
+              <p class="fc-hint">調整保額、保費與繳費年期，右側額度與倍數會同步。</p>
+            </div>
+            <span class="fc-badge" id="p4CoverView">3,740 萬</span>
+          </div>
+          <div class="inline-ctrl">
+            <span>壽險保額<em>死亡給付總額（萬元）</em></span>
+            <b class="ctrl-val" id="p4CoverVal">3,740 萬</b>
+          </div>
+          <input type="range" class="rng rng-sm" id="p4Cover" min="0" max="20000" step="100" value="3740" aria-label="壽險保額（萬元）">
+          <div class="inline-ctrl">
+            <span>年繳保費<em>以 20 年期為例</em></span>
+            <b class="ctrl-val" id="p4PremiumVal">100 萬</b>
+          </div>
+          <input type="range" class="rng rng-sm" id="p4Premium" min="10" max="1000" step="10" value="100" aria-label="年繳保費（萬元）">
+          <div class="inline-ctrl">
+            <span>繳費年期</span>
+            <span class="seg" id="p4Terms" role="group" aria-label="繳費年期">
+              <button type="button" class="seg-btn" data-term="6">6 年</button>
+              <button type="button" class="seg-btn" data-term="10">10 年</button>
+              <button type="button" class="seg-btn on" data-term="20">20 年</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fc-head">
+            <div>
+              <h3 class="fc-title">額度結構</h3>
+              <p class="fc-hint">指定受益人後，死亡給付每一申報戶有 3,740 萬的免計入額度。</p>
+            </div>
+          </div>
+          <div class="quota-grid">
+            <div class="quota-item is-main">
+              <span>每戶免計入額度</span>
+              <b>3,740 <small>萬</small></b>
+            </div>
+            <div class="quota-item">
+              <span>你設定的保額</span>
+              <b><i id="p4QuotaCover">—</i><small>萬</small></b>
+            </div>
+            <div class="quota-item">
+              <span>補足稅源缺口</span>
+              <b><i id="p4QuotaGap">—</i><small>萬</small></b>
+            </div>
+          </div>
+          <div class="p4-rows">
+            <div class="p4-row"><span>年繳保費 × 年期 = 總繳保費</span><b id="p4TotalPremium">—</b></div>
+            <div class="p4-row"><span>保額 ÷ 總繳保費（放大倍數）</span><b id="p4Leverage">—</b></div>
+            <div class="p4-row total"><span>保額對稅源缺口的覆蓋</span><b id="p4GapCover">—</b></div>
+          </div>
+          <div class="p4-formula" id="p4Formula">—</div>
+          <p class="quota-note">若死亡給付超過每一申報戶 3,740 萬，超過部分需計入受益人基本所得額（最低稅負制），實際仍以國稅局認定為準。</p>
+        </div>
+      </div>
+
+      <div class="calc-col">
+        <div class="fcard">
+          <div class="fc-head">
+            <div>
+              <h3 class="fc-title">保險在傳承裡的四個作用</h3>
+              <p class="fc-hint">對照你的數字，看哪一項最需要補。</p>
+            </div>
+          </div>
+          <div class="src-grid">
+            <div class="src">
+              <b>① 免計入遺產總額</b>
+              <p>要保人與被保險人同一人、指定受益人，死亡給付原則上不計入遺產總額（遺產及贈與稅法第 16 條第 9 款）。</p>
+              <em id="srcEstate">—</em>
+            </div>
+            <div class="src">
+              <b>② 預留稅源</b>
+              <p>理賠通常在申報前後到位，可用來繳稅，不必賤賣不動產或向親友借錢。</p>
+              <em id="srcTax">—</em>
+            </div>
+            <div class="src">
+              <b>③ 分期給付</b>
+              <p>可約定定期、定額給付，避免一次拿到大筆現金被揮霍或遭不當覬覦。</p>
+              <em>適合：子女年幼、配偶不擅理財</em>
+            </div>
+            <div class="src">
+              <b>④ 放大傳承</b>
+              <p>以較少的保費鎖定較大的給付，把不確定的一次性稅負變成確定的現金流。</p>
+              <em id="srcLeverage">—</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="fcard">
+          <div class="fc-head">
+            <div>
+              <h3 class="fc-title">安排順序建議</h3>
+            </div>
+          </div>
+          <div class="flow-grid">
+            <div class="flow-item is-static" style="cursor:default;">
+              <span class="flow-no">1</span>
+              <span class="flow-main"><span class="flow-title">先算稅，再買保險</span><span class="flow-desc">用 B2 的稅額決定保額下限，不用憑感覺。</span></span>
+            </div>
+            <div class="flow-item is-static" style="cursor:default;">
+              <span class="flow-no">2</span>
+              <span class="flow-main"><span class="flow-title">要保人、被保險人、受益人寫對</span><span class="flow-desc">要保人＝被保險人，才能主張不計入遺產；受益人建議指定順位。</span></span>
+            </div>
+            <div class="flow-item is-static" style="cursor:default;">
+              <span class="flow-no">3</span>
+              <span class="flow-main"><span class="flow-title">每年檢視一次</span><span class="flow-desc">結婚、生子、離婚、換工作、資產變動，都要重新對一次。</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <button type="button" class="nav-btn" data-goto="3" data-tab="b3">← 回稅務</button>
+      <button type="button" class="nav-btn primary" data-goto="1">回總覽看全貌 →</button>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div><b>宸功保險</b>　資產傳承：二大重點 × 六問 · Estate Planning</div>
-  <div>資料年度 115 年（2026）｜試算僅供規劃參考，實際稅額、扣除額與核保條件以稽徵機關及保險公司核定為準。</div>
+  <span>宸功保險 · 資產傳承規劃工具　<b>僅供諮詢參考</b></span>
+  <span>資料不離開本機瀏覽器　·　免責：實際稅額與核保以主管機關及保險公司為準</span>
 </footer>
-
-<div id="printArea" aria-hidden="true"></div>
-
-<script src="./components/inheritance-steps.js"></script>
-<script src="./components/tax-calculator.js"></script>
-<script src="./components/heir-allocator.js"></script>
 <script>
-(function () {
-  'use strict';
+(function(){
+'use strict';
 
-  var ANSWER_KEY = 'estate_planning_answer_v1';
+/* ── 常數（114 年起適用） ───────────────────────────── */
+var STORE_KEY = 'cg-estate-plan-v2';
+var RULES = {
+  exemption: 1333,        // 遺產稅免稅額（萬）
+  spouseDed: 553,         // 配偶扣除額
+  childDed: 56,           // 直系血親卑親屬每人
+  parentDed: 138,         // 父母每人
+  funeralDed: 138,        // 喪葬費
+  basicExempt: 3740,      // 死亡給付每申報戶免計入基本所得額
+  tiers: [
+    { cap: 5000, rate: 0.10, offset: 0 },
+    { cap: 10000, rate: 0.15, offset: 250 },
+    { cap: Infinity, rate: 0.20, offset: 750 }
+  ]
+};
+var PAGES = 4;
+var MAX = { spouse:1, children:6, parents:2, siblings:6, grandparents:4 };
 
-  var el = {
-    steps: document.getElementById('stepsMount'),
-    calc: document.getElementById('taxCalcMount'),
-    smList: document.getElementById('smList'),
-    printBtn: document.getElementById('printBtn'),
-    printArea: document.getElementById('printArea'),
-    plan: document.getElementById('insPlan'),
-    planCheck: document.getElementById('insPlanCheck'),
-    planHint: document.getElementById('insPlanHint')
-  };
+var state = {
+  page: 1,
+  tab: 'a1',
+  assets: 6000,
+  family: { spouse:1, children:2, parents:0, siblings:0, grandparents:0 },
+  custom: false,
+  ratios: {},
+  adv: null,
+  flow: 'heir',
+  tax: { farm:0, other:0 },
+  cashRatio: 20,
+  p4: { cover:3740, premium:100, term:20 }
+};
 
-  var calcApi = null;
-  var heirApi = null;
-  var planAnswer = null;
-
-  /* §03 三題確認：beneficiary / gap / quota；每題 0–2 分 → 健康度 0–100 */
-  var answers = { beneficiary: null, gap: null, quota: null };
-  var QUIZ_ITEMS = {
-    beneficiary: {
-      label: '受益人指定',
-      advice: '受益人寫明姓名、順位、比例，不要只寫「法定繼承人」；名單每年更新一次。'
-    },
-    gap: {
-      label: '稅源對得上',
-      advice: '回到稅務試算看合計稅負，保額至少對上缺口；預算有限可先用定期壽險補足。'
-    }
-  };
-
-  var PLAN_TEXT = {
-    arranged: {
-      label: '已安排',
-      hint:
-        '已安排：每年確認受益人名單與每戶 3,740 萬額度；保額超過每戶「額度＋750 萬」時，先試算基本稅額，必要時調整保額或分散申報戶。'
-    },
-    partial: {
-      label: '部分安排',
-      hint:
-        '部分安排：先做保單健檢，確認要保人、被保險人、受益人與保額是否對準稅源；缺口可用定期壽險補足，成本較低。'
-    },
-    none: {
-      label: '尚未安排',
-      hint:
-        '尚未安排：先用稅務試算算出稅源缺口，再以壽險補足；受益人務必寫明姓名、順位、比例，不要只寫「法定繼承人」。'
-    },
-    unknown: {
-      label: '不知道有這條',
-      hint:
-        '先記兩個數字：死亡給付每戶超過 3,740 萬的部分才計入基本所得額，再超過 750 萬才按 20% 計算（750 萬也每戶各自計算）。' +
-        '回稅務試算看保額落在哪一段，並確認受益人≠要保人，保險金才不會回到遺產課稅。'
-    }
-  };
-
-  /* ---------- 小工具 ---------- */
-  function readJSON(key, fallback) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) {
-      return fallback;
-    }
-  }
-
-  function writeJSON(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {
-      /* 無痕模式 → 僅存於記憶體 */
-    }
-  }
-
-  function wn(amount) {
-    var v = Math.round((Number(amount) || 0) / 1000) / 10;
-    return v.toLocaleString('zh-TW') + ' 萬';
-  }
-
-  function pctText(ratio) {
-    var v = (Number(ratio) || 0) * 100;
-    if (v >= 100) return v.toFixed(0) + '%';
-    return v.toFixed(1).replace(/\.0$/, '') + '%';
-  }
-
-  function amtQuotaText(r) {
-    if (r.inputs.amtApplies) return pctText(r.amtQuotaRate);
-    return r.inputs.beneficiaryNamed
-      ? '不適用（受益人＝要保人）'
-      : '不適用（未指定受益人）';
-  }
-
-  function row(k, v, amber) {
-    return (
-      '<div class="sm-row"><span>' + k + '</span>' +
-      '<b' + (amber ? ' class="amber"' : '') + '>' + v + '</b></div>'
-    );
-  }
-
-  /* ---------- 諮詢摘要 ---------- */
-  function renderSummary() {
-    if (!el.smList || !calcApi) return;
-    var r = calcApi.getResult();
-    var html = '';
-
-    html += row('計入遺產總額', wn(r.estateAssets), true);
-    html += row('遺產稅', wn(r.tax), true);
-    html += row('基本稅額（估算）', wn(r.amtTax));
-    html += row('合計稅負', wn(r.totalTax), true);
-    html += row('保額預留', wn(r.insurance));
-    html += row('稅源覆蓋率', pctText(r.coverage), true);
-    if (r.totalTax > 0) {
-      if (r.gap > 0) html += row('稅源缺口', wn(r.gap));
-      else if (r.surplus > 0) html += row('稅源餘裕', wn(r.surplus), true);
-      else html += row('稅源檢視', '剛好足額');
-    }
-    html += row('3,740 萬額度（' + r.amtHouseholds + ' 戶）', amtQuotaText(r));
-
-    if (heirApi) {
-      var h = heirApi.getResult();
-      html += row('法定繼承人', h.totals.heirsCount + ' 人');
-      html += row(
-        '特留分合計',
-        wn(h.totals.reservedAmount) + '（' + pctText(h.totals.reservedRate) + '）',
-        true
-      );
-      html += row('超出特留分', wn(h.totals.freeAmount));
-    }
-
-    html += row(
-      '保險免稅額安排',
-      planAnswer ? PLAN_TEXT[planAnswer].label : '尚未確認',
-      true
-    );
-
-    var quiz = quizInfo();
-    html += row(
-      '傳承健康度',
-      quiz && quiz.complete ? quiz.score + ' 分 · ' + quiz.title : '尚未完成三題',
-      !!(quiz && quiz.complete)
-    );
-
-    el.smList.innerHTML = html;
-  }
-
-  /* ---------- §03 三題：保險稅務確認 ---------- */
-  function quizInfo() {
-    if (!el.plan) return null;
-    var total = 0;
-    var answered = 0;
-    var weak = [];
-    Object.keys(answers).forEach(function (key) {
-      var val = answers[key];
-      if (!val) return;
-      var opt = el.plan.querySelector('.q-item[data-q="' + key + '"] [data-plan="' + val + '"]');
-      if (!opt) return;
-      answered++;
-      var score = Number(opt.getAttribute('data-score')) || 0;
-      total += score;
-      if (score < 2) weak.push(key);
-    });
-    if (!answered) return null;
-    var score100 = Math.round((total / (answered * 2)) * 100);
-    var title =
-      score100 >= 84 ? '穩固，可再優化' : score100 >= 50 ? '部分到位，建議補強' : '高風險，先補稅源';
-    return {
-      score: score100,
-      title: title,
-      answered: answered,
-      weak: weak,
-      complete: answered === Object.keys(answers).length
+/* ── 工具 ───────────────────────────────────────────── */
+function $(sel, root){ return (root||document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+function clamp(n, min, max){ n = Number(n); if(!isFinite(n)) n = min; return Math.min(max, Math.max(min, n)); }
+function fmt(n){ return Math.round(Number(n)||0).toLocaleString('en-US'); }
+function fmt1(n){ var v = Math.round((Number(n)||0)*10)/10; return v.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:1}); }
+function wan(n){ return fmt(n) + ' 萬'; }
+function pct(n){ return fmt1(n) + '%'; }
+function setText(id, text){ var el = document.getElementById(id); if(el) el.textContent = text; }
+function save(){
+  try{
+    var data = {
+      page: state.page, tab: state.tab, assets: state.assets, family: state.family,
+      custom: state.custom, ratios: state.ratios, adv: state.adv, flow: state.flow,
+      tax: state.tax, cashRatio: state.cashRatio, p4: state.p4
     };
-  }
-
-  function quizAdvice(key) {
-    if (key === 'quota') return answers.quota ? PLAN_TEXT[answers.quota].hint : '';
-    return (QUIZ_ITEMS[key] && QUIZ_ITEMS[key].advice) || '';
-  }
-
-  function quizHintText() {
-    var quiz = quizInfo();
-    if (!quiz) return '';
-    if (!quiz.weak.length) {
-      return '三題都在位：每年再確認受益人名單、保額與 3,740 萬 × 戶數的額度。';
-    }
-    return quiz.weak
-      .slice(0, 2)
-      .map(quizAdvice)
-      .filter(Boolean)
-      .join(' ');
-  }
-
-  function saveQuiz() {
-    writeJSON(ANSWER_KEY, {
-      answer: planAnswer,
-      answers: {
-        beneficiary: answers.beneficiary,
-        gap: answers.gap,
-        quota: answers.quota
-      },
-      updatedAt: new Date().toISOString()
-    });
-  }
-
-  function renderPlanCheck() {
-    if (!el.planCheck) return;
-    if (!calcApi) {
-      el.planCheck.textContent = '—';
-      return;
-    }
-    var r = calcApi.getResult();
-    if (r.insurance <= 0) {
-      el.planCheck.textContent =
-        '目前保額 0 萬：先回到稅務試算設定保額，才能檢視 3,740 萬 × ' + r.amtHouseholds + ' 戶額度與稅源缺口。';
-      return;
-    }
-    var text =
-      '目前保額 ' +
-      wn(r.insurance) +
-      '｜死亡給付額度 ' +
-      wn(r.amtDeathExempt) +
-      '（3,740 萬 × ' +
-      r.amtHouseholds +
-      ' 戶）已用 ' +
-      amtQuotaText(r) +
-      '｜計入遺產 ' +
-      (r.insuranceInEstate > 0 ? wn(r.insuranceInEstate) : '0 元') +
-      '｜遺產稅 ' +
-      wn(r.tax) +
-      '＋基本稅額 ' +
-      wn(r.amtTax) +
-      '＝合計 ' +
-      wn(r.totalTax) +
-      '。';
-    if (r.inputs.amtApplies && r.amtIncluded > 0) {
-      text += ' 超過額度 ' + wn(r.amtIncluded) + ' 計入基本所得額。';
-    } else if (!r.inputs.amtApplies) {
-      text += r.inputs.beneficiaryNamed
-        ? ' 受益人與要保人同一人，死亡給付不計入基本所得額。'
-        : ' 尚未指定受益人，死亡給付計入遺產，不適用 3,740 萬額度。';
-    }
-    el.planCheck.textContent = text;
-  }
-
-  function paintQuiz() {
-    if (!el.plan) return;
-    Array.prototype.forEach.call(el.plan.querySelectorAll('.q-item'), function (item) {
-      var key = item.getAttribute('data-q');
-      var val = answers[key];
-      Array.prototype.forEach.call(item.querySelectorAll('[data-plan]'), function (btn) {
-        var on = !!val && btn.getAttribute('data-plan') === val;
-        btn.classList.toggle('on', on);
-        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+  }catch(e){}
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(!d || typeof d !== 'object') return;
+    if(typeof d.assets === 'number') state.assets = clamp(d.assets, 0, 30000);
+    if(d.family && typeof d.family === 'object'){
+      Object.keys(MAX).forEach(function(k){
+        if(typeof d.family[k] === 'number') state.family[k] = clamp(Math.round(d.family[k]), 0, MAX[k]);
       });
-    });
-    planAnswer = PLAN_TEXT[answers.quota] ? answers.quota : null;
-
-    if (el.planHint) {
-      var hint = quizHintText();
-      el.planHint.hidden = !hint;
-      el.planHint.textContent = hint;
     }
-    renderPlanCheck();
+    if(typeof d.custom === 'boolean') state.custom = d.custom;
+    if(d.ratios && typeof d.ratios === 'object') state.ratios = d.ratios;
+    if(typeof d.adv === 'string') state.adv = d.adv;
+    if(typeof d.flow === 'string') state.flow = d.flow;
+    if(d.tax && typeof d.tax === 'object'){
+      state.tax.farm = clamp(d.tax.farm, 0, 30000);
+      state.tax.other = clamp(d.tax.other, 0, 3000);
+    }
+    if(typeof d.cashRatio === 'number') state.cashRatio = clamp(d.cashRatio, 0, 100);
+    if(d.p4 && typeof d.p4 === 'object'){
+      state.p4.cover = clamp(d.p4.cover, 0, 20000);
+      state.p4.premium = clamp(d.p4.premium, 10, 1000);
+      state.p4.term = [6,10,20].indexOf(Number(d.p4.term)) >= 0 ? Number(d.p4.term) : 20;
+    }
+    if(typeof d.page === 'number') state.page = clamp(Math.round(d.page), 1, PAGES);
+    if(typeof d.tab === 'string') state.tab = d.tab;
+  }catch(e){}
+}
+
+/* ── 導覽 ───────────────────────────────────────────── */
+function paintRange(el){
+  if(!el) return;
+  var min = parseFloat(el.min)||0, max = parseFloat(el.max)||100, v = parseFloat(el.value)||0;
+  var p = max > min ? (v-min)/(max-min)*100 : 0;
+  el.style.setProperty('--fill', p.toFixed(1) + '%');
+}
+function showPage(n, opts){
+  n = clamp(Math.round(n), 1, PAGES);
+  state.page = n;
+  $$('.page').forEach(function(sec){
+    var on = Number(sec.getAttribute('data-page')) === n;
+    sec.classList.toggle('on', on);
+  });
+  $$('.pg').forEach(function(btn){
+    var on = Number(btn.getAttribute('data-goto')) === n;
+    btn.classList.toggle('on', on);
+    if(on) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
+  });
+  save();
+  updateHash();
+  if(opts && opts.noScroll) return;
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  var title = $('.page.on .s-title');
+  if(title && opts && opts.focus) title.focus({ preventScroll:true });
+}
+function setTab(tab, opts){
+  if(['a1','a2','a3','b1','b2','b3'].indexOf(tab) < 0) return;
+  state.tab = tab;
+  $$('.tabpane').forEach(function(pane){
+    var on = pane.getAttribute('data-pane') === tab;
+    pane.classList.toggle('on', on);
+  });
+  $$('.seg-btn[data-seg]').forEach(function(btn){
+    var on = btn.getAttribute('data-seg') === tab;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    btn.tabIndex = on ? 0 : -1;
+  });
+  showPage(tab.charAt(0) === 'a' ? 2 : 3, opts);
+}
+function goPage(n, tab, opts){
+  if(tab) setTab(tab, opts); else showPage(n, opts);
+}
+function updateHash(){
+  var h = '#p' + state.page;
+  if(state.page === 2 || state.page === 3) h += '-' + state.tab;
+  if(history.replaceState) history.replaceState(null, '', h);
+}
+function parseHash(){
+  var m = /^#p([1-4])(?:-([ab][1-3]))?$/.exec(location.hash || '');
+  if(!m) return null;
+  return { page: Number(m[1]), tab: m[2] || null };
+}
+/* ── 繼承人模型 ─────────────────────────────────────── */
+var GROUP_NAME = { children:'子女', parents:'父母', siblings:'兄弟姊妹', grandparents:'祖父母' };
+function buildHeirs(){
+  var f = state.family;
+  var order = [['children',f.children],['parents',f.parents],['siblings',f.siblings],['grandparents',f.grandparents]];
+  var primary = null, n = 0, i;
+  for(i=0;i<order.length;i++){
+    if(order[i][1] > 0){ primary = order[i][0]; n = order[i][1]; break; }
+  }
+  var list = [];
+  if(!primary){
+    if(f.spouse > 0) list.push({ key:'spouse', label:'配偶', tag:'當然繼承人', share:1, res:0.5 });
+    return { list:list, primary:null, count:0 };
+  }
+  var spouseShare = primary === 'grandparents' ? 1/3 : 1/2;
+  var rest = f.spouse > 0 ? 1 - spouseShare : 1;
+  var each = rest / n;
+  if(f.spouse > 0){
+    list.push({ key:'spouse', label:'配偶', tag:'當然繼承人', share:spouseShare, res:spouseShare*0.5 });
+  }
+  for(var j=0;j<n;j++){
+    var label = '', tag = '', res = each;
+    if(primary === 'children'){ label = '子女 ' + (j+1); tag = '第一順位'; res = each*0.5; }
+    else if(primary === 'parents'){ label = (n === 1 ? '父或母' : (j === 0 ? '父' : '母')); tag = '第二順位'; res = each*0.5; }
+    else if(primary === 'siblings'){ label = '兄弟姊妹 ' + (j+1); tag = '第三順位'; res = 0; }
+    else { label = '祖父母 ' + (j+1); tag = '第四順位'; res = each/3; }
+    list.push({ key:primary + '-' + j, label:label, tag:tag, share:each, res:res, group:primary });
+  }
+  return { list:list, primary:primary, count:n };
+}
+function familySummary(){
+  var f = state.family, parts = [];
+  if(f.spouse > 0) parts.push('配偶');
+  ['children','parents','siblings','grandparents'].forEach(function(g){
+    if(f[g] > 0) parts.push(f[g] + (g === 'parents' ? ' 位' : ' 名') + GROUP_NAME[g]);
+  });
+  return parts.length ? parts.join('、') : '無法定繼承人';
+}
+
+/* ── A1 給誰 ────────────────────────────────────────── */
+function renderA1(){
+  var f = state.family;
+  $$('#familyList .stepper').forEach(function(box){
+    var field = box.getAttribute('data-field');
+    var val = f[field] || 0;
+    var b = $('[data-count]', box);
+    if(b) b.textContent = val;
+    var minus = $('[data-step="-1"]', box), plus = $('[data-step="1"]', box);
+    if(minus) minus.disabled = val <= 0;
+    if(plus) plus.disabled = val >= MAX[field];
+  });
+  var total = f.spouse + f.children + f.parents + f.siblings + f.grandparents;
+  setText('a1Count', total + ' 人');
+
+  var heirs = buildHeirs();
+  var title = '', note = '';
+  if(!heirs.list.length){
+    title = '無法定繼承人';
+    note = '目前沒有配偶或法定順位繼承人，遺產將依法定程序處理。建議預立遺囑、指定受遺贈人，並考慮以保險指定受益人。';
+  } else if(!heirs.primary){
+    title = '配偶單獨繼承（100%）';
+    note = '配偶的應繼分為 100%、特留分為 50%。若想照顧其他親屬，建議以遺囑或保險指定受益人處理。';
+  } else {
+    var pn = GROUP_NAME[heirs.primary];
+    title = f.spouse > 0 ? ('配偶＋' + heirs.count + ' 名' + pn) : (heirs.count + ' 名' + pn);
+    var spouseTxt = f.spouse > 0 ? ('配偶 ' + pct(spouseShareOf(heirs)) + '、' + pn + '均分 ' + pct(100 - spouseShareOf(heirs))) : (pn + '均分 100%');
+    note = '應繼分：' + spouseTxt + '。想改變分配比例可以立遺囑，但不得侵害特留分。';
+    if(heirs.primary === 'siblings'){
+      note += ' 兄弟姊妹之特留分自 116/2/17 起取消，等於可把比例完全留給配偶或指定受益人。';
+    }
+  }
+  setText('a1Heirs', title);
+  setText('a1Note', note);
+  return heirs;
+}
+function spouseShareOf(heirs){
+  var s = 0;
+  heirs.list.forEach(function(h){ if(h.key === 'spouse') s = h.share*100; });
+  return s;
+}
+/* ── A2 給多少 ──────────────────────────────────────── */
+var ratioSig = '';
+function ratioOf(h){
+  var v = state.ratios[h.key];
+  if(typeof v !== 'number' || !isFinite(v)) return Math.round(h.share*1000)/10;
+  return clamp(v, 0, 100);
+}
+function seedRatios(rows){
+  rows.forEach(function(h){
+    if(typeof state.ratios[h.key] !== 'number') state.ratios[h.key] = Math.round(h.share*1000)/10;
+  });
+  normalizeRatios(rows);
+}
+function normalizeRatios(rows){
+  if(!rows.length) return;
+  var sum = rows.reduce(function(s,h){ return s + ratioOf(h); }, 0);
+  var diff = Math.round((100 - sum)*10)/10;
+  if(diff === 0) return;
+  var target = rows[rows.length-1];
+  if(diff < 0 && ratioOf(target) + diff < 0){
+    target = rows.slice().sort(function(a,b){ return ratioOf(b) - ratioOf(a); })[0];
+  }
+  state.ratios[target.key] = clamp(Math.round((ratioOf(target) + diff)*10)/10, 0, 100);
+}
+function renderA2(heirs){
+  heirs = heirs || buildHeirs();
+  var rows = heirs.list;
+  var body = document.getElementById('a2Body');
+  var table = document.getElementById('a2Table');
+  if(!body || !table) return;
+
+  table.classList.toggle('is-custom', state.custom);
+  var customBox = document.getElementById('a2Custom');
+  if(customBox) customBox.checked = state.custom;
+  var editor = document.getElementById('ratioEditor');
+  if(editor) editor.hidden = !state.custom;
+  $$('.col-custom', table).forEach(function(el){ el.hidden = !state.custom; });
+
+  var assets = state.assets;
+  var html = '', shareSum = 0, amountSum = 0, resSum = 0, resAmountSum = 0, customSum = 0;
+
+  if(!rows.length){
+    html = '<tr><td colspan="6" class="hr-empty">目前沒有法定繼承人。遺產將依法定程序處理；建議以遺囑指定受遺贈人，或以保險指定受益人。</td></tr>';
   }
 
-  if (el.plan) {
-    el.plan.addEventListener('click', function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest('[data-plan]') : null;
-      if (!btn || !el.plan.contains(btn)) return;
-      var item = btn.closest('.q-item');
-      var key = item ? item.getAttribute('data-q') : null;
-      if (!key || !(key in answers)) return;
-      answers[key] = btn.getAttribute('data-plan');
-      saveQuiz();
-      paintQuiz();
-      renderSummary();
+  rows.forEach(function(h){
+    var sh = h.share*100, res = h.res*100, amt = h.share*assets, ramt = h.res*assets;
+    var cv = state.custom ? ratioOf(h) : sh;
+    shareSum += sh; amountSum += amt; resSum += res; resAmountSum += ramt; customSum += cv;
+    html += '<tr>'
+      + '<th scope="row">' + h.label + '<em class="hr-tag">' + h.tag + '</em></th>'
+      + '<td><b>' + pct(sh) + '</b></td>'
+      + '<td><b>' + fmt(amt) + '</b><span>萬</span></td>'
+      + '<td><b>' + pct(res) + '</b></td>'
+      + '<td><b>' + fmt(ramt) + '</b><span>萬</span></td>'
+      + (state.custom
+          ? '<td class="col-custom' + (cv < res ? ' is-low' : '') + '"><b>' + pct(cv) + '</b><span>' + fmt(cv/100*assets) + ' 萬</span></td>'
+          : '<td class="col-custom"><b>' + pct(cv) + '</b><span>' + fmt(cv/100*assets) + ' 萬</span></td>')
+      + '</tr>';
+  });
+  body.innerHTML = html;
+
+  setText('a2ShareTotal', rows.length ? pct(shareSum) : '—');
+  setText('a2AmountTotal', rows.length ? wan(amountSum) : '—');
+  setText('a2ResTotal', rows.length ? pct(resSum) : '—');
+  setText('a2ResAmountTotal', rows.length ? wan(resAmountSum) : '—');
+  setText('a2CustomTotal', rows.length ? pct(customSum) : '—');
+
+  var freedom = rows.length ? Math.max(0, assets * (1 - resSum/100)) : 0;
+  setText('a2Free', rows.length ? wan(freedom) : '0 萬');
+  setText('a2Base', wan(assets));
+
+  if(state.custom){
+    editor.hidden = !rows.length;
+    if(rows.length){ seedRatios(rows); renderRatioEditor(rows); }
+  }
+  return freedom;
+}
+function renderRatioEditor(rows){
+  var box = document.getElementById('ratioRows');
+  if(!box) return;
+  var sig = rows.map(function(h){ return h.key; }).join('|');
+  if(sig !== ratioSig){
+    ratioSig = sig;
+    box.innerHTML = '';
+    rows.forEach(function(h){
+      var row = document.createElement('div');
+      row.className = 'ratio-row';
+      row.innerHTML = '<span class="ratio-name">' + h.label + '</span>'
+        + '<input type="range" class="rng rng-sm" min="0" max="100" step="0.5" aria-label="' + h.label + ' 分配比例">'
+        + '<span class="ratio-val">0%</span>';
+      var input = $('input', row);
+      input.value = String(ratioOf(h));
+      input.addEventListener('input', function(){ onRatioInput(h.key, Number(input.value)); });
+      box.appendChild(row);
     });
   }
+  paintRatioInputs(rows);
+}
+function paintRatioInputs(rows){
+  var box = document.getElementById('ratioRows');
+  if(!box) return;
+  var inputs = $$('.ratio-row input', box);
+  rows.forEach(function(h, i){
+    var input = inputs[i];
+    if(!input) return;
+    var v = ratioOf(h);
+    if(document.activeElement !== input) input.value = String(v);
+    paintRange(input);
+    var val = $('.ratio-val', input.parentNode);
+    if(val) val.textContent = pct(v);
+  });
+  var total = rows.reduce(function(s,h){ return s + ratioOf(h); }, 0);
+  setText('ratioTotal', '合計 ' + pct(total));
+  var low = rows.filter(function(h){ return ratioOf(h) < h.res*100; });
+  var warn = document.getElementById('ratioWarn');
+  if(warn){
+    warn.hidden = low.length === 0;
+    if(low.length){
+      warn.textContent = '有 ' + low.length + ' 位繼承人的比例低於特留分（' + low.map(function(h){ return h.label + ' ' + pct(h.res*100); }).join('、') + '），依法可能被請求扣減。';
+    }
+  }
+}
+function onRatioInput(key, val){
+  var rows = buildHeirs().list;
+  if(!rows.length) return;
+  state.custom = true;
+  val = clamp(val, 0, 100);
+  var others = rows.filter(function(r){ return r.key !== key; });
+  var remain = 100 - val;
+  var totalOther = others.reduce(function(s,r){ return s + ratioOf(r); }, 0);
+  var acc = 0;
+  others.forEach(function(r, i){
+    var v;
+    if(i === others.length-1){ v = Math.max(0, Math.round((remain - acc)*10)/10); }
+    else {
+      v = totalOther > 0 ? remain * ratioOf(r) / totalOther : remain / others.length;
+      v = Math.round(v*10)/10;
+    }
+    acc += v;
+    state.ratios[r.key] = v;
+  });
+  state.ratios[key] = val;
+  refresh();
+}
+/* ── A3 怎麼給 ──────────────────────────────────────── */
+var ADV = {
+  will: {
+    name: '遺囑',
+    title: '遺囑：把意思寫成文件，但別忘了特留分',
+    body: '適合想指定特定人、特定財產，或安排照顧順位的人。可以自書、公證或代筆，但一定要符合民法第 1189 條以下的法定方式，形式不符整份無效。',
+    note: '留意：不得侵害特留分；建議指定遺囑執行人，並在生前與家人溝通，減少爭議。'
+  },
+  trust: {
+    name: '信託',
+    title: '信託：把控制權留在制度裡',
+    body: '適合擔心一次給完被揮霍、被騙，或想指定用途（教育、醫療、生活費）的人。可設定定期定額、條件成就才給付，也能搭配保險金信託。',
+    note: '留意：成立與管理都有成本，契約條款要寫清楚；他益信託的贈與稅與所得稅須一併評估。'
+  },
+  gift: {
+    name: '贈與',
+    title: '贈與：生前就開始分，但要算時間',
+    body: '每年每人有 244 萬贈與免稅額，逐年移轉可壓低遺產總額。適合資產以現金、股票為主，且時間還充裕的人。',
+    note: '留意：死亡前兩年內贈與特定親屬的財產會併入遺產；贈與後失去控制權，也要考慮自己的退休現金流。'
+  },
+  insurance: {
+    name: '保險',
+    title: '保險：指定受益人，錢直接到對的人手上',
+    body: '要保人與被保險人同一人、指定受益人時，死亡給付原則上不計入遺產，也不受特留分限制。同時可預留稅源、分期給付，是分配與稅務的交會點。',
+    note: '留意：要保人與被保險人不同人、或受益人為法定繼承人時，可能被計入遺產；超過每戶 3,740 萬的部分要計入基本所得額。'
+  }
+};
+function renderA3(){
+  $$('#advPick .adv-card, .adv-grid .adv-card[data-adv]').forEach(function(card){
+    var on = card.getAttribute('data-adv') === state.adv;
+    card.classList.toggle('on', on);
+    card.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var box = document.getElementById('advPick');
+  if(!box) return;
+  if(state.adv && ADV[state.adv]){
+    var a = ADV[state.adv];
+    box.innerHTML = '<h4>' + a.title + '</h4><p>' + a.body + '</p><p class="pick-note">' + a.note + '</p>';
+  } else {
+    box.innerHTML = '<p class="pick-empty">點選上方一種工具，這裡會說明它適合誰、要留意什麼。</p>';
+  }
+}
 
-  /* ---------- 事件 ---------- */
-  document.addEventListener('estate:tax-change', function (e) {
-    renderSummary();
-    renderPlanCheck();
-    if (heirApi && e.detail) heirApi.setBase(e.detail.estateAssets);
+/* ── B1 誰繳 ────────────────────────────────────────── */
+var FLOW = {
+  heir: {
+    name: '繼承人',
+    text: '由全體繼承人共同申報，可推派一人代表，但所有人對稅負負連帶責任。拋棄繼承者原則上不負繳納義務。'
+  },
+  executor: {
+    name: '遺囑執行人',
+    text: '遺囑指定或法院選定後，由執行人負責申報、管理與分配遺產；建議在遺囑中明確指定，並預留報酬。'
+  },
+  manager: {
+    name: '遺產管理人',
+    text: '沒有繼承人、繼承人不明或全部拋棄時，由法院選任或親屬會議選定，負責申報與清理遺產。'
+  }
+};
+function renderB1(){
+  $$('#b1Flow .flow-item').forEach(function(btn){
+    var on = btn.getAttribute('data-flow') === state.flow;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var f = FLOW[state.flow] || FLOW.heir;
+  setText('b1Result', f.text + '　申報期限：死亡日起 6 個月內（必要時可申請延長 3 個月）。');
+}
+
+/* ── 稅額計算 ───────────────────────────────────────── */
+function calcTax(){
+  var f = state.family, a = state.assets;
+  var d = {
+    base: RULES.exemption,
+    spouse: f.spouse > 0 ? RULES.spouseDed : 0,
+    children: f.children * RULES.childDed,
+    parents: f.parents * RULES.parentDed,
+    funeral: RULES.funeralDed,
+    farm: Math.min(state.tax.farm, a),
+    other: state.tax.other
+  };
+  var dedTotal = d.base + d.spouse + d.children + d.parents + d.funeral + d.farm + d.other;
+  var net = Math.max(0, a - dedTotal);
+  var tax = 0, rate = 0, tierIndex = 0;
+  if(net > 0){
+    if(net <= RULES.tiers[0].cap){ tax = net * 0.10; rate = 10; tierIndex = 0; }
+    else if(net <= RULES.tiers[1].cap){ tax = net * 0.15 - RULES.tiers[1].offset; rate = 15; tierIndex = 1; }
+    else { tax = net * 0.20 - RULES.tiers[2].offset; rate = 20; tierIndex = 2; }
+  }
+  tax = Math.max(0, Math.round(tax*10)/10);
+  var t0 = Math.min(net, 5000) * 0.10;
+  var t1 = net > 5000 ? (Math.min(net, 10000) - 5000) * 0.15 : 0;
+  var t2 = net > 10000 ? (net - 10000) * 0.20 : 0;
+  return { d:d, dedTotal:dedTotal, net:net, tax:tax, rate:rate, tierIndex:tierIndex, tiers:[t0,t1,t2], gross:a };
+}
+/* ── B2 繳多少 ──────────────────────────────────────── */
+function renderB2(t){
+  var d = t.d;
+  setText('b2AssetView', wan(t.gross));
+  var spouseBox = document.getElementById('b2Spouse');
+  if(spouseBox){
+    spouseBox.checked = state.family.spouse > 0;
+    spouseBox.disabled = state.family.spouse === 0;
+  }
+  var farm = document.getElementById('b2Farm');
+  if(farm){
+    farm.max = String(Math.max(0, Math.round(t.gross)));
+    if(Number(farm.value) !== state.tax.farm) farm.value = String(state.tax.farm);
+    paintRange(farm);
+  }
+  setText('b2FarmVal', wan(state.tax.farm));
+  var other = document.getElementById('b2Other');
+  if(other){
+    if(Number(other.value) !== state.tax.other) other.value = String(state.tax.other);
+    paintRange(other);
+  }
+  setText('b2OtherVal', wan(state.tax.other));
+
+  setText('dedBase', wan(d.base));
+  setText('dedSpouse', wan(d.spouse));
+  setText('dedChildren', wan(d.children));
+  setText('dedParents', wan(d.parents));
+  setText('dedFuneral', wan(d.funeral));
+  setText('dedFarm', wan(d.farm));
+  setText('dedOther', wan(d.other));
+  setText('dedTotal', wan(t.dedTotal));
+
+  setText('rcTax', fmt1(t.tax));
+  setText('rcTax2', wan(t.tax));
+  setText('rcEff', t.gross > 0 ? pct(t.tax / t.gross * 100) : '0%');
+  setText('rcNetHead', wan(t.net));
+  setText('rcGross', wan(t.gross));
+  setText('rcDed', wan(t.dedTotal));
+  setText('rcNet', wan(t.net));
+
+  var bars = $$('.tier-bar i');
+  t.tiers.forEach(function(v, i){
+    if(bars[i]) bars[i].style.flexGrow = String(v > 0 ? v : 0);
+  });
+  setText('tier0', wan(t.tiers[0]));
+  setText('tier1', wan(t.tiers[1]));
+  setText('tier2', wan(t.tiers[2]));
+  setText('tierNote', '級距 ' + (t.tierIndex + 1) + ' · ' + t.rate + '%');
+}
+
+/* ── B3 拿什麼繳 ────────────────────────────────────── */
+function renderB3(t){
+  var cash = state.assets * state.cashRatio / 100;
+  var short = Math.max(0, t.tax - cash);
+  var cover = t.tax > 0 ? Math.min(100, cash / t.tax * 100) : 100;
+
+  setText('b3TaxView', wan(t.tax));
+  setText('b3CashVal', Math.round(state.cashRatio) + '%');
+  var ratio = document.getElementById('b3CashRatio');
+  if(ratio){
+    if(Number(ratio.value) !== state.cashRatio) ratio.value = String(state.cashRatio);
+    paintRange(ratio);
+  }
+  setText('b3Cash', wan(cash));
+  setText('b3Need', wan(t.tax));
+  setText('b3Short', wan(short));
+
+  var box = document.getElementById('gapBox');
+  if(box){
+    box.classList.toggle('bad', short > 0);
+    box.classList.toggle('ok', short <= 0);
+  }
+  setText('gapTitle', short > 0 ? ('現金不足，還缺 ' + wan(short)) : '現金足以支應稅金');
+  setText('gapDesc', short > 0
+    ? '建議以保險預留稅源，保額至少 ' + wan(short) + '；或預先規劃分期、實物抵繳。'
+    : '現金部位可覆蓋稅額；仍建議保留 10–20% 的緩衝，避免臨時支出排擠。');
+
+  var bar = document.getElementById('coverBar');
+  if(bar){
+    bar.style.width = Math.min(100, cover).toFixed(1) + '%';
+    bar.className = cover >= 100 ? 'ok' : (cover >= 60 ? 'warn' : 'bad');
+  }
+  var pctEl = document.getElementById('coverPct');
+  if(pctEl){
+    pctEl.textContent = pct(cover);
+    pctEl.className = cover >= 100 ? 'ok' : (cover >= 60 ? 'warn' : 'bad');
+  }
+  setText('coverNote', t.tax <= 0
+    ? '目前試算無應納稅額，現金部位沒有缺口。'
+    : (short > 0
+        ? '還有 ' + wan(short) + ' 的稅源缺口，需要另外準備。'
+        : '現金足以繳稅，不需要為繳稅變賣資產。'));
+
+  return { cash:cash, short:short, cover:cover };
+}
+
+/* ── P4 保險額度 ────────────────────────────────────── */
+function renderP4(t, b3){
+  var p = state.p4;
+  var totalPremium = p.premium * p.term;
+  var leverage = totalPremium > 0 ? p.cover / totalPremium : 0;
+  var gapCover = b3.short > 0 ? Math.min(100, p.cover / b3.short * 100) : 100;
+
+  setText('p4CoverView', wan(p.cover));
+  setText('p4CoverVal', wan(p.cover));
+  setText('p4PremiumVal', wan(p.premium));
+  var coverRange = document.getElementById('p4Cover');
+  if(coverRange){ if(Number(coverRange.value) !== p.cover) coverRange.value = String(p.cover); paintRange(coverRange); }
+  var premRange = document.getElementById('p4Premium');
+  if(premRange){ if(Number(premRange.value) !== p.premium) premRange.value = String(p.premium); paintRange(premRange); }
+  $$('#p4Terms .seg-btn').forEach(function(btn){
+    var on = Number(btn.getAttribute('data-term')) === p.term;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
 
-  document.addEventListener('estate:heirs-change', function (e) {
-    if (calcApi && e.detail) {
-      var heirsCount = e.detail.totals ? e.detail.totals.heirsCount : 0;
-      calcApi.setHeirs({
-        spouse: !!e.detail.counts.spouse,
-        children: e.detail.counts.children,
-        parents: e.detail.counts.parents,
-        /* 3,740 萬是每一申報戶的額度 → 預設依繼承人數（至少 1 戶） */
-        households: Math.max(1, heirsCount || 0)
-      });
-    }
-    renderSummary();
+  setText('p4QuotaCover', fmt(p.cover));
+  setText('p4QuotaGap', fmt(b3.short));
+  setText('p4TotalPremium', wan(totalPremium));
+  setText('p4Leverage', fmt1(leverage) + ' 倍');
+  setText('p4GapCover', pct(gapCover));
+  setText('p4Formula', '保額 ' + wan(p.cover) + ' ÷ 總繳 ' + wan(totalPremium)
+    + ' ≈ ' + fmt1(leverage) + ' 倍　·　可覆蓋稅源缺口 ' + pct(gapCover));
+
+  var excess = Math.max(0, p.cover - RULES.basicExempt);
+  setText('srcEstate', excess > 0
+    ? '死亡給付 ' + wan(p.cover) + '：其中 ' + wan(RULES.basicExempt) + ' 免計入，超過的 ' + wan(excess) + ' 需計入受益人基本所得額。'
+    : '死亡給付 ' + wan(p.cover) + ' 全數落在每戶 ' + wan(RULES.basicExempt) + ' 的額度內。');
+  setText('srcTax', '可覆蓋應納稅額 ' + pct(t.tax > 0 ? Math.min(100, p.cover / t.tax * 100) : 100)
+    + '（稅額 ' + wan(t.tax) + '）');
+  setText('srcLeverage', '總繳 ' + wan(totalPremium) + ' → 保額 ' + wan(p.cover) + '，放大 ' + fmt1(leverage) + ' 倍');
+}
+
+/* ── 摘要同步 ───────────────────────────────────────── */
+function renderMeta(t, heirs, b3, freedom){
+  var map = {
+    a1: familySummary(),
+    a2: '可自由 ' + wan(freedom),
+    a3: state.adv && ADV[state.adv] ? ADV[state.adv].name : '未選擇',
+    b1: (FLOW[state.flow] || FLOW.heir).name,
+    b2: '稅 ' + wan(t.tax),
+    b3: b3.short > 0 ? '缺口 ' + wan(b3.short) : '現金足夠'
+  };
+  $$('[data-meta]').forEach(function(el){
+    var k = el.getAttribute('data-meta');
+    if(map[k] !== undefined) el.textContent = map[k];
   });
-  /* ---------- 共用工具 ---------- */
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+}
+/* ── 主更新 ─────────────────────────────────────────── */
+function refresh(){
+  state.assets = clamp(state.assets, 0, 30000);
+  state.tax.farm = clamp(state.tax.farm, 0, state.assets);
+  state.tax.other = clamp(state.tax.other, 0, 3000);
+
+  var range = $('.js-asset-range'), num = $('.js-asset-num');
+  if(range){ range.value = String(state.assets); paintRange(range); }
+  if(num && document.activeElement !== num) num.value = String(state.assets);
+  setText('assetBadge', wan(state.assets));
+  $$('#assetChips .chip').forEach(function(chip){
+    var on = Number(chip.getAttribute('data-assets')) === state.assets;
+    chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  var heirs = renderA1();
+  var freedom = renderA2(heirs);
+  renderA3();
+  renderB1();
+  var t = calcTax();
+  renderB2(t);
+  var b3 = renderB3(t);
+  renderP4(t, b3);
+  renderMeta(t, heirs, b3, freedom);
+  save();
+}
+
+/* ── 事件 ───────────────────────────────────────────── */
+function bind(){
+  document.addEventListener('click', function(e){
+    var goto = e.target.closest ? e.target.closest('[data-goto]') : null;
+    if(goto){
+      var n = Number(goto.getAttribute('data-goto'));
+      var tab = goto.getAttribute('data-tab');
+      if(tab) setTab(tab, {focus:true});
+      else showPage(n, {focus:true});
+      return;
+    }
+    var seg = e.target.closest ? e.target.closest('.seg-btn[data-seg]') : null;
+    if(seg){ setTab(seg.getAttribute('data-seg'), {focus:true}); return; }
+
+    var step = e.target.closest ? e.target.closest('#familyList [data-step]') : null;
+    if(step){
+      var box = step.closest('.stepper');
+      var field = box.getAttribute('data-field');
+      var v = clamp((state.family[field] || 0) + Number(step.getAttribute('data-step')), 0, MAX[field]);
+      if(v !== state.family[field]){
+        state.family[field] = v;
+        state.ratios = {};
+        refresh();
+      }
+      return;
+    }
+    var adv = e.target.closest ? e.target.closest('.adv-card[data-adv]') : null;
+    if(adv){ state.adv = adv.getAttribute('data-adv'); refresh(); return; }
+
+    var flow = e.target.closest ? e.target.closest('#b1Flow .flow-item') : null;
+    if(flow){ state.flow = flow.getAttribute('data-flow'); refresh(); return; }
+
+    var term = e.target.closest ? e.target.closest('#p4Terms .seg-btn') : null;
+    if(term){ state.p4.term = Number(term.getAttribute('data-term')); refresh(); return; }
+
+    var chip = e.target.closest ? e.target.closest('#assetChips .chip') : null;
+    if(chip){ state.assets = Number(chip.getAttribute('data-assets')); refresh(); return; }
+  });
+  var a2Reset = document.getElementById('a2Reset');
+  if(a2Reset) a2Reset.addEventListener('click', function(){
+    state.custom = false;
+    state.ratios = {};
+    refresh();
+  });
+  var a2Custom = document.getElementById('a2Custom');
+  if(a2Custom) a2Custom.addEventListener('change', function(e){
+    state.custom = !!e.target.checked;
+    if(state.custom) seedRatios(buildHeirs().list);
+    refresh();
+  });
+
+  var range = $('.js-asset-range');
+  if(range) range.addEventListener('input', function(e){ state.assets = clamp(e.target.value, 0, 30000); refresh(); });
+  var num = $('.js-asset-num');
+  if(num){
+    num.addEventListener('input', function(e){
+      if(e.target.value === '') return;
+      state.assets = clamp(e.target.value, 0, 30000);
+      refresh();
+    });
+    num.addEventListener('blur', function(e){ e.target.value = String(state.assets); });
+  }
+
+  var spouseBox = document.getElementById('b2Spouse');
+  if(spouseBox) spouseBox.addEventListener('change', function(e){
+    state.family.spouse = e.target.checked ? 1 : 0;
+    state.ratios = {};
+    refresh();
+  });
+
+  var farm = document.getElementById('b2Farm');
+  if(farm) farm.addEventListener('input', function(e){ state.tax.farm = clamp(e.target.value, 0, state.assets); refresh(); });
+  var other = document.getElementById('b2Other');
+  if(other) other.addEventListener('input', function(e){ state.tax.other = clamp(e.target.value, 0, 3000); refresh(); });
+
+  var cash = document.getElementById('b3CashRatio');
+  if(cash) cash.addEventListener('input', function(e){ state.cashRatio = clamp(e.target.value, 0, 100); refresh(); });
+
+  var cover = document.getElementById('p4Cover');
+  if(cover) cover.addEventListener('input', function(e){ state.p4.cover = clamp(e.target.value, 0, 20000); refresh(); });
+  var premium = document.getElementById('p4Premium');
+  if(premium) premium.addEventListener('input', function(e){ state.p4.premium = clamp(e.target.value, 10, 1000); refresh(); });
+
+  $$('.seg').forEach(function(seg){
+    seg.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var btns = $$('.seg-btn[data-seg]', seg);
+      if(!btns.length) return;
+      var idx = btns.indexOf(document.activeElement);
+      if(idx < 0) return;
+      e.preventDefault();
+      var next = (idx + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length;
+      btns[next].focus();
+      btns[next].click();
+    });
+  });
+
+  window.addEventListener('hashchange', function(){
+    var h = parseHash();
+    if(!h) return;
+    if(h.tab) setTab(h.tab, { focus:false });
+    else showPage(h.page, { focus:false });
+  });
+}
+
+/* ── 初始化 ─────────────────────────────────────────── */
+function init(){
+  load();
+  bind();
+
+  var h = parseHash();
+  if(h){
+    state.page = h.page;
+    if(h.tab){
+      var ok = (h.page === 2 && h.tab.charAt(0) === 'a') || (h.page === 3 && h.tab.charAt(0) === 'b');
+      if(ok) state.tab = h.tab;
+    }
+  }
+  if(state.page === 2 && state.tab.charAt(0) !== 'a') state.tab = 'a1';
+  if(state.page === 3 && state.tab.charAt(0) !== 'b') state.tab = 'b1';
+
+  refresh();
+  if(state.page === 2 || state.page === 3) setTab(state.tab, { noScroll:true });
+  else showPage(state.page, { noScroll:true });
+
+  var isLocalDev = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if('serviceWorker' in navigator && !isLocalDev){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js', { scope:'./' })
+        .then(function(r){ console.log('SW:', r.scope); })
+        .catch(function(e){ console.log('SW skip:', e.message); });
     });
   }
-
-  /* ---------- 列印／存成 PDF ---------- */
-  function todayText() {
-    var d = new Date();
-    var p = function (n) {
-      return (n < 10 ? '0' : '') + n;
-    };
-    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
-  }
-
-  function ppItem(k, v, amber) {
-    return (
-      '<div class="pp-item"><span class="pp-k">' + k + '</span>' +
-      '<span class="pp-v' + (amber ? ' amber' : '') + '">' + v + '</span></div>'
-    );
-  }
-
-  function ppRow(k, v) {
-    return '<div class="pp-row"><span>' + k + '</span><b>' + v + '</b></div>';
-  }
-
-  function buildPrintHTML() {
-    var r = calcApi.getResult();
-
-    var h = heirApi ? heirApi.getResult() : null;
-    var heirHTML = '';
-    if (h && h.hasHeirs) {
-      var heirRows = h.rows
-        .map(function (s) {
-          return (
-            '<tr><th>' + esc(s.label) + '</th>' +
-            '<td>' + pctText(s.sharePct) + '</td>' +
-            '<td>' + wn(s.shareAmount) + '</td>' +
-            '<td>' + pctText(s.reservedPct) + '</td>' +
-            '<td>' + wn(s.reservedAmount) + '</td>' +
-            '<td>' + wn(Math.max(0, s.shareAmount - s.reservedAmount)) + '</td></tr>'
-          );
-        })
-        .join('');
-      heirHTML =
-        '<table class="pp-table">' +
-        '<thead><tr><th>繼承人</th><th>分配比例</th><th>分配金額</th>' +
-        '<th>特留分</th><th>保障金額</th><th>超出特留分</th></tr></thead><tbody>' +
-        heirRows +
-        '</tbody><tfoot><tr><th>合計</th><td>' + pctText(h.totals.shareRate) + '</td>' +
-        '<td>' + wn(h.base) + '</td><td>—</td>' +
-        '<td>' + wn(h.totals.reservedAmount) + '</td>' +
-        '<td>' + wn(h.totals.freeAmount) + '</td></tr></tfoot></table>' +
-        '<p style="font-size:9.5px;line-height:1.7;color:#6b7280;margin-top:4px">' +
-        '以遺產總額 ' + wn(h.base) + ' 試算；特留分依民法 §1223，配偶與子女並存時配偶特留分為應繼分 1/2。' +
-        '</p>';
-    } else {
-      heirHTML =
-        '<p style="font-size:10.5px;line-height:1.8;color:#374151">尚未設定法定繼承人（本頁 A2 給多少）。</p>';
-    }
-
-    var insHTML =
-      '<div class="pp-rows">' +
-      ppRow(
-        '計入遺產總額（保險）',
-        r.insuranceInEstate > 0
-          ? wn(r.insuranceInEstate)
-          : r.inputs.beneficiaryNamed
-            ? '0 元（指定受益人）'
-            : '0 元'
-      ) +
-      ppRow('死亡給付額度（3,740 萬 × ' + r.amtHouseholds + ' 戶）', wn(r.amtDeathExempt)) +
-      ppRow('免基本稅額上限（＋750 萬 × ' + r.amtHouseholds + ' 戶）', wn(r.amtTaxFree)) +
-      ppRow('超過額度計入基本所得額', r.inputs.amtApplies ? wn(r.amtIncluded) : '不適用') +
-      ppRow('基本稅額（估算）', wn(r.amtTax)) +
-      ppRow('指定受益人少繳遺產稅', wn(r.estateTaxSaving)) +
-      ppRow('3,740 萬額度使用', amtQuotaText(r)) +
-      '</div>' +
-      '<p style="font-size:9.5px;line-height:1.7;color:#6b7280;margin-top:4px">' +
-      '死亡給付每戶超過 3,740 萬的部分才計入基本所得額，且再超過 750 萬後才計算所得稅' +
-      '（750 萬亦每戶各自計算，僅就高於一般所得稅額的差額補繳）；滿期金、生存金、解約金則全額計入。' +
-      '額度依受益人申報戶數計算，預設＝法定繼承人數。</p>';
-
-    var sixHTML =
-      '<table class="pp-table">' +
-      '<thead><tr><th>分配</th><th>客戶現況／待辦</th><th>稅務</th><th>客戶現況／待辦</th></tr></thead>' +
-      '<tbody>' +
-      '<tr><th>A1 給誰</th><td>&nbsp;</td><th>B1 誰繳</th><td>&nbsp;</td></tr>' +
-      '<tr><th>A2 給多少</th><td>&nbsp;</td><th>B2 繳多少</th><td>&nbsp;</td></tr>' +
-      '<tr><th>A3 怎麼給</th><td>&nbsp;</td><th>B3 怎麼繳</th><td>&nbsp;</td></tr>' +
-      '</tbody></table>' +
-      '<p style="font-size:9.5px;line-height:1.7;color:#6b7280;margin-top:4px">' +
-      '由顧問與客戶現場討論後填寫；實際稅額與核保條件以稽徵機關及保險公司核定為準。</p>';
-
-    var quiz = quizInfo();
-    var answerLabel = function (key) {
-      var val = answers[key];
-      if (!val || !el.plan) return '未回答';
-      var opt = el.plan.querySelector(
-        '.q-item[data-q="' + key + '"] [data-plan="' + val + '"] .qo-label b'
-      );
-      return opt ? opt.textContent : '未回答';
-    };
-
-    var answerHTML =
-      '<div class="pp-rows">' +
-      ppRow('傳承健康度', quiz ? quiz.score + ' 分 · ' + quiz.title : '尚未完成三題') +
-      ppRow('① ' + QUIZ_ITEMS.beneficiary.label, esc(answerLabel('beneficiary'))) +
-      ppRow('② ' + QUIZ_ITEMS.gap.label, esc(answerLabel('gap'))) +
-      ppRow('③ 保險免稅額安排', esc(answerLabel('quota'))) +
-      '</div>' +
-      (quizHintText()
-        ? '<p style="font-size:10.5px;line-height:1.8;color:#374151;margin-top:5px">' +
-          esc(quizHintText()) + '</p>'
-        : '');
-
-    var contactHTML =
-      '<div class="pp-rows" style="margin-top:6px">' +
-      ppRow('客戶稱呼', '____________') +
-      ppRow('聯絡電話', '____________') +
-      ppRow('方便時段', '____________') +
-      '</div>';
-
-    return (
-      '<div class="pp">' +
-      '<div class="pp-head">' +
-      '<div><div class="pp-brand">Chenggong Insurance</div>' +
-      '<div class="pp-title">資產傳承：二大重點 × 六問 · 諮詢摘要</div></div>' +
-      '<div class="pp-meta">' + todayText() + '<br>諮詢顧問：____________</div>' +
-      '</div>' +
-
-      '<div class="pp-sec"><div class="pp-h">一、資產與稅額</div><div class="pp-grid">' +
-      ppItem('計入遺產總額', wn(r.estateAssets)) +
-      ppItem('免稅額 ＋ 扣除額', wn(r.exempt + r.deduction)) +
-      ppItem('課稅遺產淨額', wn(r.net)) +
-      ppItem('遺產稅', wn(r.tax), true) +
-      ppItem('基本稅額（估算）', wn(r.amtTax)) +
-      ppItem('合計稅負', wn(r.totalTax), true) +
-      ppItem('有效稅率', r.net > 0 ? pctText(r.effectiveRate) : '—') +
-      ppItem('人壽保險預留', wn(r.insurance)) +
-      ppItem('稅源覆蓋率', pctText(r.coverage)) +
-      '</div>' +
-      '<div class="pp-rows" style="margin-top:6px">' +
-      (r.gap > 0
-        ? ppRow('稅源缺口', wn(r.gap))
-        : r.surplus > 0
-          ? ppRow('稅源餘裕', wn(r.surplus))
-          : ppRow('稅源檢視', '剛好足額')) +
-      ppRow('變賣不動產成本（6%）', wn(r.saleCost)) +
-      ppRow('保額 ÷ 年繳保費', r.leverage > 0 ? r.leverage.toFixed(1).replace(/\.0$/, '') + ' 倍' : '—') +
-      '</div></div>' +
-
-      '<div class="pp-sec"><div class="pp-h">二、六問共識</div>' + sixHTML + '</div>' +
-
-      '<div class="pp-sec"><div class="pp-h">三、法定繼承人分配</div>' + heirHTML + '</div>' +
-
-      '<div class="pp-sec"><div class="pp-h">四、保險三層稅務檢視</div>' + insHTML + '</div>' +
-
-      '<div class="pp-sec"><div class="pp-h">五、諮詢資訊與三題答案</div>' + answerHTML + contactHTML + '</div>' +
-
-      '<p class="pp-note">資料年度 115 年（2026）。本摘要依現行遺產稅率、定額扣除額與所得基本稅額條例試算' +
-      '（死亡給付每戶 3,740 萬、基本所得額免稅額每戶 750 萬、稅率 20%；死亡給付額度以受益人≠要保人為前提，' +
-      '並依受益人申報戶數計算），不含農地、公共設施保留地、' +
-      '債務與實物抵繳等個案調整；基本稅額僅就高於一般所得稅額的差額補繳。' +
-      '實際稅額以國稅局核定為準，保費與核保條件依各保險公司規定。</p>' +
-      '<div class="pp-foot"><span>宸功保險 · 客戶顧問工具</span><span>客戶簽名：____________</span></div>' +
-      '</div>'
-    );
-  }
-
-  var printTimer = 0;
-
-  function cleanupPrint() {
-    document.body.classList.remove('is-printing');
-    if (el.printArea) {
-      el.printArea.innerHTML = '';
-      el.printArea.setAttribute('aria-hidden', 'true');
-    }
-    window.removeEventListener('afterprint', cleanupPrint);
-    if (printTimer) {
-      window.clearTimeout(printTimer);
-      printTimer = 0;
-    }
-  }
-
-  function doPrint() {
-    if (!calcApi || !el.printArea) return;
-    el.printArea.innerHTML = buildPrintHTML();
-    el.printArea.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-printing');
-    window.addEventListener('afterprint', cleanupPrint);
-    printTimer = window.setTimeout(cleanupPrint, 60000);
-    window.setTimeout(function () {
-      window.print();
-    }, 60);
-  }
-
-  if (el.printBtn) el.printBtn.addEventListener('click', doPrint);
-
-  /* ---------- 初始化 ---------- */
-  var savedAnswer = readJSON(ANSWER_KEY, null);
-  if (savedAnswer && savedAnswer.answers) {
-    answers.beneficiary = savedAnswer.answers.beneficiary || null;
-    answers.gap = savedAnswer.answers.gap || null;
-    answers.quota = savedAnswer.answers.quota || null;
-  }
-  /* 舊版只存單題答案 → 回填第 3 題 */
-  if (!answers.quota && savedAnswer && PLAN_TEXT[savedAnswer.answer]) {
-    answers.quota = savedAnswer.answer;
-  }
-  planAnswer = answers.quota;
-
-  var stepsApi = null;
-  if (window.EstateSteps) stepsApi = window.EstateSteps.mount(el.steps, { openIndex: 0 });
-  if (window.EstateTaxCalculator) {
-    calcApi = window.EstateTaxCalculator.mount(el.calc, { householdFrom: true });
-  }
-
-  if (window.EstateHeirs && calcApi) {
-    var heirSlot =
-      (stepsApi && stepsApi.slots && stepsApi.slots.heir) ||
-      el.steps.querySelector('[data-slot="heir"]');
-    heirApi = window.EstateHeirs.mount(heirSlot, {
-      base: calcApi.getResult().estateAssets
-    });
-    if (heirApi) {
-      var counts = heirApi.getCounts();
-      var heirResult = heirApi.getResult();
-      calcApi.setHeirs({
-        spouse: !!counts.spouse,
-        children: counts.children,
-        parents: counts.parents,
-        households: Math.max(1, (heirResult && heirResult.totals.heirsCount) || 0)
-      });
-    }
-    /* 配置器是掛載後才插入第 2 張卡的面板，若該面板收合，
-       需重新套用 Tab 順序（不支援 inert 的瀏覽器才需要）。 */
-    if (stepsApi && stepsApi.syncFocusables) stepsApi.syncFocusables();
-  }
-
-  paintQuiz();
-  renderSummary();
-
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
 })();
 </script>
-
 </body>
 </html>
