@@ -187,12 +187,10 @@ main{max-width:1180px;margin:0 auto;padding:0 32px 64px;}
 .law-list em{display:block;font-style:normal;font-size:11.5px;color:var(--hint);margin-top:2px;line-height:1.6;}
 .fcard + .fcard{margin-top:14px;}
 
-.family-list{display:grid;gap:0;}
-.f-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;
-  border-bottom:1px dashed rgba(255,255,255,.08);}
-.f-row:last-child{border-bottom:none;}
-.f-name{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--text);}
-.f-name em{font-style:normal;font-size:11px;color:var(--hint);}
+.heir-list li{align-items:center;}
+.heir-list .law-txt{flex:1 1 auto;min-width:0;}
+.heir-list .stepper{margin-left:auto;}
+.heir-list .law-no.is-cn{font-family:'Noto Serif TC',serif;font-size:11.5px;}
 .stepper{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--border);border-radius:999px;
   padding:3px;background:rgba(0,0,0,.22);flex:0 0 auto;}
 .stepper button{width:32px;height:32px;border-radius:50%;font-size:17px;line-height:1;
@@ -441,8 +439,9 @@ html[data-cg-theme="light"] .pager{background:rgba(247,244,234,.96);}
 html[data-cg-theme="light"] .pg.on{background:var(--amber-dim);}
 html[data-cg-theme="light"] .pg.on i{background:var(--cg-brand);border-color:var(--cg-brand);color:#fff;}
 html[data-cg-theme="light"] .seg{background:var(--cg-surface-alt);border-color:var(--cg-gold-line);}
+html[data-cg-theme="light"] .fc-badge{color:var(--amber-deep);}
+html[data-cg-theme="light"] .stepper b{color:var(--amber-deep);}
 html[data-cg-theme="light"] .pc-head,
-html[data-cg-theme="light"] .f-row,
 html[data-cg-theme="light"] .ded-row,
 html[data-cg-theme="light"] .ratio-editor,
 html[data-cg-theme="light"] .inline-ctrl,
@@ -508,6 +507,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
   .seg{width:100%;}
   .seg-btn{flex:1;padding:9px 8px;font-size:12.5px;}
   .fcard{padding:18px 16px;}
+  .heir-list .stepper button{width:28px;height:28px;font-size:15px;}
   .heir{padding:16px 14px 14px;}
   .heir-table{min-width:440px;}
   .heir-table.is-custom{min-width:540px;}
@@ -704,67 +704,57 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.5);}
         <div class="fc-head">
           <div>
             <h3 class="fc-title">法定繼承順位</h3>
-            <p class="fc-hint">配偶是「當然繼承人」，會與下面各順位共同繼承；有前順位時，後順位不繼承。</p>
-          </div>
-        </div>
-        <ol class="law-list">
-          <li><span class="law-no">1</span><span><b>直系血親卑親屬</b><em>子女、孫子女（親等近者優先）</em></span></li>
-          <li><span class="law-no">2</span><span><b>父母</b><em>含養父母；不含繼父母</em></span></li>
-          <li><span class="law-no">3</span><span><b>兄弟姊妹</b><em>含同父異母、同母異父</em></span></li>
-          <li><span class="law-no">4</span><span><b>祖父母</b><em>含外祖父母</em></span></li>
-        </ol>
-      </div>
-
-      <div class="fcard">
-        <div class="fc-head">
-          <div>
-            <h3 class="fc-title">你的家庭狀況</h3>
-            <p class="fc-hint">調整人數，A2、B2 的扣除額與第 4 頁的申報戶數會同步。</p>
+            <p class="fc-hint">配偶是「當然繼承人」，會與下面各順位共同繼承；有前順位時，後順位不繼承。調整人數會同步 A2、B2 的扣除額與第 4 頁的申報戶數。</p>
           </div>
           <span class="fc-badge" id="a1Count">3 人</span>
         </div>
-        <div class="family-list" id="familyList">
-          <div class="f-row">
-            <span class="f-name">配偶<em>當然繼承人</em></span>
+        <ol class="law-list heir-list" id="familyList">
+          <li>
+            <span class="law-no is-cn" aria-hidden="true">配</span>
+            <span class="law-txt"><b>配偶</b><em>當然繼承人，與各順位共同繼承</em></span>
             <span class="stepper" data-field="spouse">
               <button type="button" data-step="-1" aria-label="減少配偶人數">−</button>
               <b data-count aria-live="polite">1</b>
               <button type="button" data-step="1" aria-label="增加配偶人數">＋</button>
             </span>
-          </div>
-          <div class="f-row">
-            <span class="f-name">子女<em>含胎兒；每人可扣除 56 萬</em></span>
+          </li>
+          <li>
+            <span class="law-no" aria-hidden="true">1</span>
+            <span class="law-txt"><b>直系血親卑親屬</b><em>子女、孫子女（親等近者優先，含胎兒）；每人扣除 56 萬</em></span>
             <span class="stepper" data-field="children">
               <button type="button" data-step="-1" aria-label="減少子女人數">−</button>
               <b data-count aria-live="polite">2</b>
               <button type="button" data-step="1" aria-label="增加子女人數">＋</button>
             </span>
-          </div>
-          <div class="f-row">
-            <span class="f-name">父母<em>每人可扣除 138 萬</em></span>
+          </li>
+          <li>
+            <span class="law-no" aria-hidden="true">2</span>
+            <span class="law-txt"><b>父母</b><em>含養父母，不含繼父母；每人扣除 138 萬</em></span>
             <span class="stepper" data-field="parents">
               <button type="button" data-step="-1" aria-label="減少父母人數">−</button>
               <b data-count aria-live="polite">0</b>
               <button type="button" data-step="1" aria-label="增加父母人數">＋</button>
             </span>
-          </div>
-          <div class="f-row">
-            <span class="f-name">兄弟姊妹<em>第三順位；116/2/17 起取消特留分</em></span>
+          </li>
+          <li>
+            <span class="law-no" aria-hidden="true">3</span>
+            <span class="law-txt"><b>兄弟姊妹</b><em>含同父異母、同母異父；116/2/17 起取消特留分</em></span>
             <span class="stepper" data-field="siblings">
               <button type="button" data-step="-1" aria-label="減少兄弟姊妹人數">−</button>
               <b data-count aria-live="polite">0</b>
               <button type="button" data-step="1" aria-label="增加兄弟姊妹人數">＋</button>
             </span>
-          </div>
-          <div class="f-row">
-            <span class="f-name">祖父母<em>第四順位</em></span>
+          </li>
+          <li>
+            <span class="law-no" aria-hidden="true">4</span>
+            <span class="law-txt"><b>祖父母</b><em>含外祖父母</em></span>
             <span class="stepper" data-field="grandparents">
               <button type="button" data-step="-1" aria-label="減少祖父母人數">−</button>
               <b data-count aria-live="polite">0</b>
               <button type="button" data-step="1" aria-label="增加祖父母人數">＋</button>
             </span>
-          </div>
-        </div>
+          </li>
+        </ol>
         <div class="law-result">
           <span class="lr-kicker">依你的家庭狀況</span>
           <b id="a1Heirs">—</b>
