@@ -1595,6 +1595,72 @@
     border-color: var(--cg-brand-dark);
   }
 
+  /* ---------- 資產傳承：字級跟隨根字級縮放（17／19／21px） ---------- */
+  html[data-cg-theme="light"] body.estate-app .kicker,
+  html[data-cg-theme="light"] body.estate-app .rc-kicker,
+  html[data-cg-theme="light"] body.estate-app .heir-caption,
+  html[data-cg-theme="light"] body.estate-app .heir-base em,
+  html[data-cg-theme="light"] body.estate-app .hf-l em,
+  html[data-cg-theme="light"] body.estate-app .hr-tag,
+  html[data-cg-theme="light"] body.estate-app .heir-table thead th {
+    font-size: .765rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .heir-note,
+  html[data-cg-theme="light"] body.estate-app .heir-table tbody td span,
+  html[data-cg-theme="light"] body.estate-app .rc-foot,
+  html[data-cg-theme="light"] body.estate-app .tl-item,
+  html[data-cg-theme="light"] body.estate-app .quota-item span {
+    font-size: .794rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .cover-note,
+  html[data-cg-theme="light"] body.estate-app .heir-free small,
+  html[data-cg-theme="light"] body.estate-app footer {
+    font-size: .824rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .s-sub {
+    font-size: .941rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .sub {
+    font-size: 1.059rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .fc-hint,
+  html[data-cg-theme="light"] body.estate-app .heir-sub,
+  html[data-cg-theme="light"] body.estate-app .heir-table,
+  html[data-cg-theme="light"] body.estate-app .hf-l span {
+    font-size: .882rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .chip,
+  html[data-cg-theme="light"] body.estate-app .calc-note,
+  html[data-cg-theme="light"] body.estate-app .tier-head {
+    font-size: .853rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .cg-theme-toggle__text {
+    font-size: .794rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .heir-table tbody td b {
+    font-size: var(--num);
+  }
+
+  html[data-cg-theme="light"] body.estate-app .rc-row {
+    font-size: .941rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .rc-row b {
+    font-size: 1rem;
+  }
+
+  html[data-cg-theme="light"] body.estate-app .rc-row b.hl {
+    font-size: 1.176rem;
+  }
+
 }
 
 @media print {
