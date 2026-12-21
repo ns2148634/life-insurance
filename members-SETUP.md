@@ -19,7 +19,9 @@
    只回「年／月／內容／排序／更新時間」，不含其他帳號資料，且必須登入才能呼叫。
    若只想讓本人看到，請照 `supabase-schema-member-wishes.sql` 檔尾的說明修改函式條件。
 3. **照片是 public bucket**：`avatars` bucket 設為 public，拿到網址的人（含未登入）就能看圖；
-   但只有本人能在自己的 `<uid>/` 資料夾寫入／覆蓋／刪除。
+   但只有本人能在自己的 `<uid>/` 資料夾寫入／覆蓋／刪除，也只能列出自己資料夾的檔案
+   （SELECT policy 已收斂為 `<uid>/`，避免已登入者列出 bucket 內全部檔案，
+   見 Q14 與 Supabase Advisor 的「Clients can list all files in this bucket」）。
 4. **職級與主管：本人可以自己改，最高職級除外**：除了 RLS，資料庫還有 trigger 檢查，
    一般同仁只能改「自己那一列」的 `rank_code` / `supervisor_id`，而且**不能把自己設成最高職級**
    （`member_ranks.sort_order` 最大的那一個，目前是 `AM` 處經理），避免組織圖長出多個根節點。
@@ -53,7 +55,7 @@
 | `trg_member_profiles_no_cycle` | 組織圖防迴圈（往上追最多 32 層） |
 | `trg_member_profiles_protect` | 本人可改自己的職級／主管，但**最高職級只有管理員能設定**；不能改 `user_id`（service_role 與 SQL Editor 不受限） |
 | `public.get_member_directory()` | 組織圖的唯讀來源（只回顯示欄位） |
-| Storage bucket `avatars` | 頭像（public 讀取、本人可寫、單檔 2MB、JPEG／PNG／WebP） |
+| Storage bucket `avatars` | 頭像（public 讀取、本人可寫、單檔 2MB、JPEG／PNG／WebP）；`storage.objects` 的 SELECT／INSERT／UPDATE／DELETE policy 都限定在自己的 `<uid>/` 資料夾。**SELECT 不能刪**：public bucket 看圖不需要 policy，但前端用 `upload(..., { upsert: true })` 覆蓋頭像，upsert 需要 SELECT + INSERT + UPDATE 三個 policy |
 
 腳本結尾會把既有 `profiles` 回填成 `member_profiles`，所以**不用手動一筆一筆新增**。
 腳本同時會把 `member_profiles.rank_code` 的 DEFAULT 校正回 `'AG'`（舊版建表留下 `'REP'`，
@@ -238,3 +240,52 @@ select
 > 不確定是不是這個原因時，可在 SQL Editor 用「會 rollback 的探針」重現：`begin;` → insert 一筆
 > `auth.users`（email 用 `probe-delete-me@example.com`）→ 看錯誤 → `rollback;`。
 > 錯誤訊息會直接指出是哪個 constraint / 哪支 trigger。切記一定要 `rollback`，否則會多一個測試帳號。
+
+**Q14. Supabase Advisor 出現「Clients can list all files in this bucket」／換照片上傳失敗**
+
+→ 這個警告來自 `storage.objects` 上一條「整個 bucket 可讀」的 SELECT policy，舊版腳本名稱是
+`avatars read for members`：
+
+```sql
+-- 舊版（不要再用）：任何已登入者都能列出 avatars bucket 內全部檔案
+create policy "avatars read for members" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'avatars');
+```
+
+`avatars` 是 public bucket，看圖（`getPublicUrl()` 產生的公開網址）**不需要**任何 SELECT policy，
+所以這條 policy 對顯示照片沒有幫助，只會多曝露「有哪些檔案」。
+
+**但不要直接把它刪掉**：Supabase 官方「Storage permissions」文件明載，
+`upload()` 搭配 `upsert: true`（本站覆蓋 `<uid>/avatar.jpg` 的寫法）需要
+**SELECT + INSERT + UPDATE** 三個 policy。只把 SELECT policy 刪掉，INSERT／UPDATE 還在也一樣會失敗，
+`members.html` 會顯示「上傳照片失敗：…」（Storage 回 403／RLS 錯誤）。
+
+正確做法是把 SELECT 收斂成「只能讀自己資料夾」：
+
+```sql
+drop policy if exists "avatars read for members" on storage.objects;
+drop policy if exists "avatars owner read" on storage.objects;
+create policy "avatars owner read" on storage.objects
+  for select to authenticated
+  using (
+    bucket_id = 'avatars'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+  );
+```
+
+`supabase-schema-members.sql` 已改成這個版本，直接在 SQL Editor **整份重跑**即可（可重複執行）。
+跑完後：
+- 換照片應顯示「照片已更新 ✓」；
+- Advisors 的警告消失；
+- 未登入用公開網址仍看得到照片；
+- 已登入者只能列出自己 `<uid>/` 底下的檔案。
+
+若想確認目前線上 policy，可執行：
+
+```sql
+select policyname, cmd, qual
+from pg_policies
+where schemaname = 'storage' and tablename = 'objects'
+order by policyname;
+```

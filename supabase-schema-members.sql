@@ -507,15 +507,22 @@ exception
 end
 $$;
 
--- 讀：登入者可以列出頭像（public bucket 的圖片網址本來就不經 policy）
+-- 讀：只能列出／讀取自己 <uid>/ 底下的檔案（不是整個 bucket）
+--     public bucket 看圖（getPublicUrl）本來就不經 policy，所以不需要「整個 bucket 可讀」；
+--     那種寫法（using (bucket_id = 'avatars')）會讓任何已登入者列出 bucket 內全部檔案，
+--     被 Supabase Advisor 標成「Clients can list all files in this bucket」。
+--     但前端用 upload(..., { upsert: true }) 覆蓋既有頭像，官方文件明載 upsert 需要
+--     SELECT + INSERT + UPDATE 三個 policy，所以 SELECT 不能直接刪，要改成只讀自己資料夾。
 -- 寫：只能動自己 <uid>/ 底下的檔案
 -- （storage.objects 屬於 storage 擴充，若目前角色沒有建立 policy 的權限，
 --   這裡只會提出 notice，不會中斷整支腳本；也可改用 Dashboard 手動建立。）
 do $$
 begin
   execute 'drop policy if exists "avatars read for members" on storage.objects';
-  execute 'create policy "avatars read for members" on storage.objects '
-       || 'for select to authenticated using (bucket_id = ''avatars'')';
+  execute 'drop policy if exists "avatars owner read" on storage.objects';
+  execute 'create policy "avatars owner read" on storage.objects '
+       || 'for select to authenticated using (bucket_id = ''avatars'' '
+       || 'and (storage.foldername(name))[1] = (select auth.uid())::text)';
 
   execute 'drop policy if exists "avatars owner insert" on storage.objects';
   execute 'create policy "avatars owner insert" on storage.objects '
