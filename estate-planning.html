@@ -327,6 +327,7 @@ main{max-width:1240px;margin:0 auto;padding:0 32px 64px;}
 /* ---------- B2 / B3 試算 ---------- */
 .calc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:start;}
 .calc-col{display:grid;gap:18px;min-width:0;}
+.calc-col > *{min-width:0;}
 .ded-list{display:grid;gap:0;margin-top:2px;}
 .ded-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:11px 0;
   border-bottom:1px dashed rgba(255,255,255,.08);font-size:0.941rem;color:var(--muted);}
@@ -412,29 +413,30 @@ main{max-width:1240px;margin:0 auto;padding:0 32px 64px;}
   padding:12px 0;border-top:1px dashed rgba(255,255,255,.08);}
 .inline-ctrl span{font-size:0.941rem;color:var(--muted);}
 .inline-ctrl em{display:block;font-style:normal;font-size:0.765rem;color:var(--hint);margin-top:3px;}
-/* 額度結構線圖：下層總資產（扣累積保費）＋上層保額，頂線＝兩者相加 */
-.p4-chart{margin-top:8px;padding:10px 6px 2px;border-radius:12px;border:1px solid var(--border);
-  background:rgba(0,0,0,.14);}
-.p4-chart svg{display:block;width:100%;height:auto;}
-.p4-chart text{font-family:'Noto Sans TC',sans-serif;font-size:12.5px;fill:var(--hint);
+/* 額度結構：文字＋數字說明（線圖已移除），讓客戶用數字理解保費、保額與傳承總額 */
+.p4-lead{font-size:0.912rem;line-height:1.9;color:var(--text);margin-top:2px;}
+.p4-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 2px;}
+.p4-key-note{margin-top:7px;font-size:0.794rem;line-height:1.65;color:var(--hint);}
+.p4-table-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.p4-table{width:100%;border-collapse:collapse;font-size:0.882rem;
   font-variant-numeric:tabular-nums;}
-.p4-chart .pc-grid{stroke:rgba(255,255,255,.08);stroke-width:1;}
-.p4-chart .pc-axis{stroke:rgba(255,255,255,.2);stroke-width:1;}
-.p4-chart .pc-area-asset{fill:rgba(245,158,11,.16);}
-.p4-chart .pc-area-cover{fill:rgba(127,201,163,.16);}
-.p4-chart .pc-line-asset{fill:none;stroke:var(--amber);stroke-width:2;}
-.p4-chart .pc-line-total{fill:none;stroke:var(--ok);stroke-width:2.2;}
-.p4-legend{display:grid;gap:8px;margin-top:14px;}
-.p4-lg-cap{font-size:0.765rem;color:var(--hint);margin-bottom:2px;}
-.p4-lg-cap b{color:var(--text);font-variant-numeric:tabular-nums;}
-.p4-lg{display:flex;align-items:center;gap:10px;font-size:0.882rem;color:var(--muted);}
-.p4-lg i{flex:0 0 auto;width:14px;height:14px;border-radius:4px;border:1px solid var(--border);}
-.p4-lg i.d-asset{background:rgba(245,158,11,.5);}
-.p4-lg i.d-cover{background:rgba(127,201,163,.55);}
-.p4-lg b{margin-left:auto;font-size:0.941rem;color:var(--text);font-variant-numeric:tabular-nums;
-  white-space:nowrap;}
-.p4-lg.is-total{grid-column:1 / -1;padding-top:9px;border-top:1px dashed var(--border);color:var(--text);}
-.p4-lg.is-total b{color:var(--ok);}
+.p4-cap{caption-side:top;text-align:left;font-size:0.765rem;letter-spacing:.5px;color:var(--hint);
+  padding-bottom:7px;}
+.p4-table th,.p4-table td{padding:10px 8px;text-align:right;white-space:nowrap;
+  border-bottom:1px solid rgba(255,255,255,.08);}
+.p4-table thead th{font-size:0.765rem;font-weight:500;letter-spacing:.3px;color:var(--hint);
+  border-bottom:1px solid rgba(255,255,255,.15);}
+.p4-table th:first-child,.p4-table td:first-child{text-align:left;padding-left:0;}
+.p4-table tbody th{font-weight:500;color:var(--muted);}
+.p4-table tbody td{color:var(--muted);}
+.p4-table tbody td.is-sum{color:var(--ok);font-weight:700;}
+.p4-table tbody tr.is-end th,.p4-table tbody tr.is-end td{border-bottom:none;
+  border-top:1px solid rgba(255,255,255,.18);color:var(--text);}
+.p4-explain{margin-top:16px;padding:14px 16px;border-radius:11px;border:1px dashed var(--border);
+  background:rgba(0,0,0,.14);}
+.p4-explain p{font-size:0.882rem;line-height:1.85;color:var(--muted);}
+.p4-explain p + p{margin-top:8px;}
+.p4-explain .p4-ex-last{color:var(--amber-lt);}
 .p4-num .money-num{width:116px;}
 .quota-note{font-size:0.794rem;line-height:1.75;color:var(--hint);margin-top:12px;
   border-left:2px solid var(--amber-line);padding-left:11px;}
@@ -496,15 +498,13 @@ html[data-cg-theme="light"] .switch input::after{background:#fff;}
 html[data-cg-theme="light"] .switch input:checked{background:var(--cg-brand);border-color:var(--cg-brand);}
 html[data-cg-theme="light"] .switch input:checked::after{background:#fff;}
 html[data-cg-theme="light"] footer{color:var(--cg-hint);}
-html[data-cg-theme="light"] .p4-chart{background:var(--cg-surface-alt);border-color:var(--cg-gold-line);}
-html[data-cg-theme="light"] .p4-chart .pc-grid{stroke:#e6dfd0;}
-html[data-cg-theme="light"] .p4-chart .pc-axis{stroke:#cfc5ae;}
-html[data-cg-theme="light"] .p4-chart .pc-area-asset{fill:rgba(138,90,0,.14);}
-html[data-cg-theme="light"] .p4-chart .pc-area-cover{fill:rgba(31,107,74,.16);}
-html[data-cg-theme="light"] .p4-lg i.d-asset{background:rgba(138,90,0,.42);}
-html[data-cg-theme="light"] .p4-lg i.d-cover{background:rgba(31,107,74,.5);}
-html[data-cg-theme="light"] .p4-lg i{border-color:var(--cg-gold-line);}
-html[data-cg-theme="light"] .p4-lg.is-total{border-top-color:var(--cg-gold-line);}
+html[data-cg-theme="light"] .p4-table th,
+html[data-cg-theme="light"] .p4-table td{border-bottom-color:#eae3d4;}
+html[data-cg-theme="light"] .p4-table thead th{border-bottom-color:#d9cfb9;}
+html[data-cg-theme="light"] .p4-table tbody tr.is-end th,
+html[data-cg-theme="light"] .p4-table tbody tr.is-end td{border-top-color:#d9cfb9;}
+html[data-cg-theme="light"] .p4-explain{background:var(--cg-surface-alt);border-color:var(--cg-gold-line);}
+html[data-cg-theme="light"] .p4-explain .p4-ex-last{color:var(--amber-deep);}
 html[data-cg-theme="dark"] .qr-sub,
 html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.62);}
 .ctrl-val{font-size:1.059rem;font-weight:700;color:var(--amber-lt);font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -568,9 +568,12 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.62);}
   .heir-table{min-width:620px;}
   .heir-table.is-custom{min-width:720px;}
   .ratio-row{grid-template-columns:minmax(92px,1fr) 1.6fr 56px;gap:10px;}
-  /* 線圖：手機維持文字可讀，寬度不足時可左右滑動 */
-  .p4-chart{overflow-x:auto;padding-bottom:6px;}
-  .p4-chart svg{min-width:540px;}
+  .p4-keys{grid-template-columns:1fr;gap:8px;}
+  .p4-keys .quota-item{display:block;}
+  /* 年度表：手機縮小字級與留白，讓 5 個欄位盡量在同一畫面（真的不夠寬時才左右滑動） */
+  .p4-table{font-size:0.765rem;}
+  .p4-table th,.p4-table td{padding:9px 4px;}
+  .p4-table thead th{font-size:0.706rem;letter-spacing:0;}
   .quota-grid{grid-template-columns:1fr;gap:8px;}
   .quota-item{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;}
   .quota-item b{margin-top:0;}
@@ -1213,7 +1216,7 @@ html[data-cg-fs="xl"] .heir-table.is-custom{min-width:800px;}
       <span class="s-no">C</span>
       <div>
         <h2 class="s-title" id="p4Title" tabindex="-1">保險：保單設定與額度結構</h2>
-        <p class="s-sub">保險不是節稅工具，而是「執行工具」。先設定保額與保費，再看保費、保額與資產的結構變化。</p>
+        <p class="s-sub">保險不是節稅工具，而是「執行工具」。先設定保額與保費，再用數字看懂保費、保額與傳承總額的關係。</p>
       </div>
     </div>
 
@@ -1223,7 +1226,7 @@ html[data-cg-fs="xl"] .heir-table.is-custom{min-width:800px;}
           <div class="fc-head">
             <div>
               <h3 class="fc-title">保單設定</h3>
-              <p class="fc-hint">直接輸入金額（萬元），右側額度結構會同步。</p>
+              <p class="fc-hint">直接輸入金額（萬元），右側額度結構的數字會同步。</p>
             </div>
             <span class="fc-badge" id="p4TotalPremiumView">總繳 2,000 萬</span>
           </div>
@@ -1259,16 +1262,47 @@ html[data-cg-fs="xl"] .heir-table.is-custom{min-width:800px;}
           <div class="fc-head">
             <div>
               <h3 class="fc-title">額度結構</h3>
-              <p class="fc-hint">總資產（扣累積保費）＋保額</p>
+              <p class="fc-hint">保費從資產裡撥出來，換成更大的保額</p>
             </div>
             <span class="fc-badge" id="p4TotalView">傳承總額 7,740 萬</span>
           </div>
-          <div class="p4-chart" id="p4Chart" role="img" aria-label="額度結構圖"></div>
-          <div class="p4-legend">
-            <p class="p4-lg-cap">繳費期滿（第 <b id="p4EndYear">20</b> 年）· 已扣累積保費 <b id="p4EndPrem">—</b></p>
-            <div class="p4-lg"><i class="d-asset" aria-hidden="true"></i><span>總資產（扣累積保費）</span><b id="p4EndAsset">—</b></div>
-            <div class="p4-lg"><i class="d-cover" aria-hidden="true"></i><span>保額（死亡給付）</span><b id="p4EndCover">—</b></div>
-            <div class="p4-lg is-total"><span>傳承總額（兩者相加）</span><b id="p4EndTotal">—</b></div>
+          <p class="p4-lead" id="p4Lead">—</p>
+          <div class="p4-keys">
+            <div class="quota-item">
+              <span>已繳保費</span>
+              <b><i id="p4KeyPrem">—</i><small>萬</small></b>
+              <p class="p4-key-note" id="p4KeyPremNote">—</p>
+            </div>
+            <div class="quota-item">
+              <span>換到保額</span>
+              <b><i id="p4KeyCover">—</i><small>萬</small></b>
+              <p class="p4-key-note" id="p4KeyCoverNote">—</p>
+            </div>
+            <div class="quota-item is-main">
+              <span>傳承總額</span>
+              <b><i id="p4KeyTotal">—</i><small>萬</small></b>
+              <p class="p4-key-note" id="p4KeyTotalNote">—</p>
+            </div>
+          </div>
+          <div class="p4-table-wrap">
+            <table class="p4-table">
+              <caption class="p4-cap">單位：萬元</caption>
+              <thead>
+                <tr>
+                  <th scope="col">年度</th>
+                  <th scope="col">累計已繳保費</th>
+                  <th scope="col">總資產（扣保費）</th>
+                  <th scope="col">＋保額</th>
+                  <th scope="col">＝傳承總額</th>
+                </tr>
+              </thead>
+              <tbody id="p4TableBody"></tbody>
+            </table>
+          </div>
+          <div class="p4-explain">
+            <p id="p4Ex1">—</p>
+            <p id="p4Ex2">—</p>
+            <p class="p4-ex-last">保費不是額外支出，而是把資產「換一種形式」留給家人。</p>
           </div>
           <p class="quota-note">死亡給付每戶 3,740 萬內免計入遺產；超過部分計入受益人基本所得額（最低稅負制），實際以國稅局認定為準。</p>
           <p class="warn-line" id="p4Warn" hidden></p>
@@ -1931,59 +1965,6 @@ function renderB2(t){
 }
 
 /* ── P4 保險額度 ────────────────────────────────────── */
-/* Y 軸上限取整到好讀的刻度（1 / 1.5 / 2 / 2.5 / 3 / 4 / 5 / 6 / 8 × 10^n） */
-function niceMax(v){
-  if(!(v > 0)) return 1;
-  var mag = Math.pow(10, Math.floor(Math.log10(v)));
-  var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
-  for(var i = 0; i < steps.length; i++){
-    if(mag * steps[i] >= v) return mag * steps[i];
-  }
-  return mag * 10;
-}
-/* 額度結構堆疊面積圖：下層總資產（扣累積保費）、上層保額，Y 軸頂線＝兩者相加 */
-function p4ChartSVG(rows, maxV, term){
-  var W = 600, H = 280, L = 76, R = 16, T = 14, B = 32;
-  var pw = W - L - R, ph = H - T - B;
-  function X(y){ return L + pw * (y / term); }
-  function Y(v){ return T + ph * (1 - v / maxV); }
-  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">';
-  var i, y, v, yy, tx;
-  for(i = 0; i <= 4; i++){
-    v = maxV * i / 4;
-    yy = Y(v).toFixed(1);
-    out += '<line class="' + (i === 0 ? 'pc-axis' : 'pc-grid') + '" x1="' + L + '" y1="' + yy
-      + '" x2="' + (W - R) + '" y2="' + yy + '"/>';
-    out += '<text x="' + (L - 8) + '" y="' + (Number(yy) + 4).toFixed(1) + '" text-anchor="end">'
-      + fmt(v) + ' 萬</text>';
-  }
-  var step = term <= 6 ? 1 : (term <= 10 ? 2 : 5);
-  var ticks = [];
-  for(y = 0; y <= term; y += step) ticks.push(y);
-  if(ticks[ticks.length - 1] !== term) ticks.push(term);
-  ticks.forEach(function(yr){
-    tx = X(yr).toFixed(1);
-    out += '<line class="pc-axis" x1="' + tx + '" y1="' + (T + ph) + '" x2="' + tx + '" y2="'
-      + (T + ph + 5) + '"/>';
-    out += '<text x="' + tx + '" y="' + (T + ph + 19) + '" text-anchor="middle">' + yr + ' 年</text>';
-  });
-  function band(top, bottom){
-    var pts = rows.map(function(r){ return X(r.y).toFixed(1) + ' ' + Y(top(r)).toFixed(1); });
-    var back = rows.slice().reverse().map(function(r){
-      return X(r.y).toFixed(1) + ' ' + Y(bottom(r)).toFixed(1);
-    });
-    return 'M' + pts.concat(back).join(' L') + ' Z';
-  }
-  function line(get){
-    return 'M' + rows.map(function(r){ return X(r.y).toFixed(1) + ' ' + Y(get(r)).toFixed(1); }).join(' L');
-  }
-  out += '<path class="pc-area-asset" d="' + band(function(r){ return r.asset; }, function(){ return 0; }) + '"/>';
-  out += '<path class="pc-area-cover" d="' + band(function(r){ return r.total; }, function(r){ return r.asset; }) + '"/>';
-  out += '<path class="pc-line-asset" d="' + line(function(r){ return r.asset; }) + '"/>';
-  out += '<path class="pc-line-total" d="' + line(function(r){ return r.total; }) + '"/>';
-  out += '</svg>';
-  return out;
-}
 function renderP4(t){
   var p = state.p4;
   p.cover = clamp(p.cover, 0, 20000);
@@ -2010,29 +1991,74 @@ function renderP4(t){
       + (gap > 0 ? '保額為應納稅額的 ' + pct(gapCover) : '目前沒有應納稅額')
     : '未設定年繳保費，僅計算保額的傳承效應。');
 
-  /* 額度結構：逐年堆疊總資產（扣累積保費）＋保額；總額＝(總資產－累積保費)＋保額 */
-  var rows = [];
-  for(var yr = 0; yr <= p.term; yr++){
-    var cum = yr * p.premium;
-    var asset = Math.max(0, t.gross - cum);
-    rows.push({ y: yr, asset: asset, prem: cum, total: asset + p.cover });
+  /* 額度結構：文字＋數字說明；傳承總額＝(總資產－累積保費)＋保額 */
+  var lastAsset = Math.max(0, t.gross - totalPremium);
+  var total = lastAsset + p.cover;
+  var gain = total - t.gross;
+
+  setText('p4TotalView', '傳承總額 ' + wan(total));
+
+  var lead;
+  if(totalPremium > 0 && p.cover > 0){
+    lead = '從總資產 ' + wan(t.gross) + '裡，每年撥 ' + wan(p.premium) + '繳保費（' + p.term
+      + ' 年共 ' + wan(totalPremium) + '），換到 ' + wan(p.cover) + '的壽險保額。繳費期滿時資產剩 '
+      + wan(lastAsset) + '，加上保額 ' + wan(p.cover) + '，傳承總額 ' + wan(total) + '。';
+  } else if(p.cover === 0 && totalPremium > 0){
+    lead = '尚未設定壽險保額；已從總資產 ' + wan(t.gross) + '裡撥出保費 ' + wan(totalPremium)
+      + '，繳費期滿時傳承總額為 ' + wan(total) + '。';
+  } else if(p.cover === 0){
+    lead = '尚未設定壽險保額與年繳保費，傳承總額＝總資產 ' + wan(t.gross) + '。';
+  } else {
+    lead = '尚未設定年繳保費，總資產 ' + wan(t.gross) + '不會被扣減；加上保額 ' + wan(p.cover)
+      + '，傳承總額 ' + wan(total) + '。';
   }
-  var last = rows[rows.length - 1];
-  var maxV = niceMax(t.gross + p.cover);
-  var chart = document.getElementById('p4Chart');
-  if(chart){
-    chart.innerHTML = p4ChartSVG(rows, maxV, p.term);
-    chart.setAttribute('aria-label', '額度結構圖：第 0 年至第 ' + p.term
-      + ' 年，下層總資產（扣累積保費）、上層保額，頂線為兩者相加。第 ' + p.term
-      + ' 年總資產（扣累積保費）' + wan(last.asset) + '、保額 ' + wan(p.cover)
-      + '，傳承總額 ' + wan(last.total) + '（累積保費 ' + wan(last.prem) + ' 已扣除）。');
+  setText('p4Lead', lead);
+
+  setText('p4KeyPrem', fmt(totalPremium));
+  setText('p4KeyPremNote', totalPremium <= 0 ? '尚未設定年繳保費'
+    : (t.gross > 0 ? '占總資產 ' + pct(totalPremium / t.gross * 100) : '尚未設定總資產'));
+  setText('p4KeyCover', fmt(p.cover));
+  setText('p4KeyCoverNote', p.cover <= 0 ? '尚未設定保額'
+    : (totalPremium > 0 ? '總繳保費的 ' + fmt1(leverage) + ' 倍' : '尚未設定年繳保費'));
+  setText('p4KeyTotal', fmt(total));
+  setText('p4KeyTotalNote', gain > 0 ? '比不買保單多 ' + wan(gain)
+    : (gain < 0 ? '比不買保單少 ' + wan(-gain) : '與不買保單相同'));
+
+  /* 年度表：每 5 年一列（另加第 0 年與繳費期滿年） */
+  var years = [0];
+  for(var yr = 5; yr < p.term; yr += 5) years.push(yr);
+  if(years[years.length - 1] !== p.term) years.push(p.term);
+  var body = document.getElementById('p4TableBody');
+  if(body){
+    body.innerHTML = years.map(function(y){
+      var cum = y * p.premium;
+      var assetAfter = Math.max(0, t.gross - cum);
+      var tag = y === 0 ? '（投保）' : (y === p.term ? '（期滿）' : '');
+      var attrs = y === p.term ? ' class="is-end"' : '';
+      return '<tr' + attrs + '><th scope="row">第 ' + y + ' 年' + tag + '</th>'
+        + '<td>' + fmt(cum) + '</td><td>' + fmt(assetAfter) + '</td><td>' + fmt(p.cover) + '</td>'
+        + '<td class="is-sum">' + fmt(assetAfter + p.cover) + '</td></tr>';
+    }).join('');
   }
-  setText('p4TotalView', '傳承總額 ' + wan(last.total));
-  setText('p4EndYear', String(p.term));
-  setText('p4EndAsset', wan(last.asset));
-  setText('p4EndPrem', wan(last.prem));
-  setText('p4EndCover', wan(p.cover));
-  setText('p4EndTotal', wan(last.total));
+
+  if(totalPremium > 0 && p.cover > 0){
+    setText('p4Ex1', '總資產逐年減少，是因為保費是從資產裡撥出來的；但每年只撥 ' + wan(p.premium)
+      + '，就換到一次給付 ' + wan(p.cover) + '的保額。');
+    setText('p4Ex2', '繳費期滿時，傳承總額 ' + wan(total) + '比原本的 ' + wan(t.gross) + (gain >= 0
+      ? '，多 ' + wan(gain) : '，少 ' + wan(-gain))
+      + '（＝保額 ' + wan(p.cover) + ' − 總繳保費 ' + wan(totalPremium) + '）。');
+  } else if(p.cover === 0){
+    setText('p4Ex1', totalPremium > 0
+      ? '尚未設定保額，只有保費從資產裡撥出，總資產逐年減少。'
+      : '尚未設定保額與年繳保費，沒有保額可以相加。');
+    setText('p4Ex2', totalPremium > 0
+      ? '繳費期滿時，傳承總額為 ' + wan(total) + '。'
+      : '傳承總額為總資產 ' + wan(total) + '。');
+  } else {
+    setText('p4Ex1', '尚未設定年繳保費，總資產不會被扣減。');
+    setText('p4Ex2', '傳承總額 ' + wan(total) + '比原本的 ' + wan(t.gross) + '，多 ' + wan(p.cover)
+      + '（＝保額 ' + wan(p.cover) + '）。');
+  }
 
   var warn = document.getElementById('p4Warn');
   if(warn){
@@ -2040,18 +2066,21 @@ function renderP4(t){
     warn.hidden = !over;
     if(over){
       var zeroYear = p.premium > 0 ? Math.min(p.term, Math.floor(t.gross / p.premium)) : 0;
-      warn.textContent = '年繳保費合計 ' + wan(totalPremium) + ' 已超過總資產 ' + wan(t.gross)
-        + '，圖中總資產（扣累積保費）自第 ' + zeroYear + ' 年起以 0 計。';
+      warn.textContent = '年繳保費合計 ' + wan(totalPremium) + '已超過總資產 ' + wan(t.gross)
+        + (zeroYear > 0
+          ? '，第 ' + zeroYear + ' 年起保費需由資產以外的收入支應（下表總資產自該年起以 0 計）'
+          : '，保費需全部由資產以外的收入支應（下表總資產以 0 計）')
+        + '；請確認現金流是否能持續。';
     } else {
       warn.textContent = '';
     }
   }
 
-  /* P5 總結：你的傳承摘要 */
-  setText('sumAssets', wan(t.gross));
-  setText('sumTax', wan(t.tax));
-  setText('sumCover', wan(p.cover));
-  setText('sumTotal', wan(last.total));
+  /* P5 總結：你的傳承摘要（數字用 fmt，單位「萬」由版面的 small 呈現） */
+  setText('sumAssets', fmt(t.gross));
+  setText('sumTax', fmt(t.tax));
+  setText('sumCover', fmt(p.cover));
+  setText('sumTotal', fmt(total));
 
   var excess = Math.max(0, p.cover - RULES.basicExempt);
   setText('srcEstate', excess > 0
