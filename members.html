@@ -272,6 +272,7 @@ textarea{resize:vertical;min-height:96px;line-height:1.7;}
     linear-gradient(120deg, rgba(194,151,79,0.18), rgba(13,26,38,0) 72%);
   opacity:.85;
   border-bottom:1px solid var(--border);
+  pointer-events:none;   /* 純裝飾（aria-hidden），不可攔截關閉鈕等點擊 */
 }
 .pf-body{padding:22px 24px 26px;}
 .pf-layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:26px;align-items:start;}
@@ -319,17 +320,23 @@ textarea{resize:vertical;min-height:96px;line-height:1.7;}
 .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;}
 .modal[hidden]{display:none;}
 .modal-bg{position:absolute;inset:0;background:rgba(5,10,16,0.74);}
+/* 外框不滾動：關閉鈕固定在右上，只有內層 .modal-scroll 捲動 */
 .modal-card{
-  position:relative;width:100%;max-width:620px;max-height:86vh;overflow:auto;
+  position:relative;width:100%;max-width:620px;max-height:86vh;overflow:hidden;
+  display:flex;flex-direction:column;
   background:var(--ink-card);border:1px solid var(--gold-line);border-radius:18px;
-  padding:28px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.55);
+  box-shadow:0 24px 60px rgba(0,0,0,0.55);
+}
+.modal-scroll{
+  flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;
+  padding:28px 24px 24px;border-radius:inherit;
 }
 .modal-close{
-  position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:8px;
-  border:1px solid var(--border);background:transparent;color:var(--muted);
+  position:absolute;top:10px;right:12px;z-index:3;width:32px;height:32px;border-radius:8px;
+  border:1px solid var(--gold-line);background:rgba(13,26,38,0.6);color:var(--muted);
   font-size:18px;line-height:1;cursor:pointer;
 }
-.modal-close:hover{color:#fff;border-color:var(--gold-line);}
+.modal-close:hover{color:#fff;border-color:var(--gold-line);background:rgba(13,26,38,0.85);}
 .modal-top{display:flex;align-items:center;gap:14px;}
 .modal-top h2{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;color:#fff;line-height:1.4;}
 .modal-top .rk{font-size:12px;color:var(--gold-lt);margin-top:3px;}
@@ -360,7 +367,7 @@ textarea{resize:vertical;min-height:96px;line-height:1.7;}
   .pf-actions{margin-left:0;width:100%;}
   .pf-name h2{font-size:21px;}
   .pf-sub{margin-top:20px;}
-  .modal-card{padding:24px 18px 20px;}
+  .modal-scroll{padding:24px 18px 20px;}
   .modal-card .pf-cover{margin:-14px -18px 0;}
   .modal-card .pf-body{padding:18px 0 4px;}
 }
@@ -516,7 +523,9 @@ textarea{resize:vertical;min-height:96px;line-height:1.7;}
   <div class="modal-bg" data-close="1"></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
     <button type="button" class="modal-close" id="modalClose" aria-label="關閉">×</button>
-    <div id="modalBody"></div>
+    <div class="modal-scroll">
+      <div id="modalBody"></div>
+    </div>
   </div>
 </div>
 
