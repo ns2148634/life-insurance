@@ -15,17 +15,14 @@
 <title>我的帳號｜影片研習</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/cg-ui.css">
+<script src="../assets/cg-ui.js" defer></script>
 </head>
 <body>
+<!-- 共用 topbar：內容由 ../assets/cg-ui.js 產生；登出導向本目錄 login.html -->
+<header class="cg-topbar" data-cg-topbar data-cg-title="我的帳號"
+        data-cg-links="回影片清單|videos.html"
+        data-cg-logout data-cg-login="login.html"></header>
 <div class="wrap" style="max-width:520px;">
-  <header class="top">
-    <h1>我的帳號</h1>
-    <div class="who">
-      <a class="cg-back" href="../index.html">← 回主畫面</a>
-      <a href="videos.html">回影片清單</a>
-      <button class="secondary" id="logoutBtn">登出</button>
-    </div>
-  </header>
 
   <div class="card">
     <h2 class="card-title">個人資料</h2>
@@ -67,6 +64,7 @@
 <script src="config.js"></script>
 <script>
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.__cgSb = sb;   // 共用 topbar（../assets/cg-ui.js）的登出沿用同一個 client
 let user;
 
 const infoMsg = document.getElementById("infoMsg");
@@ -183,10 +181,7 @@ document.getElementById("pwForm").addEventListener("submit", async (e) => {
   btn.textContent = "變更密碼";
 });
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  await sb.auth.signOut();
-  location.href = "login.html";
-});
+// 登出按鈕（#logoutBtn）由 ../assets/cg-ui.js 統一綁定，這裡不再重複處理
 
 init();
 </script>

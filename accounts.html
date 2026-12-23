@@ -158,21 +158,13 @@ td.dim{color:var(--hint);font-size:12.5px;white-space:nowrap;}
 
 </style>
 <link rel="stylesheet" href="./assets/cg-ui.css">
+<script src="./assets/cg-ui.js" defer></script>
 </head>
 <body>
-<header class="cg-topbar">
-  <div class="cg-brand">
-    <span class="cg-crest"><img src="./icon-192.png" alt="宸功保險"></span>
-    <span class="cg-brand-name">Chenggong Insurance</span>
-    <span class="cg-page-name">帳號管理</span>
-  </div>
-  <div class="cg-topbar-actions">
-    <a class="cg-toplink" href="./members.html">宸功人士</a>
-    <a class="cg-toplink" href="./video-training/profile.html">我的帳號</a>
-    <button class="cg-topbtn" id="logoutBtn">登出</button>
-    <a class="cg-back" href="./index.html">← 回主畫面</a>
-  </div>
-</header>
+<!-- 共用 topbar：內容由 assets/cg-ui.js 依 data-cg-* 產生（對照表見 DEV.md 四之三） -->
+<header class="cg-topbar" data-cg-topbar data-cg-title="帳號管理"
+        data-cg-links="宸功人士|./members.html"
+        data-cg-logout data-cg-profile></header>
 <div class="wrap">
   <header class="top">
     <div>
@@ -196,6 +188,7 @@ const contentEl = document.getElementById("content");
 let sb = null;
 try {
   sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  window.__cgSb = sb;   // 共用 topbar（assets/cg-ui.js）的登出沿用同一個 client
 } catch (e) {
   sb = null;
 }
@@ -258,10 +251,7 @@ async function init() {
     return;
   }
 
-  document.getElementById("logoutBtn").addEventListener("click", async () => {
-    await sb.auth.signOut();
-    location.replace("./login.html");
-  });
+  // 登出按鈕（#logoutBtn）由 assets/cg-ui.js 統一綁定，這裡不再重複處理
 
   await loadProfiles();
 }

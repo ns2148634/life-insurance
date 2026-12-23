@@ -15,18 +15,14 @@
 <title>影片研習｜宸功保險</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/cg-ui.css">
+<script src="../assets/cg-ui.js" defer></script>
 </head>
 <body>
+<!-- 共用 topbar：內容由 ../assets/cg-ui.js 產生；登出導向本目錄 login.html -->
+<header class="cg-topbar" data-cg-topbar data-cg-title="影片研習"
+        data-cg-who data-cg-logout data-cg-profile="profile.html"
+        data-cg-login="login.html"></header>
 <div class="wrap">
-  <header class="top">
-    <h1>影片研習</h1>
-    <div class="who">
-      <a class="cg-back" href="../index.html">← 回主畫面</a>
-      <span id="whoami">載入中…</span>
-      <a href="profile.html">我的帳號</a>
-      <button class="secondary" id="logoutBtn">登出</button>
-    </div>
-  </header>
   <div id="list">
     <p class="dim">載入影片清單中…</p>
   </div>
@@ -36,15 +32,14 @@
 <script src="config.js"></script>
 <script>
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.__cgSb = sb;   // 共用 topbar（../assets/cg-ui.js）的 whoami / 登出沿用同一個 client
 
 async function init() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { location.href = "login.html"; return; }
   const user = session.user;
 
-  const { data: profile } = await sb.from("profiles").select("full_name, email").eq("id", user.id).maybeSingle();
-  document.getElementById("whoami").textContent = profile?.full_name || profile?.email || user.email;
-
+  // whoami 由 ../assets/cg-ui.js 統一處理
 
   const [{ data: videos }, { data: progressRows }] = await Promise.all([
     sb.from("videos").select("*").order("sort_order", { ascending: true }),
@@ -90,10 +85,7 @@ function hms(sec) {
   return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
 }
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  await sb.auth.signOut();
-  location.href = "login.html";
-});
+// 登出按鈕（#logoutBtn）由 ../assets/cg-ui.js 統一綁定，這裡不再重複處理
 
 init();
 </script>

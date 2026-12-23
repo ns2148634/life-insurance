@@ -11,7 +11,7 @@ const BASE = new URL('./', self.location.href).pathname;
 // 直接把自己卸載，避免「改了檔案重新整理卻還是舊版」的鬼打牆。
 const IS_LOCAL_DEV = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(self.location.hostname);
 
-const CACHE = 'guardian-v42';
+const CACHE = 'guardian-v44';
 const ASSETS = [
   BASE,
   BASE + 'config.js',
@@ -27,6 +27,7 @@ const ASSETS = [
   BASE + 'manifest-estate.json',
   BASE + 'assets/cg-tokens.css',
   BASE + 'assets/cg-ui.css',
+  BASE + 'assets/cg-ui.js',
   BASE + 'assets/client-theme.css',
   BASE + 'assets/client-theme.js',
   BASE + 'components/inheritance-steps.js',

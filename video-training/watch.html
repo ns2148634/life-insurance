@@ -14,21 +14,21 @@
 <link rel="icon" href="../icon-192.png">
 <title>觀看中｜影片研習</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="../assets/cg-ui.css">
 <style>
   #playerBox { position: relative; width: 100%; padding-top: 56.25%; border-radius: 14px; overflow: hidden; }
   #playerBox iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:0; }
 </style>
+<!-- 共用殼層：必須放在頁面 inline <style> 之後才能覆蓋舊樣式 -->
+<link rel="stylesheet" href="../assets/cg-ui.css">
+<script src="../assets/cg-ui.js" defer></script>
 </head>
 <body>
+<!-- 共用 topbar：內容由 ../assets/cg-ui.js 產生；#statusText 用 data-cg-keep 保留 -->
+<header class="cg-topbar" data-cg-topbar data-cg-title="影片研習"
+        data-cg-links="← 返回清單|videos.html">
+  <span class="dim" id="statusText" data-cg-keep></span>
+</header>
 <div class="wrap">
-  <header class="top">
-    <a href="videos.html">← 返回清單</a>
-    <div class="who">
-      <a class="cg-back" href="../index.html">← 回主畫面</a>
-      <span class="dim" id="statusText"></span>
-    </div>
-  </header>
   <h1 id="title" style="font-size:1.15rem;">載入中…</h1>
   <div id="playerBox"><div id="player"></div></div>
   <div class="progress-bar" style="margin-top:16px;"><span id="bar" style="width:0%"></span></div>
@@ -39,6 +39,7 @@
 <script src="config.js"></script>
 <script>
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.__cgSb = sb;   // 共用 topbar（../assets/cg-ui.js）沿用同一個 client
 const COMPLETE_THRESHOLD = 0.9;  // 看滿 90% 算完成
 const SAVE_INTERVAL_MS = 5000;   // 播放中每 5 秒存一次進度
 const MIN_RESUME_SEC = 5;        // 至少看過 5 秒才需要「續看」

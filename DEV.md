@@ -167,38 +167,108 @@ const { sb, session, user } = await window.authGuard.ready;
 
 ---
 
-## 四之三、全站 UI 殼層規範（`assets/cg-ui.css`）
+## 四之三、全站 topbar 元件（`assets/cg-ui.js`）與共用殼層（`assets/cg-ui.css`）
 
-**2026-12 新增**：全站 topbar（頁首列）與「回主畫面」按鈕統一由 `assets/cg-ui.css` 提供，
-**所有類名都有 `cg-` 前綴**，不覆蓋各頁既有的 `.top` / `.bar` / `.who` / `.topbar`。
-載入位置一律在該頁 inline `<style>` **之後**（否則會被頁面舊樣式蓋掉）。
+**2026-12 新增**：全站 topbar 改由**單一元件** `assets/cg-ui.js` 產生（HTML 不再逐頁複製），
+`assets/cg-ui.css` 只負責樣式；**所有類名都有 `cg-` 前綴**，不覆蓋各頁既有的 `.top` / `.bar` / `.who` / `.topbar`。
+載入位置一律在該頁 inline `<style>` **之後**（否則會被頁面舊樣式蓋掉）：
+
+```html
+<link rel="stylesheet" href="./assets/cg-ui.css">
+<script src="./assets/cg-ui.js" defer></script>
+```
+
+子目錄頁面（`video-training/`、`sharing/`）改用 `../assets/cg-ui.css`、`../assets/cg-ui.js`；
+站根由 `cg-ui.js` 自己 script 的位置推導，所以同一份檔案在根層與子目錄都適用（`icon-192.png`、`index.html`、`login.html` 都由此推算）。
+
+### 頁面只留一個掛載點
+
+```html
+<header class="cg-topbar" data-cg-topbar data-cg-title="人生圖資料"
+        data-cg-links="開啟人生收支曲線圖|./insurance-needs.html"
+        data-cg-who data-cg-logout data-cg-profile></header>
+```
+
+產生的內容與順序（左→右）固定：
+品牌（crest＋`Chenggong Insurance`＋頁名）→ `.cg-menu`（`data-cg-links` 連結 → `#whoami` → 我的帳號 → 登出（`#logoutBtn`）→ `← 回主畫面`）→ `data-cg-keep` 插槽 → ☰ 切換鈕（`.cg-nav-toggle`）。
+掛載點內**除了 `data-cg-keep` 以外的子節點會被清掉**，JS 停用時 topbar 不會出現。
+
+### 單列 46px 與手機收合（2026-12 改版）
+
+- bar 高度固定 46px（`--cg-tb-h`）、`flex-wrap:nowrap`，桌面永不折行；手機 375px 也只佔一列（舊版會折成 2 列 110–120px）。
+- 同一份 DOM 只靠 CSS 切換：桌面 `.cg-menu{display:contents}` → 面板項目直接平鋪成一列（觀感與舊版相同）；
+  `<900px` 時 `.cg-menu` 變成 `position:absolute;top:100%` 右對齊下拉面板（`.open` 開啟），由 `button.cg-nav-toggle`（☰）控制。
+- **只有 `.cg-menu` 內項目 ≥ 2 個**，JS 才會在掛載點加 `.cg-topbar--menu` 並產生 ☰；
+  0～1 項的頁面（`manager-income`、`insurance-needs`、`estate-planning`、`career-system`）維持平鋪、不產生多餘按鈕。
+- ☰ 行為：`aria-expanded` / `aria-controls`、點面板外關閉、`Esc` 關閉（焦點回到按鈕）、寬度回到 ≥900px 自動關閉；重複 `init()` 不會重複綁 document 監聽器。
+- `data-cg-keep` 節點會被加上 `.cg-keep`（`min-width:0` 供窄螢幕截斷），並留在 bar 上（不進面板），所以 `#menu-toggle`、`#statusText`、`#fsToggle` 在手機仍看得到。
+- 取捨：手機把 whoami／我的帳號／登出收進面板後，無法一眼看到登入者。
+
+### `data-cg-*` 對照表
+
+| 屬性 | 說明 |
+| --- | --- |
+| `data-cg-topbar` | **必要**。標記掛載點 |
+| `data-cg-title="…"` | 頁名（`.cg-page-name`）；省略只顯示品牌 |
+| `data-cg-links="文字\|網址;文字\|網址"` | 自訂連結（`.cg-toplink`），分號分隔多筆，網址照頁面相對路徑寫 |
+| `data-cg-who` | 顯示 `#whoami`（`.cg-who`）：`profiles.full_name`（或 email）＋管理員加「（管理員）」；查不到退回 email |
+| `data-cg-logout` | 顯示登出鈕 `#logoutBtn`（登出後導向 `data-cg-login`） |
+| `data-cg-profile` | 顯示「我的帳號」；省略值時預設 `<站根>video-training/profile.html`，可寫頁面相對路徑覆寫（如 `profile.html`） |
+| `data-cg-home` | 「← 回主畫面」預設連 `<站根>index.html`；寫 `off` 隱藏、寫網址覆寫 |
+| `data-cg-login` | 登出後導向；預設 `<站根>login.html`，`video-training/`、`sharing/` 頁面寫 `login.html`（各自目錄的登入頁） |
+| `data-cg-crest` | 徽章圖片；預設 `<站根>icon-192.png` |
+| `data-cg-fixed` | 加上 `.cg-topbar--fixed` |
+| `data-cg-keep`（子元素） | 頁面自訂元素（`#menu-toggle`、`#statusText`…），搬進動作區（`.cg-menu` 之後、☰ 之前）保留，並加上 `.cg-keep` |
+
+### 登入狀態怎麼來（三段 fallback）
+
+1. `window.authGuard.ready`（有載 `auth-guard.js` 的頁面）。
+2. `window.__cgSb`（`accounts.html`、`video-training/*`、`sharing/share.html` 自行建立的 client；建立後掛上此全域，避免重複建 client）。
+3. `window.supabase` ＋ 全域 `SUPABASE_URL` / `SUPABASE_ANON_KEY`（`config.js`）自建 client。
+
+三者都拿不到（離線／CDN 被擋）時 topbar 仍顯示，`#whoami` 顯示「同仁」、登出直接導向登入頁。
+頁面改完姓名要即時同步 topbar 時呼叫 `window.CGTopbar.setUser(name, isAdmin)`（`members.html` 儲存我的檔案即如此）。
+
+### 樣式類名（`assets/cg-ui.css`）
 
 | 類名 | 用途 |
 | --- | --- |
-| `.cg-topbar` | 頁首殼層：flex + wrap、sticky、`z-index:40`（刻意低於 `members.html` 的 `.modal` z-index:60）、safe-area padding；配色吃 `--cg-topbar-bg` / `--cg-topbar-fg` / `--cg-topbar-line`，未設定時預設 `--ink` / `--text` |
+| `.cg-topbar` | 頁首殼層：**單列 46px（`--cg-tb-h`）、`flex-wrap:nowrap`**、sticky、`z-index:40`（刻意低於 `members.html` 的 `.modal` z-index:60）、safe-area padding；配色吃 `--cg-topbar-bg` / `--cg-topbar-fg` / `--cg-topbar-line`，未設定時預設 `--ink` / `--text` |
 | `.cg-topbar--fixed` | 需要 fixed 的頁面用（保留原本 `body.deck-mode .page{padding:100px}` 等讓位空間） |
-| `.cg-brand` / `.cg-crest` / `.cg-brand-name` / `.cg-page-name` | 左側品牌區：徽章＋`Chenggong Insurance`（≤900px 自動隱藏）＋頁名 |
+| `.cg-topbar--menu` | JS 在「面板項目 ≥ 2」時加到掛載點；`<900px` 才會顯示 ☰ 與下拉面板 |
+| `.cg-brand` / `.cg-crest` / `.cg-brand-name` / `.cg-page-name` | 左側品牌區：徽章（28px）＋`Chenggong Insurance`（≤900px 自動隱藏）＋頁名 |
 | `.cg-topbar-actions` / `.cg-who` | 右側動作區（`#whoami` 用 `.cg-who`） |
+| `.cg-menu` | 面板容器：桌面 `display:contents`（子項直接平鋪）；`<900px` 為 `position:absolute;top:100%` 右對齊面板（`max-height:70vh`、`z-index:45`），開啟時加 `.open` |
+| `.cg-nav-toggle` | ☰ 切換鈕（44×44、三條 `span`）；`aria-expanded` 隨開關切換 |
+| `.cg-keep` | `data-cg-keep` 節點加上此 class（`min-width:0`），留在 bar 上 |
 | `.cg-back` | **全站唯一的「回主畫面」樣式**：文案固定 `← 回主畫面`、連到 `index.html`、`min-height:44px` 圓角外框；邊框用 `color-mix(currentColor 30%)` 自動跟各頁文字色走（不支援 `color-mix()` 的舊 iPadOS 退回半透明白） |
 | `.cg-toplink` / `.cg-topbtn` | topbar 內的次要連結／按鈕（透明底、底線 hover） |
 
-**各頁配色怎麼保留**：只在單頁 inline `<style>` 覆寫自訂屬性，例如：
+**各頁配色怎麼保留**：只在單頁 inline `<style>` 覆寫自訂屬性／既有選擇器，例如：
 
 - `manager-income.html`：`.cg-topbar{--cg-topbar-bg:var(--card);--cg-topbar-fg:var(--ink);--cg-topbar-line:var(--line);}`（白底深字）。
-- `career-system.html` / `income-system.html` / `promotion-system.html`：`.bar.cg-topbar{--cg-topbar-fg:#fff;...;padding-top:10px;}`（墨綠，fixed 由既有 `header` 負責）。
-- `insurance-needs.html`：`#topbar` 保留 ID 規則並設 `--cg-topbar-bg:transparent`／`position:relative`（`#canvas` 才是滾動區）。
-- `estate-planning.html`：沿用舊 `.topbar`，只把回主畫面換成 `.cg-back`。
+- `career-system.html` / `income-system.html` / `promotion-system.html`：`.bar.cg-topbar{--cg-topbar-fg:#fff;...;}`（墨綠，fixed 由既有外層 `header` 負責；**不加** `data-cg-fixed`，**不要再寫 `padding-top`**，高度/安全區交給 `.cg-topbar`）。三頁 `main` 的讓位 padding 已同步改成 46px 頁首：手機 `70px`（career `66px`）／≥768px `86px`。
+- `insurance-needs.html`：`#topbar` 保留 ID 規則並設 `--cg-topbar-bg:transparent`／`position:relative`（`#canvas` 才是滾動區）；三處 `#topbar` padding 已改成單列 `0 36px`／`0 44px`／`0 14px`；`.cg-crest` / `.cg-page-name` / `.cg-back` 併入原 `.tb-*` 的響應式字級規則。**步驟條（1／2／3 分頁）已從 topbar 移除**：topbar 只剩品牌＋`← 回主畫面`，頁面進度改由各屏 `.stitle`、`#pbar` 進度線與底部 `#botnav` 按鈕呈現（原本的 `#tbSteps`、`renderTop()`、`TOP_TABS`、`.tb-steps`／`.ts` 樣式均已刪除）。
+- `estate-planning.html`：`.topbar.cg-topbar` 覆寫成不 sticky、透明底、無邊框、`flex-wrap:nowrap`（維持單列），維持淺色客戶端外觀。
 
-**例外（刻意不套 `.cg-topbar`）**：
+**例外（刻意不套元件／不套 `.cg-topbar`）**：
 
 - `index.html`：本身就是主畫面，頁首是既有的「帳號膠囊」。
-- `login.html`：登入入口頁。
+- `login.html`、`video-training/login.html`、`sharing/login.html`：登入入口頁（只沿用 `.cg-back` 連結樣式）。
 - `90day.html`：側欄 `.back-home` 與手機右上 `.home-fab` 文案本來就是 `← 回主畫面`；`body:has(.sidebar.open) .home-fab{display:none}` 依賴原 class，故不動。
-- `insurance-needs.html`：**必須保留 `id="topbar"`**（`body.pdfing #topbar{display:none}` 與 `assets/client-theme.js` 的 `getElementById('topbar')||querySelector('.topbar')` 都靠它）。
-- `estate-planning.html`：**必須保留 `.topbar` class**（`assets/client-theme.js` 把深色／大字切換鈕注入此處）。
+- `insurance-needs.html`：**必須保留 `id="topbar"`**（`body.pdfing #topbar{display:none}` 與 `assets/client-theme.js` 的 `getElementById('topbar')||querySelector('.topbar')` 都靠它）；topbar 內只有品牌＋`← 回主畫面`，沒有步驟條（1／2／3 分頁已移除，勿再放回 topbar；`assets/client-theme.css` 內殘留的 `#topbar .tb-steps`／`.ts` 規則已無對應元素，可忽略）。
+- `estate-planning.html`：**必須保留 `.topbar` class**（`assets/client-theme.js` 把深色切換鈕注入此處、`setupFontScale()` 以 `$('.topbar')` 找字級鈕）；`setupFontScale()` 在頁面 inline script（解析期）就建立 `#fsToggle`，**比 defer 的 `cg-ui.js` 早**，所以那顆按鈕要加 `data-cg-keep` 才不會在掛載時被清掉（會被搬進右側動作區）。
+- `career-system.html`：頁面自己的 `#nav` 已含 promotion／income 連結，所以 topbar 設 `data-cg-home="off"`、**不設 `data-cg-links`**（只剩品牌＋自己的 `#menu-toggle`，不會出現兩顆漢堡）；「← 回主畫面」改放在 `#nav` 末尾的 `a.nav-btn`。`#menu-toggle` 以 `data-cg-keep` 保留（既有選單 JS 綁這個 id）。
 
-**新增頁面時**：`<head>` 的 inline `<style>` 之後加 `<link rel="stylesheet" href="./assets/cg-ui.css">`（子站用 `../assets/cg-ui.css`）；
-topbar 用 `.cg-topbar`，回主畫面一律 `<a class="cg-back" href="./index.html">← 回主畫面</a>`；
+**已知取捨（2026-12 元件化）**：
+
+- `career/income/promotion` 的品牌字樣由「廣宸團隊 · 南山人壽」統一為 `Chenggong Insurance`＋頁名（`career-system.html` 原本標題前的「理想的工作」小字也一併收斂為頁名）。
+- `video-training/*`、`sharing/share.html` 頁首由「內嵌在 `.wrap` 的小標題列」改為全寬 sticky topbar（`.wrap` 的內容自動往下移）。
+- whoami 全站統一格式：`姓名（管理員）`（非管理員只顯示姓名）。
+- topbar 由 JS 產生，**停用 JS 時不會顯示**（其餘內容照常）。
+
+**新增頁面時**：`<head>` 的 inline `<style>` 之後加 `<link rel="stylesheet" href="./assets/cg-ui.css">` 與 `<script src="./assets/cg-ui.js" defer></script>`（子站用 `../assets/...`）；
+`<body>` 最上方放掛載點 `<header class="cg-topbar" data-cg-topbar data-cg-title="頁名" …></header>`（見上方對照表），不要再手寫品牌列／whoami／登出 HTML；
 有新增資源要同步加進 `sw.js` 的 `ASSETS`，並把 `CACHE` 升版（`guardian-vNN`），否則已安裝 PWA 的裝置拿不到新樣式。
 
 ---

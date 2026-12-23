@@ -152,21 +152,14 @@
 
 </style>
 <link rel="stylesheet" href="./assets/cg-ui.css">
+<script src="./assets/cg-ui.js" defer></script>
 <!-- 全站登入守衛：未登入會自動導向 login.html -->
 <script src="./auth-guard.js"></script>
 
 </head>
 <body>
-<header class="cg-topbar">
-  <div class="cg-brand">
-    <span class="cg-crest"><img src="./icon-192.png" alt="宸功保險"></span>
-    <span class="cg-brand-name">Chenggong Insurance</span>
-    <span class="cg-page-name">業務組織收入試算</span>
-  </div>
-  <div class="cg-topbar-actions">
-    <a class="cg-back" href="./index.html">← 回主畫面</a>
-  </div>
-</header>
+<!-- 共用 topbar：內容由 assets/cg-ui.js 依 data-cg-* 產生（對照表見 DEV.md 四之三） -->
+<header class="cg-topbar" data-cg-topbar data-cg-title="業務組織收入試算"></header>
 <div class="wrap">
   <header>
     <div class="hrow">

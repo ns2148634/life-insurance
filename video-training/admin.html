@@ -15,18 +15,15 @@
 <title>管理後台｜影片研習完成度</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/cg-ui.css">
+<script src="../assets/cg-ui.js" defer></script>
 </head>
 <body>
+<!-- 共用 topbar：內容由 ../assets/cg-ui.js 產生；登出導向本目錄 login.html -->
+<header class="cg-topbar" data-cg-topbar data-cg-title="團隊觀看完成度"
+        data-cg-links="回影片清單|videos.html"
+        data-cg-logout data-cg-profile="profile.html"
+        data-cg-login="login.html"></header>
 <div class="wrap" style="max-width:1000px;">
-  <header class="top">
-    <h1>團隊觀看完成度</h1>
-    <div class="who">
-      <a class="cg-back" href="../index.html">← 回主畫面</a>
-      <a href="videos.html">回影片清單</a>
-      <a href="profile.html">我的帳號</a>
-      <button class="secondary" id="logoutBtn">登出</button>
-    </div>
-  </header>
   <div id="content"><p class="dim">載入中…</p></div>
 </div>
 
@@ -34,6 +31,7 @@
 <script src="config.js"></script>
 <script>
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.__cgSb = sb;   // 共用 topbar（../assets/cg-ui.js）的登出沿用同一個 client
 
 let videos = [];
 let users = [];
@@ -197,10 +195,7 @@ async function doReset(btn) {
   btn.textContent = "確認重設";
 }
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  await sb.auth.signOut();
-  location.href = "login.html";
-});
+// 登出按鈕（#logoutBtn）由 ../assets/cg-ui.js 統一綁定，這裡不再重複處理
 
 init();
 </script>

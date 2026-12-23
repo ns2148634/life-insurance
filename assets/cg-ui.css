@@ -5,9 +5,14 @@
  *   1. 只提供「殼層」樣式，全部 cg- 前綴，不覆蓋各頁既有 .top / .bar / .who / .topbar。
  *   2. 配色沿用各頁 :root：--cg-topbar-bg / --cg-topbar-fg / --cg-topbar-line 可單頁覆寫。
  *      預設吃各頁 --ink / --text；淺色頁（manager-income）自行覆寫成白底深字。
- *   3. 全站「回主畫面」統一文案「← 回主畫面」、統一使用 .cg-back（44px 觸控高度）。
- *   4. 必須在頁面 inline <style> 之後載入，才能蓋掉各頁舊樣式。
+ *   3. 高度固定 46px（--cg-tb-h）且永不折行：桌面把連結／whoami／登出／回主畫面平鋪；
+ *      手機（<900px）只在「項目 ≥ 2 個」時收成一顆 ☰ 下拉面板（JS 於掛載點加 .cg-topbar--menu）。
+ *      項目 0～1 個的頁面（manager-income、insurance-needs、estate、career）維持平鋪、不產生 ☰。
+ *   4. 全站「回主畫面」統一文案「← 回主畫面」、統一使用 .cg-back（44px 觸控高度）。
+ *   5. 必須在頁面 inline <style> 之後載入，才能蓋掉各頁舊樣式。
  */
+
+:root{ --cg-tb-h:46px; }
 
 .cg-topbar{
   --cg-tb-bg:var(--cg-topbar-bg, var(--ink, var(--bg, #0d1a26)));
@@ -20,10 +25,10 @@
   z-index:40;
   display:flex;
   align-items:center;
-  gap:10px 14px;
-  flex-wrap:wrap;
-  padding:10px clamp(14px, 2.4vw, 28px);
-  padding-top:calc(10px + env(safe-area-inset-top));
+  gap:10px;
+  flex-wrap:nowrap;
+  min-height:calc(var(--cg-tb-h) + env(safe-area-inset-top));
+  padding:env(safe-area-inset-top) clamp(12px, 2.4vw, 24px) 0;
   background:var(--cg-tb-bg);
   color:var(--cg-tb-fg);
   border-bottom:1px solid var(--cg-tb-line);
@@ -31,21 +36,24 @@
 /* 既有 fixed header 的頁面（career / income / promotion）維持 fixed，不動 main 的讓位 padding */
 .cg-topbar--fixed{position:fixed;left:0;right:0;top:0;}
 
-.cg-brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto;}
-.cg-crest{width:34px;height:34px;flex:none;border-radius:9px;overflow:hidden;
+.cg-brand{display:flex;align-items:center;gap:9px;min-width:0;margin-right:auto;}
+.cg-crest{width:28px;height:28px;flex:none;border-radius:8px;overflow:hidden;box-sizing:border-box;
   border:1px solid var(--gold-line, rgba(194,151,79,.3));box-shadow:0 2px 8px rgba(0,0,0,.22);}
 .cg-crest img{width:100%;height:100%;object-fit:cover;display:block;}
-.cg-brand-name{font-family:'Cormorant Garamond',serif;letter-spacing:4px;text-transform:uppercase;
-  font-size:12.5px;font-weight:600;color:var(--cg-tb-gold);white-space:nowrap;}
+.cg-brand-name{font-family:'Cormorant Garamond',serif;letter-spacing:3px;text-transform:uppercase;
+  font-size:11.5px;font-weight:600;color:var(--cg-tb-gold);white-space:nowrap;}
 .cg-page-name{font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;letter-spacing:.5px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 
-.cg-topbar-actions{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-left:auto;}
-.cg-who{font-size:13.5px;opacity:.8;white-space:nowrap;}
+.cg-topbar-actions{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;margin-left:auto;min-width:0;}
+/* 桌面：面板只是容器，子項直接成為 .cg-topbar-actions 的 flex item（不佔額外空間） */
+.cg-menu{display:contents;}
+.cg-keep{min-width:0;flex:0 1 auto;}
+.cg-who{font-size:13.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 
 .cg-back,.cg-toplink,.cg-topbtn{
   display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;padding:0 14px;
+  min-height:44px;padding:0 12px;box-sizing:border-box;flex:none;
   font-family:inherit;font-size:13.5px;letter-spacing:.5px;line-height:1.2;
   text-decoration:none;white-space:nowrap;cursor:pointer;
 }
@@ -69,15 +77,71 @@
 }
 .cg-topbtn{appearance:none;-webkit-appearance:none;}
 
+/* ☰：只在手機且項目 ≥ 2 時出現（桌面 display:none；由 JS 在掛載點加 .cg-topbar--menu） */
+.cg-nav-toggle{
+  display:none;
+  appearance:none;-webkit-appearance:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  width:44px;height:44px;flex:none;padding:0;box-sizing:border-box;
+  background:none;color:inherit;cursor:pointer;
+  border:1px solid rgba(255,255,255,.24);
+  border:1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius:10px;
+  transition:border-color .2s ease, background .2s ease;
+}
+.cg-nav-toggle span{display:block;width:18px;height:2px;background:currentColor;border-radius:1px;}
+.cg-nav-toggle:hover,.cg-nav-toggle:focus-visible,.cg-nav-toggle[aria-expanded="true"]{
+  border-color:var(--gold-line, var(--cg-tb-gold));
+  background:var(--gold-dim, rgba(194,151,79,.12));
+}
+
 /* 登入頁卡片下方置中的回主畫面 */
 .cg-back-center{display:flex;justify-content:center;margin-top:18px;}
 
-@media (max-width:900px){
+@media (max-width:899px){
   .cg-brand-name{display:none;}
   .cg-page-name{font-size:14px;}
+
+  /* ── 手機收合模式：JS 於項目 ≥ 2 時在掛載點加 .cg-topbar--menu ── */
+  .cg-topbar--menu .cg-nav-toggle{display:inline-flex;}
+  .cg-topbar--menu .cg-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    right:clamp(12px, 2.4vw, 24px);
+    /* 高於 .cg-topbar 本身與各頁 sticky 內容（topbar 未建 stacking context 時直接生效） */
+    z-index:45;
+    flex-direction:column;align-items:stretch;gap:0;
+    min-width:220px;
+    max-width:min(300px, calc(100vw - 24px));
+    max-height:70vh;overflow:auto;
+    padding:4px;
+    background:var(--cg-tb-bg);
+    color:var(--cg-tb-fg);
+    border:1px solid var(--cg-tb-line);
+    border-top:0;
+    border-radius:0 0 14px 14px;
+    box-shadow:0 18px 38px rgba(0,0,0,.38);
+  }
+  .cg-topbar--menu .cg-menu.open{display:flex;}
+  .cg-topbar--menu .cg-menu > *{
+    display:flex;align-items:center;justify-content:flex-start;text-align:left;
+    width:100%;min-height:46px;padding:0 14px;box-sizing:border-box;flex:none;
+    font-size:15px;letter-spacing:.3px;
+  }
+  .cg-topbar--menu .cg-menu > * + *{border-top:1px solid var(--cg-tb-line);}
+  /* 面板內：回主畫面與連結改成整列可點（拿掉膠囊邊框與底線） */
+  .cg-topbar--menu .cg-menu > .cg-back,
+  .cg-topbar--menu .cg-menu > .cg-toplink,
+  .cg-topbar--menu .cg-menu > .cg-topbtn{
+    border:0;border-radius:0;background:none;opacity:1;color:inherit;
+  }
+  .cg-topbar--menu .cg-menu > .cg-topbtn{font:inherit;font-size:15px;}
+  .cg-topbar--menu .cg-menu > .cg-who{opacity:.62;font-size:13px;cursor:default;}
 }
-@media (min-width:768px){
+@media (min-width:900px){
   .cg-back{font-size:14.5px;padding:0 16px;}
   .cg-toplink,.cg-topbtn{font-size:14.5px;padding:0 10px;}
   .cg-who{font-size:14.5px;}
 }
+

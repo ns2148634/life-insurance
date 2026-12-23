@@ -145,24 +145,15 @@ h1 span{color:var(--gold);}
 }
 </style>
 <link rel="stylesheet" href="./assets/cg-ui.css">
+<script src="./assets/cg-ui.js" defer></script>
 <!-- 全站登入守衛：未登入會自動導向 login.html -->
 <script src="./auth-guard.js"></script>
 </head>
 <body>
-<header class="cg-topbar">
-  <div class="cg-brand">
-    <span class="cg-crest"><img src="./icon-192.png" alt="宸功保險"></span>
-    <span class="cg-brand-name">Chenggong Insurance</span>
-    <span class="cg-page-name">人生圖資料</span>
-  </div>
-  <div class="cg-topbar-actions">
-    <span class="cg-who" id="whoami">載入中…</span>
-    <a class="cg-toplink" href="./insurance-needs.html">開啟人生收支曲線圖</a>
-    <a class="cg-toplink" href="./video-training/profile.html">我的帳號</a>
-    <button type="button" class="cg-topbtn" id="logoutBtn">登出</button>
-    <a class="cg-back" href="./index.html">← 回主畫面</a>
-  </div>
-</header>
+<!-- 共用 topbar：內容由 assets/cg-ui.js 依 data-cg-* 產生（對照表見 DEV.md 四之三） -->
+<header class="cg-topbar" data-cg-topbar data-cg-title="人生圖資料"
+        data-cg-links="開啟人生收支曲線圖|./insurance-needs.html"
+        data-cg-who data-cg-logout data-cg-profile></header>
 <div class="wrap">
   <header class="top">
     <h1>人生<span>圖</span>資料</h1>
@@ -227,8 +218,6 @@ let filteredPlans = [];     // 套用搜尋／期間後要顯示的資料
 let searchTimer = null;
 
 const el = {
-  whoami: document.getElementById('whoami'),
-  logoutBtn: document.getElementById('logoutBtn'),
   q: document.getElementById('planQ'),
   range: document.getElementById('planRange'),
   reload: document.getElementById('planReload'),
@@ -464,11 +453,6 @@ el.list.addEventListener('click', function(ev){
   clearFilters();
   el.q.focus();
 });
-el.logoutBtn.addEventListener('click', async function(){
-  try { if(planClient) await planClient.auth.signOut(); } catch(e){}
-  location.replace('./login.html');
-});
-
 /* ---------- boot ---------- */
 (async function boot(){
   if(!window.authGuard || !window.authGuard.ready){
@@ -482,14 +466,7 @@ el.logoutBtn.addEventListener('click', async function(){
 
   planClient = g.sb;
   planUser = g.user;
-  el.whoami.textContent = planUser.email || '同仁';
-
-  try {
-    const { data: profile } = await planClient.from('profiles')
-      .select('full_name, email, is_admin').eq('id', planUser.id).maybeSingle();
-    const name = (profile && (profile.full_name || profile.email)) || planUser.email || '同仁';
-    el.whoami.textContent = name + (profile && profile.is_admin ? '（管理員）' : '');
-  } catch(e){}
+  // whoami（姓名＋管理員標記）與登出由 assets/cg-ui.js 統一處理
 
   await loadPlans();
 })();

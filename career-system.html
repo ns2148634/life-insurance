@@ -32,8 +32,8 @@ body{
 header{position:fixed; left:0; right:0; top:0; z-index:100; background:var(--ink); color:#fff;
   padding:env(safe-area-inset-top) 0 0; box-shadow:0 2px 12px rgba(0,0,0,.18)}
 .bar{display:flex; align-items:center; gap:10px; padding:12px 20px}
-/* 共用殼層（assets/cg-ui.css）：沿用墨綠頁首，fixed 由 header 負責，故只補配色與安全區 */
-.bar.cg-topbar{--cg-topbar-bg:var(--ink);--cg-topbar-fg:#fff;--cg-topbar-line:rgba(255,255,255,.10);padding-top:10px;}
+/* 共用殼層（assets/cg-ui.css）：沿用墨綠頁首，fixed 由 header 負責，高度與安全區交給 .cg-topbar（46px） */
+.bar.cg-topbar{--cg-topbar-bg:var(--ink);--cg-topbar-fg:#fff;--cg-topbar-line:rgba(255,255,255,.10);}
 .nav-link{color:#cfe3dd; text-decoration:none; font-size:13.5px; white-space:nowrap;
   border:1px solid rgba(255,255,255,.25); border-radius:99px; padding:4px 14px; transition:all .2s}
 .nav-link:hover{background:rgba(255,255,255,.15); color:#fff; border-color:#fff}
@@ -58,7 +58,7 @@ nav button[aria-selected="true"]{color:#fff; font-weight:700; background:rgba(25
 nav button[aria-selected="true"] .dot{opacity:1}
 
 /* ---------- 版面與視覺卡片 ---------- */
-main{max-width:1180px; margin:0 auto; padding:24px 20px 40px}
+main{max-width:1180px; margin:0 auto; padding:66px 20px 40px}   /* 46px fixed 頁首＋20px 間距 */
 .page{display:none}
 .page.on{display:block; animation:fade .25s ease}
 @keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -209,7 +209,7 @@ body.deck-mode{background:#111b1d; overflow-x:hidden}
   .nav-link{font-size:16px;padding:7px 16px;min-height:44px;display:inline-flex;align-items:center;}
   .title{font-size:18px;}
   nav button, nav a.nav-btn{font-size:17.5px;padding:14px 18px;}
-  main{padding:106px 28px 56px;}
+  main{padding:86px 28px 56px;}
   .eyebrow{font-size:14.5px;}
   h2 .en{font-size:14.5px;}
   .lead{font-size:18px;}
@@ -244,6 +244,7 @@ body.deck-mode{background:#111b1d; overflow-x:hidden}
 
 </style>
 <link rel="stylesheet" href="./assets/cg-ui.css">
+<script src="./assets/cg-ui.js" defer></script>
 <!-- 全站登入守衛：未登入會自動導向 login.html -->
 <script src="./auth-guard.js"></script>
 
@@ -261,13 +262,11 @@ body.deck-mode{background:#111b1d; overflow-x:hidden}
 </div>
 
 <header>
-  <div class="bar cg-topbar">
-    <a class="cg-back" href="./index.html">← 回主畫面</a>
-    <a class="cg-toplink" href="./promotion-system.html">透明晉陞說明</a>
-    <a class="cg-toplink" href="./income-system.html">收入與試算</a>
-    <span class="brand">廣宸團隊 · 南山人壽</span>
-    <span class="title"><small>理想的工作</small>職涯願景與事業說明</span>
-    <button id="menu-toggle" class="menu-toggle" aria-label="切換選單">
+  <!-- 共用 topbar：fixed 由外層 header 負責；本頁導覽全在下方 #nav（自己的 ☰），
+       所以 topbar 不放自訂連結（links）、data-cg-home="off"（只剩品牌＋☰，不會出現兩顆漢堡） -->
+  <div class="bar cg-topbar" data-cg-topbar data-cg-title="職涯願景與事業說明"
+       data-cg-home="off">
+    <button id="menu-toggle" class="menu-toggle" aria-label="切換選單" data-cg-keep>
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -279,6 +278,7 @@ body.deck-mode{background:#111b1d; overflow-x:hidden}
     <button role="tab" aria-selected="false" data-p="4"><span class="dot" style="background:#3f7a52"></span>05. 為什麼是廣宸</button>
     <a class="nav-btn" href="./promotion-system.html"><span class="dot" style="background:#b8531a"></span>📄 透明晉陞與委任標準獨立頁</a>
     <a class="nav-btn" href="./income-system.html"><span class="dot" style="background:#a9803f"></span>🧮 協合式收入與試算獨立頁</a>
+    <a class="nav-btn" href="./index.html"><span class="dot" style="background:#6c7570"></span>← 回主畫面</a>
   </nav>
 </header>
 

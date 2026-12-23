@@ -15,18 +15,14 @@
 <title>業務分享專區｜宸功保險</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/cg-ui.css">
+<script src="../assets/cg-ui.js" defer></script>
 </head>
 <body>
+<!-- 共用 topbar：內容由 ../assets/cg-ui.js 產生；登出導向本目錄 login.html -->
+<header class="cg-topbar" data-cg-topbar data-cg-title="業務分享專區"
+        data-cg-who data-cg-logout data-cg-profile="../video-training/profile.html"
+        data-cg-login="login.html"></header>
 <div class="wrap">
-  <header class="top">
-    <h1>業務分享專區</h1>
-    <div class="who">
-      <a class="cg-back" href="../index.html">← 回主畫面</a>
-      <span id="whoami">載入中…</span>
-      <a href="../video-training/profile.html">我的帳號</a>
-      <button class="secondary" id="logoutBtn">登出</button>
-    </div>
-  </header>
 
   <!-- ---- 頁面訊息（表單收合時，分享成功 / 刪除失敗也看得到）---- -->
   <div id="pageMsg" style="display:none;"></div>
@@ -83,6 +79,7 @@
 <script src="config.js"></script>
 <script>
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.__cgSb = sb;   // 共用 topbar（../assets/cg-ui.js）的 whoami / 登出沿用同一個 client
 
 const CATEGORIES = ["醫療健康", "退休理財", "稅務法令", "時事趨勢", "業務心法", "其他"];
 
@@ -178,7 +175,7 @@ async function init() {
   const { data: profile } = await sb.from("profiles")
     .select("full_name, email").eq("id", user.id).maybeSingle();
   myName = (profile && (profile.full_name || profile.email)) || user.email || "同仁";
-  document.getElementById("whoami").textContent = myName;
+  // topbar 的 whoami 由 ../assets/cg-ui.js 統一處理（會自己讀 profiles 顯示姓名）
 
   await loadLinks();
 }
@@ -424,10 +421,7 @@ document.getElementById("cancelEditBtn").addEventListener("click", () => {
 // 「＋ 我要分享」：展開 / 收起表單
 toggleFormBtn.addEventListener("click", () => setComposerOpen(!composerOpen));
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  await sb.auth.signOut();
-  location.href = "login.html";
-});
+// 登出按鈕（#logoutBtn）由 ../assets/cg-ui.js 統一綁定，這裡不再重複處理
 
 init();
 </script>

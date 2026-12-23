@@ -56,6 +56,10 @@ a{color:inherit;}
 header{max-width:1240px;margin:0 auto;padding:32px 32px 26px;border-bottom:1px solid var(--border);}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin-bottom:26px;}
 .topbar .back-link{margin-left:auto;}
+/* 共用 topbar（assets/cg-ui.js 產生內容）：只借用品牌列，維持不 sticky、透明底、無邊框，間距沿用 header 的 padding */
+.topbar.cg-topbar{position:relative;top:auto;z-index:auto;display:flex;align-items:center;justify-content:space-between;
+  gap:10px 12px;flex-wrap:nowrap;margin-bottom:26px;padding:0;background:transparent;border-bottom:0;
+  --cg-topbar-bg:transparent;--cg-topbar-fg:var(--text);--cg-topbar-line:transparent;}
 .crest-row{display:flex;align-items:center;gap:13px;}
 .crest{width:38px;height:38px;flex-shrink:0;border-radius:10px;overflow:hidden;
   border:1px solid var(--gold-line);box-shadow:0 2px 10px rgba(0,0,0,.28);}
@@ -594,6 +598,7 @@ html[data-cg-theme="dark"] .adv-desc{color:rgba(255,255,255,.62);}
 <link rel="stylesheet" href="./assets/cg-tokens.css">
 <link rel="stylesheet" href="./assets/client-theme.css">
 <link rel="stylesheet" href="./assets/cg-ui.css">
+<script src="./assets/cg-ui.js" defer></script>
 <script>
 /* 字級偏好：在 CSS 載入前套用，避免重新整理時閃動 */
 (function(){
@@ -619,13 +624,8 @@ html[data-cg-fs="xl"] .heir-table.is-custom{min-width:800px;}
 </head>
 <body class="estate-app">
 <header>
-  <div class="topbar">
-    <div class="crest-row">
-      <div class="crest"><img src="./icon-192.png" alt="宸功保險"></div>
-      <div class="brand">Chenggong Insurance</div>
-    </div>
-    <a class="back-link cg-back" href="./index.html">← 回主畫面</a>
-  </div>
+  <!-- 共用 topbar：保留 .topbar class（client-theme 在此注入深色切換鈕、setupFontScale 找 .topbar） -->
+  <div class="topbar cg-topbar" data-cg-topbar data-cg-title="資產傳承"></div>
   <p class="kicker">Estate Planning · 客戶顧問</p>
   <h1>資產傳承：<span>二大重點 × 六問</span></h1>
   <p class="sub">先分好，再算稅。依序回答 <b>分配</b>（給誰／給多少／怎麼給）與 <b>稅務</b>（誰繳／繳多少／怎麼繳），最後用保險補上 <b>3,740 萬</b>的傳承額度。五個頁面、六個問題，約 10 分鐘。</p>
@@ -2305,6 +2305,9 @@ function setupFontScale(){
   btn.type = 'button';
   btn.className = 'cg-theme-toggle fs-toggle';
   btn.id = 'fsToggle';
+  /* 共用 topbar 由 assets/cg-ui.js 以 defer 掛載（比本頁 inline script 晚跑），
+     標記 data-cg-keep 才不會在掛載時被清掉，會被搬進右側動作區 */
+  btn.setAttribute('data-cg-keep', '');
 
   var idx = fsIndexOf(saved);
   btn.addEventListener('click', function(){

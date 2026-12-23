@@ -314,7 +314,7 @@ html[data-cg-theme="light"] .savemsg.err{color:#a33a2b;border-color:rgba(163,58,
     radial-gradient(ellipse 860px 470px at -8% 108%, rgba(91,155,209,.07), transparent 55%),
     var(--ink);
 }
-#topbar{display:flex;align-items:center;gap:18px;padding:16px 36px 14px;
+#topbar{display:flex;align-items:center;gap:18px;padding:0 36px;
   /* 共用殼層（assets/cg-ui.css）：沿用本頁底色，不另鋪背景、不 sticky（#canvas 才是滾動區） */
   position:relative;top:auto;z-index:auto;
   --cg-topbar-bg:transparent;--cg-topbar-fg:var(--text);--cg-topbar-line:transparent;}
@@ -323,14 +323,6 @@ html[data-cg-theme="light"] .savemsg.err{color:#a33a2b;border-color:rgba(163,58,
 .tb-name{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:600;letter-spacing:1px;color:#fff;white-space:nowrap;}
 .tb-home{flex:none;font-size:12.5px;letter-spacing:.5px;color:var(--hint);text-decoration:none;border:1px solid var(--border);border-radius:50px;padding:6px 13px;white-space:nowrap;transition:all .25s;}
 .tb-home:hover{color:#fff;border-color:var(--gold-line);background:var(--gold-dim);}
-.tb-steps{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end;}
-.ts{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:50px;color:var(--hint);font-size:12.5px;letter-spacing:.5px;white-space:nowrap;transition:all .25s;border:1px solid transparent;}
-.ts i{font-style:normal;width:21px;height:21px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:11.5px;border:1px solid var(--border);flex-shrink:0;}
-.ts.on{color:#fff;background:rgba(194,151,79,.13);border-color:var(--gold-line);}
-.ts.on i{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#1a1208;border-color:transparent;font-weight:700;}
-.ts.done{color:var(--gold-lt);}
-.ts.done i{border-color:var(--gold-line);background:rgba(194,151,79,.16);}
-.ts.done b::after{content:'✓';margin-left:3px;font-size:11px;}
 
 /* S1 說明框 */
 .caption-box{position:relative;overflow:hidden;border-color:var(--gold-line);margin-bottom:14px;}
@@ -371,7 +363,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield;}
 
 /* 平板橫向 & 寬螢幕 */
 @media (min-width:900px){
-  #topbar{padding:18px 44px 16px;}
+  #topbar{padding:0 44px;}
   #canvas{padding-left:48px;padding-right:48px;}
   .screen{max-width:1000px;}
   .diagram-shell{padding:22px 20px 10px;}
@@ -401,9 +393,9 @@ body.pdfing #canvas{visibility:hidden;}
 body.pdfing #printArea{display:block!important;position:static;left:auto;top:auto;width:100%;background:#fff;}
 /* 手機直向收斂 */
 @media (max-width:760px){
-  #topbar{padding:12px 14px 10px;gap:10px;}
-  .tb-crest{width:28px;height:28px;border-radius:8px;}
-  .tb-name{font-size:13.5px;letter-spacing:.5px;}
+  #topbar{padding:0 14px;gap:10px;}
+  .tb-crest,.cg-crest{width:28px;height:28px;border-radius:8px;}
+  .tb-name,.cg-page-name{font-size:13.5px;letter-spacing:.5px;}
   .tb-home{font-size:11.5px;padding:5px 10px;}
   .ts{padding:6px 8px;}
   .ts b{display:none;}
@@ -426,7 +418,7 @@ body.pdfing #printArea{display:block!important;position:static;left:auto;top:aut
 #canvas{padding:8px clamp(14px,3.2vw,48px) clamp(8px,2vh,18px);min-height:0;}
 
 /* 3. 流體字級與間距 */
-.tb-name{overflow:hidden;text-overflow:ellipsis;min-width:0;}   /* 窄寬度時優雅截斷，不再壓到「回主畫面」 */
+.tb-name,.cg-page-name{overflow:hidden;text-overflow:ellipsis;min-width:0;}   /* 窄寬度時優雅截斷，不再壓到「回主畫面」 */
 .stitle{font-size:clamp(26px,0.55vw + 24.5px,32px);}
 .ssub{font-size:clamp(15.5px,0.45vw + 13.8px,18px);margin-bottom:clamp(18px,2.4vh,26px);}
 .intro-mark{font-size:clamp(12px,0.35vw + 11px,14px);}
@@ -486,8 +478,7 @@ body.pdfing #printArea{display:block!important;position:static;left:auto;top:aut
   .btn-back{padding-left:12px;padding-right:12px;}
 }
 @media (max-height:430px){
-  #topbar{padding:6px 14px;gap:10px;}
-  .tb-steps{display:none;}
+  #topbar{padding:0 14px;gap:10px;}
   #botnav{margin-bottom:calc(6px + env(safe-area-inset-bottom));padding-top:8px;padding-bottom:8px;}
   .btn-next,.btn-back{padding-top:10px;padding-bottom:10px;}
 }
@@ -502,8 +493,8 @@ body.pdfing #printArea{display:block!important;position:static;left:auto;top:aut
 @media (min-width:768px){
   .page-title{font-size:22px;}
   .slbl{font-size:15px;}
-  .tb-name{font-size:19px;}
-  .tb-home{font-size:15px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;}
+  .tb-name,.cg-page-name{font-size:19px;}
+  .tb-home,.cg-back{font-size:15px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;}
   .ts{font-size:14.5px;padding:9px 14px;}
   .ts i{width:24px;height:24px;font-size:13px;}
   .nsbadge{font-size:14.5px;padding:6px 14px;}
@@ -536,6 +527,7 @@ body.pdfing #printArea{display:block!important;position:static;left:auto;top:aut
 <link rel="stylesheet" href="./assets/cg-tokens.css">
 <link rel="stylesheet" href="./assets/client-theme.css">
 <link rel="stylesheet" href="./assets/cg-ui.css">
+<script src="./assets/cg-ui.js" defer></script>
 <!-- 全站登入守衛：未登入會自動導向 login.html -->
 <script src="./auth-guard.js"></script>
 
@@ -543,14 +535,9 @@ body.pdfing #printArea{display:block!important;position:static;left:auto;top:aut
 <body>
 <div id="shell">
 <div id="pbar"><div id="pfill"></div></div>
-<div id="topbar" class="cg-topbar">
-  <div class="tb-brand">
-    <img class="tb-crest" src="./icon-192.png" alt="宸功保險">
-    <span class="tb-name" id="toplogo">宸功保險 · 人生收支曲線圖</span>
-  </div>
-  <a class="tb-home cg-back" href="./index.html">← 回主畫面</a>
-  <div class="tb-steps" id="tbSteps"></div>
-</div>
+<!-- 共用 topbar：品牌與回主畫面由 assets/cg-ui.js 產生
+     （步驟條 1／2／3 已從 topbar 移除；目前頁面由各屏 .stitle、#pbar 進度線與底部按鈕辨識） -->
+<div id="topbar" class="cg-topbar" data-cg-topbar data-cg-title="人生收支曲線圖"></div>
 <div id="canvas">
 
 <!-- ══ S1 人生收支曲線圖 ══ -->
@@ -991,18 +978,6 @@ function getUserVals(s){
   };
 }
 
-var TOP_TABS=['人生收支曲線圖','方法與選擇','總表與保費'];
-function renderTop(){
-  var wrap=document.getElementById('tbSteps');
-  if(!wrap)return;
-  var h='';
-  for(var i=0;i<TOP_TABS.length;i++){
-    var c='ts'+(i<step?' done':(i===step?' on':''));
-    h+='<span class="'+c+'"><i>'+(i+1)+'</i><b>'+TOP_TABS[i]+'</b></span>';
-  }
-  wrap.innerHTML=h;
-}
-
 // ── 導覽 ──
 function go(n){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});
@@ -1010,7 +985,6 @@ function go(n){
   document.getElementById('canvas').scrollTop=0;
   step=n;
   document.getElementById('pfill').style.width=(n===0?0:Math.round(n/(STEPS.length-1)*100))+'%';
-  renderTop();
   document.getElementById('gbtn').classList.toggle('show',n>0);
   if(n===0){renderRiskStage();renderRiskPicks();}
   if(n===1){syncCalc();buildPlan();}
@@ -1684,7 +1658,6 @@ setAppH();
 
 // ── INIT ──
 initRiskPicks();
-renderTop();
 renderRiskStage();
 var savePlanBtn=document.getElementById('savePlanBtn');
 if(savePlanBtn)savePlanBtn.addEventListener('click',saveClientPlan);

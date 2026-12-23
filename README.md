@@ -19,7 +19,7 @@
 - `video-training/` 影片研習系統（Supabase 登入／觀看進度）
 - `sharing/` 業務分享專區（Supabase）
 - `libs/` 前端套件（html2pdf）
-- `assets/cg-ui.css` 全站共用 UI 殼層（`.cg-topbar` 頁首列與 `.cg-back`「← 回主畫面」按鈕；規範見 DEV.md「四之三」）
+- `assets/cg-ui.css` + `assets/cg-ui.js` 全站共用 UI：topbar（品牌列／whoami／登出／`← 回主畫面`）由 `cg-ui.js` 依頁面上的 `data-cg-*` 產生，樣式在 `cg-ui.css`；固定單列 46px、不換行，手機把 2 項以上的動作收進 `☰` 下拉面板（規範見 DEV.md「四之三」）
 - `sw.js`／`manifest.json` 　PWA（Service Worker、加入主畫面）
 
 ## 本機測試

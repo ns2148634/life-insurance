@@ -373,23 +373,14 @@ textarea{resize:vertical;min-height:96px;line-height:1.7;}
 }
 </style>
 <link rel="stylesheet" href="./assets/cg-ui.css">
+<script src="./assets/cg-ui.js" defer></script>
 <script src="./auth-guard.js"></script>
 </head>
 <body>
-<header class="cg-topbar">
-  <div class="cg-brand">
-    <span class="cg-crest"><img src="./icon-192.png" alt="宸功保險"></span>
-    <span class="cg-brand-name">Chenggong Insurance</span>
-    <span class="cg-page-name">宸功人士</span>
-  </div>
-  <div class="cg-topbar-actions">
-    <span class="cg-who" id="whoami">載入中…</span>
-    <a class="cg-toplink" href="./goal-system.html">一定要宸功專區</a>
-    <a class="cg-toplink" href="./video-training/profile.html">我的帳號</a>
-    <button class="cg-topbtn" type="button" id="logoutBtn">登出</button>
-    <a class="cg-back" href="./index.html">← 回主畫面</a>
-  </div>
-</header>
+<!-- 共用 topbar：內容由 assets/cg-ui.js 依 data-cg-* 產生（對照表見 DEV.md 四之三） -->
+<header class="cg-topbar" data-cg-topbar data-cg-title="宸功人士"
+        data-cg-links="一定要宸功專區|./goal-system.html"
+        data-cg-who data-cg-logout data-cg-profile></header>
 <div class="wrap">
   <header class="top">
     <h1>宸功<span>人士</span></h1>
@@ -1154,7 +1145,10 @@ async function loadMe(){
   const prof = profRes.data;
   myName = (prof && prof.full_name) || '';
   isAdmin = !!(prof && prof.is_admin);
-  $('whoami').textContent = myName || (prof && prof.email) || user.email || '同仁';
+  // topbar 的 whoami 由 assets/cg-ui.js 產生，這裡同步姓名與管理員標記
+  if(window.CGTopbar && window.CGTopbar.setUser){
+    window.CGTopbar.setUser(myName || (prof && prof.email) || user.email || '同仁', isAdmin);
+  }
 
   if(mpRes.error){
     $('meAdminHint').style.display = '';
@@ -1425,7 +1419,9 @@ async function saveMe(){
   }
 
   myName = name;
-  $('whoami').textContent = name || user.email || '同仁';
+  if(window.CGTopbar && window.CGTopbar.setUser){
+    window.CGTopbar.setUser(name || user.email || '同仁', isAdmin);
+  }
   $('meSaveStatus').textContent = '上次儲存：' + new Date().toLocaleTimeString('zh-TW',
     { hour: '2-digit', minute: '2-digit' });
   showMsg('已更新我的檔案 ✓', true);
@@ -1743,10 +1739,7 @@ $('cancelMeBtn').addEventListener('click', function(){
   setMeMode(false);
 });
 
-$('logoutBtn').addEventListener('click', async function(){
-  try { if(sb) await sb.auth.signOut(); } catch(e){}
-  location.replace('./login.html');
-});
+// 登出按鈕（#logoutBtn）由 assets/cg-ui.js 統一綁定，這裡不再重複處理
 </script>
 </body>
 </html>
