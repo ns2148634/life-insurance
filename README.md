@@ -19,6 +19,7 @@
 - `video-training/` 影片研習系統（Supabase 登入／觀看進度）
 - `sharing/` 業務分享專區（Supabase）
 - `libs/` 前端套件（html2pdf）
+- `assets/cg-ui.css` 全站共用 UI 殼層（`.cg-topbar` 頁首列與 `.cg-back`「← 回主畫面」按鈕；規範見 DEV.md「四之三」）
 - `sw.js`／`manifest.json` 　PWA（Service Worker、加入主畫面）
 
 ## 本機測試

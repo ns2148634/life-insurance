@@ -38,7 +38,7 @@ body{
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px 72px;}
 
 /* ---------- header ---------- */
-header.top{padding:46px 0 24px;border-bottom:1px solid var(--border);}
+header.top{padding:28px 0 24px;border-bottom:1px solid var(--border);}
 .brand-row{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
 .crest{width:38px;height:38px;flex-shrink:0;border-radius:10px;overflow:hidden;border:1px solid var(--gold-line);box-shadow:0 2px 10px rgba(0,0,0,0.25);}
 .crest img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -350,7 +350,7 @@ textarea{resize:vertical;min-height:96px;line-height:1.7;}
 
 @media (max-width:760px){
   .wrap{padding:0 16px 56px;}
-  header.top{padding:32px 0 20px;}
+  header.top{padding:20px 0 18px;}
   .me-grid{grid-template-columns:1fr;}
   .avatar-box{flex-direction:row;text-align:left;}
   .avatar-box .hint{text-align:left;}
@@ -372,24 +372,28 @@ textarea{resize:vertical;min-height:96px;line-height:1.7;}
   .modal-card .pf-body{padding:18px 0 4px;}
 }
 </style>
+<link rel="stylesheet" href="./assets/cg-ui.css">
 <script src="./auth-guard.js"></script>
 </head>
 <body>
+<header class="cg-topbar">
+  <div class="cg-brand">
+    <span class="cg-crest"><img src="./icon-192.png" alt="宸功保險"></span>
+    <span class="cg-brand-name">Chenggong Insurance</span>
+    <span class="cg-page-name">宸功人士</span>
+  </div>
+  <div class="cg-topbar-actions">
+    <span class="cg-who" id="whoami">載入中…</span>
+    <a class="cg-toplink" href="./goal-system.html">一定要宸功專區</a>
+    <a class="cg-toplink" href="./video-training/profile.html">我的帳號</a>
+    <button class="cg-topbtn" type="button" id="logoutBtn">登出</button>
+    <a class="cg-back" href="./index.html">← 回主畫面</a>
+  </div>
+</header>
 <div class="wrap">
   <header class="top">
-    <div class="brand-row">
-      <div class="crest"><img src="./icon-192.png" alt="宸功保險"></div>
-      <div class="brand">Chenggong Insurance</div>
-    </div>
     <h1>宸功<span>人士</span></h1>
     <p class="lead">以<b>處經理</b>為起點的組織圖，節點顏色代表職級；點任何一位同仁，就會打開他的<b>個人網頁</b>（職級、主管、簡介、社群與年度心願時間軸）。自己的照片、簡介與心願，到「我的檔案」按編輯就能修改。</p>
-    <div class="who">
-      <a href="./index.html">← 回主畫面</a>
-      <span id="whoami">載入中…</span>
-      <a href="./goal-system.html">一定要宸功專區</a>
-      <a href="./video-training/profile.html">我的帳號</a>
-      <button class="ghost" type="button" id="logoutBtn">登出</button>
-    </div>
   </header>
 
   <div id="pageMsg" class="msg" style="display:none;"></div>

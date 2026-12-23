@@ -314,7 +314,10 @@ html[data-cg-theme="light"] .savemsg.err{color:#a33a2b;border-color:rgba(163,58,
     radial-gradient(ellipse 860px 470px at -8% 108%, rgba(91,155,209,.07), transparent 55%),
     var(--ink);
 }
-#topbar{display:flex;align-items:center;gap:18px;padding:16px 36px 14px;}
+#topbar{display:flex;align-items:center;gap:18px;padding:16px 36px 14px;
+  /* 共用殼層（assets/cg-ui.css）：沿用本頁底色，不另鋪背景、不 sticky（#canvas 才是滾動區） */
+  position:relative;top:auto;z-index:auto;
+  --cg-topbar-bg:transparent;--cg-topbar-fg:var(--text);--cg-topbar-line:transparent;}
 .tb-brand{display:flex;align-items:center;gap:12px;min-width:0;}
 .tb-crest{width:36px;height:36px;flex-shrink:0;border-radius:10px;border:1px solid var(--gold-line);box-shadow:0 2px 10px rgba(0,0,0,.3);}
 .tb-name{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:600;letter-spacing:1px;color:#fff;white-space:nowrap;}
@@ -532,6 +535,7 @@ body.pdfing #printArea{display:block!important;position:static;left:auto;top:aut
 <!-- 客戶端顧問模式：tokens 與淺色覆寫必須在頁面 inline style 之後載入 -->
 <link rel="stylesheet" href="./assets/cg-tokens.css">
 <link rel="stylesheet" href="./assets/client-theme.css">
+<link rel="stylesheet" href="./assets/cg-ui.css">
 <!-- 全站登入守衛：未登入會自動導向 login.html -->
 <script src="./auth-guard.js"></script>
 
@@ -539,12 +543,12 @@ body.pdfing #printArea{display:block!important;position:static;left:auto;top:aut
 <body>
 <div id="shell">
 <div id="pbar"><div id="pfill"></div></div>
-<div id="topbar">
+<div id="topbar" class="cg-topbar">
   <div class="tb-brand">
     <img class="tb-crest" src="./icon-192.png" alt="宸功保險">
     <span class="tb-name" id="toplogo">宸功保險 · 人生收支曲線圖</span>
   </div>
-  <a class="tb-home" href="./index.html">← 回主畫面</a>
+  <a class="tb-home cg-back" href="./index.html">← 回主畫面</a>
   <div class="tb-steps" id="tbSteps"></div>
 </div>
 <div id="canvas">

@@ -37,7 +37,7 @@ body{
 .wrap{max-width:1020px;margin:0 auto;padding:0 24px 72px;}
 
 /* ---------- header ---------- */
-header.top{padding:46px 0 26px;border-bottom:1px solid var(--border);}
+header.top{padding:28px 0 26px;border-bottom:1px solid var(--border);}
 .brand-row{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
 .crest{width:38px;height:38px;flex-shrink:0;border-radius:10px;overflow:hidden;border:1px solid var(--gold-line);box-shadow:0 2px 10px rgba(0,0,0,0.25);}
 .crest img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -139,30 +139,34 @@ h1 span{color:var(--gold);}
   .toolbar{grid-template-columns:1fr;}
   .tool-actions{justify-content:flex-end;}
   .wrap{padding:0 18px 56px;}
-  header.top{padding:34px 0 22px;}
+  header.top{padding:20px 0 18px;}
   .panel{padding:20px 18px 22px;}
   .plan-tbl tbody td{white-space:normal;}
 }
 </style>
+<link rel="stylesheet" href="./assets/cg-ui.css">
 <!-- 全站登入守衛：未登入會自動導向 login.html -->
 <script src="./auth-guard.js"></script>
 </head>
 <body>
+<header class="cg-topbar">
+  <div class="cg-brand">
+    <span class="cg-crest"><img src="./icon-192.png" alt="宸功保險"></span>
+    <span class="cg-brand-name">Chenggong Insurance</span>
+    <span class="cg-page-name">人生圖資料</span>
+  </div>
+  <div class="cg-topbar-actions">
+    <span class="cg-who" id="whoami">載入中…</span>
+    <a class="cg-toplink" href="./insurance-needs.html">開啟人生收支曲線圖</a>
+    <a class="cg-toplink" href="./video-training/profile.html">我的帳號</a>
+    <button type="button" class="cg-topbtn" id="logoutBtn">登出</button>
+    <a class="cg-back" href="./index.html">← 回主畫面</a>
+  </div>
+</header>
 <div class="wrap">
   <header class="top">
-    <div class="brand-row">
-      <div class="crest"><img src="./icon-192.png" alt="宸功保險"></div>
-      <div class="brand">Chenggong Insurance</div>
-    </div>
     <h1>人生<span>圖</span>資料</h1>
     <p class="lead">這裡集中保管你在「人生收支曲線圖」儲存的客戶規劃結果：人生圖第 2 頁的風險優先順序、各項保障建議與當時填寫的月收入。可用客戶姓名或保障內容關鍵字搜尋，隨時回看歷次規劃。</p>
-    <div class="who">
-      <a href="./index.html">← 回主畫面</a>
-      <a href="./insurance-needs.html">開啟人生收支曲線圖</a>
-      <span id="whoami">載入中…</span>
-      <a href="./video-training/profile.html">我的帳號</a>
-      <button type="button" class="ghost" id="logoutBtn">登出</button>
-    </div>
   </header>
 
   <section class="panel">

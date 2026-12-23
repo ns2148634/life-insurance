@@ -34,7 +34,7 @@ body{
     var(--ink);
   min-height:100dvh;
 }
-.wrap{max-width:1000px;margin:0 auto;padding:44px 24px 72px;}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 24px 72px;}
 
 /* ---------- header ---------- */
 .top{
@@ -125,14 +125,14 @@ td.dim{color:var(--hint);font-size:12.5px;white-space:nowrap;}
 .center{text-align:center;color:var(--hint);padding:48px 0;font-size:14px;}
 
 @media (max-width:640px){
-  .wrap{padding:30px 16px 56px;}
+  .wrap{padding:20px 16px 56px;}
   .top{align-items:flex-start;flex-direction:column;}
   th,td{padding:11px 10px;}
 }
 
 /* ===== 平板（≥768px，含 iPad 直向）字級與觸控放大 ===== */
 @media (min-width:768px){
-  .wrap{padding:54px 32px 80px;}
+  .wrap{padding:36px 32px 80px;}
   .sub{font-size:16px;}
   .who{font-size:16px;}
   .primary,.ghost{font-size:16px;min-height:48px;padding:12px 22px;}
@@ -157,19 +157,27 @@ td.dim{color:var(--hint);font-size:12.5px;white-space:nowrap;}
 }
 
 </style>
+<link rel="stylesheet" href="./assets/cg-ui.css">
 </head>
 <body>
+<header class="cg-topbar">
+  <div class="cg-brand">
+    <span class="cg-crest"><img src="./icon-192.png" alt="宸功保險"></span>
+    <span class="cg-brand-name">Chenggong Insurance</span>
+    <span class="cg-page-name">帳號管理</span>
+  </div>
+  <div class="cg-topbar-actions">
+    <a class="cg-toplink" href="./members.html">宸功人士</a>
+    <a class="cg-toplink" href="./video-training/profile.html">我的帳號</a>
+    <button class="cg-topbtn" id="logoutBtn">登出</button>
+    <a class="cg-back" href="./index.html">← 回主畫面</a>
+  </div>
+</header>
 <div class="wrap">
   <header class="top">
     <div>
       <h1>帳號<span>管理</span></h1>
       <p class="sub">列出所有已建立的業務同仁帳號，可修正姓名、設定職級與所屬主管，或代為重設密碼。</p>
-    </div>
-    <div class="who">
-      <a href="./index.html">← 回主畫面</a>
-      <a href="./members.html">宸功人士</a>
-      <a href="./video-training/profile.html">我的帳號</a>
-      <button class="ghost sm" id="logoutBtn">登出</button>
     </div>
   </header>
 

@@ -18,7 +18,9 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%;
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
-  .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 60px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 14px 60px;}
+  /* 共用殼層（assets/cg-ui.css）：白底深字，維持本頁淺色配色 */
+  .cg-topbar{--cg-topbar-bg:var(--card);--cg-topbar-fg:var(--ink);--cg-topbar-line:var(--line);}
   header h1{font-size:24px;font-weight:800;letter-spacing:.5px;margin:0;}
   header .sub{color:var(--ink-soft);font-size:12.5px;margin-top:5px;}
 
@@ -113,7 +115,7 @@
 
   /* ===== 平板（≥768px，含 iPad 直向）字級與觸控放大 ===== */
   @media (min-width:768px){
-    .wrap{padding:24px 20px 70px;}
+    .wrap{padding:16px 20px 70px;}
     header h1{font-size:26px;}
     header .sub{font-size:15px;}
     header .home-link{font-size:15px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;}
@@ -149,11 +151,22 @@
   }
 
 </style>
+<link rel="stylesheet" href="./assets/cg-ui.css">
 <!-- 全站登入守衛：未登入會自動導向 login.html -->
 <script src="./auth-guard.js"></script>
 
 </head>
 <body>
+<header class="cg-topbar">
+  <div class="cg-brand">
+    <span class="cg-crest"><img src="./icon-192.png" alt="宸功保險"></span>
+    <span class="cg-brand-name">Chenggong Insurance</span>
+    <span class="cg-page-name">業務組織收入試算</span>
+  </div>
+  <div class="cg-topbar-actions">
+    <a class="cg-back" href="./index.html">← 回主畫面</a>
+  </div>
+</header>
 <div class="wrap">
   <header>
     <div class="hrow">
@@ -161,7 +174,6 @@
         <h1>業務組織收入試算</h1>
         <div class="sub">115 年上半年・各職級各項獎金辦法（單位／業績／特別／升級／輔導／報酬／獎金二）</div>
       </div>
-      <a class="home-link" href="./index.html">← 回主畫面</a>
     </div>
   </header>
 

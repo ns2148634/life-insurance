@@ -1,0 +1,83 @@
+/*!
+ * assets/cg-ui.css — 宸功保險全站共用 UI 殼層（topbar / 回主畫面）
+ * ---------------------------------------------------------------------------
+ * 設計原則
+ *   1. 只提供「殼層」樣式，全部 cg- 前綴，不覆蓋各頁既有 .top / .bar / .who / .topbar。
+ *   2. 配色沿用各頁 :root：--cg-topbar-bg / --cg-topbar-fg / --cg-topbar-line 可單頁覆寫。
+ *      預設吃各頁 --ink / --text；淺色頁（manager-income）自行覆寫成白底深字。
+ *   3. 全站「回主畫面」統一文案「← 回主畫面」、統一使用 .cg-back（44px 觸控高度）。
+ *   4. 必須在頁面 inline <style> 之後載入，才能蓋掉各頁舊樣式。
+ */
+
+.cg-topbar{
+  --cg-tb-bg:var(--cg-topbar-bg, var(--ink, var(--bg, #0d1a26)));
+  --cg-tb-fg:var(--cg-topbar-fg, var(--text, #fff));
+  --cg-tb-gold:var(--gold, var(--accent, #c2974f));
+  --cg-tb-line:var(--cg-topbar-line, rgba(255,255,255,.08));
+  position:sticky;
+  top:0;
+  /* 低於 members.html 的 .modal（z-index:60），避免 topbar 蓋住彈窗 */
+  z-index:40;
+  display:flex;
+  align-items:center;
+  gap:10px 14px;
+  flex-wrap:wrap;
+  padding:10px clamp(14px, 2.4vw, 28px);
+  padding-top:calc(10px + env(safe-area-inset-top));
+  background:var(--cg-tb-bg);
+  color:var(--cg-tb-fg);
+  border-bottom:1px solid var(--cg-tb-line);
+}
+/* 既有 fixed header 的頁面（career / income / promotion）維持 fixed，不動 main 的讓位 padding */
+.cg-topbar--fixed{position:fixed;left:0;right:0;top:0;}
+
+.cg-brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto;}
+.cg-crest{width:34px;height:34px;flex:none;border-radius:9px;overflow:hidden;
+  border:1px solid var(--gold-line, rgba(194,151,79,.3));box-shadow:0 2px 8px rgba(0,0,0,.22);}
+.cg-crest img{width:100%;height:100%;object-fit:cover;display:block;}
+.cg-brand-name{font-family:'Cormorant Garamond',serif;letter-spacing:4px;text-transform:uppercase;
+  font-size:12.5px;font-weight:600;color:var(--cg-tb-gold);white-space:nowrap;}
+.cg-page-name{font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;letter-spacing:.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+
+.cg-topbar-actions{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-left:auto;}
+.cg-who{font-size:13.5px;opacity:.8;white-space:nowrap;}
+
+.cg-back,.cg-toplink,.cg-topbtn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 14px;
+  font-family:inherit;font-size:13.5px;letter-spacing:.5px;line-height:1.2;
+  text-decoration:none;white-space:nowrap;cursor:pointer;
+}
+.cg-back{
+  border-radius:999px;
+  /* 舊瀏覽器 fallback：先給半透明白；支援 color-mix 的瀏覽器改成跟著文字色走（淺色頁自動變淡灰） */
+  border:1px solid rgba(255,255,255,.24);
+  border:1px solid color-mix(in srgb, currentColor 30%, transparent);
+  transition:border-color .2s ease, background .2s ease, color .2s ease;
+}
+.cg-back:hover,.cg-back:focus-visible{
+  border-color:var(--gold-line, var(--cg-tb-gold));
+  background:var(--gold-dim, rgba(194,151,79,.12));
+}
+.cg-toplink,.cg-topbtn{
+  background:none;border:0;border-bottom:1px solid transparent;
+  color:inherit;opacity:.82;padding:0 8px;
+}
+.cg-toplink:hover,.cg-topbtn:hover,.cg-toplink:focus-visible,.cg-topbtn:focus-visible{
+  opacity:1;border-bottom-color:var(--cg-tb-gold);
+}
+.cg-topbtn{appearance:none;-webkit-appearance:none;}
+
+/* 登入頁卡片下方置中的回主畫面 */
+.cg-back-center{display:flex;justify-content:center;margin-top:18px;}
+
+@media (max-width:900px){
+  .cg-brand-name{display:none;}
+  .cg-page-name{font-size:14px;}
+}
+@media (min-width:768px){
+  .cg-back{font-size:14.5px;padding:0 16px;}
+  .cg-toplink,.cg-topbtn{font-size:14.5px;padding:0 10px;}
+  .cg-who{font-size:14.5px;}
+}

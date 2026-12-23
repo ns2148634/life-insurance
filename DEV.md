@@ -167,6 +167,42 @@ const { sb, session, user } = await window.authGuard.ready;
 
 ---
 
+## 四之三、全站 UI 殼層規範（`assets/cg-ui.css`）
+
+**2026-12 新增**：全站 topbar（頁首列）與「回主畫面」按鈕統一由 `assets/cg-ui.css` 提供，
+**所有類名都有 `cg-` 前綴**，不覆蓋各頁既有的 `.top` / `.bar` / `.who` / `.topbar`。
+載入位置一律在該頁 inline `<style>` **之後**（否則會被頁面舊樣式蓋掉）。
+
+| 類名 | 用途 |
+| --- | --- |
+| `.cg-topbar` | 頁首殼層：flex + wrap、sticky、`z-index:40`（刻意低於 `members.html` 的 `.modal` z-index:60）、safe-area padding；配色吃 `--cg-topbar-bg` / `--cg-topbar-fg` / `--cg-topbar-line`，未設定時預設 `--ink` / `--text` |
+| `.cg-topbar--fixed` | 需要 fixed 的頁面用（保留原本 `body.deck-mode .page{padding:100px}` 等讓位空間） |
+| `.cg-brand` / `.cg-crest` / `.cg-brand-name` / `.cg-page-name` | 左側品牌區：徽章＋`Chenggong Insurance`（≤900px 自動隱藏）＋頁名 |
+| `.cg-topbar-actions` / `.cg-who` | 右側動作區（`#whoami` 用 `.cg-who`） |
+| `.cg-back` | **全站唯一的「回主畫面」樣式**：文案固定 `← 回主畫面`、連到 `index.html`、`min-height:44px` 圓角外框；邊框用 `color-mix(currentColor 30%)` 自動跟各頁文字色走（不支援 `color-mix()` 的舊 iPadOS 退回半透明白） |
+| `.cg-toplink` / `.cg-topbtn` | topbar 內的次要連結／按鈕（透明底、底線 hover） |
+
+**各頁配色怎麼保留**：只在單頁 inline `<style>` 覆寫自訂屬性，例如：
+
+- `manager-income.html`：`.cg-topbar{--cg-topbar-bg:var(--card);--cg-topbar-fg:var(--ink);--cg-topbar-line:var(--line);}`（白底深字）。
+- `career-system.html` / `income-system.html` / `promotion-system.html`：`.bar.cg-topbar{--cg-topbar-fg:#fff;...;padding-top:10px;}`（墨綠，fixed 由既有 `header` 負責）。
+- `insurance-needs.html`：`#topbar` 保留 ID 規則並設 `--cg-topbar-bg:transparent`／`position:relative`（`#canvas` 才是滾動區）。
+- `estate-planning.html`：沿用舊 `.topbar`，只把回主畫面換成 `.cg-back`。
+
+**例外（刻意不套 `.cg-topbar`）**：
+
+- `index.html`：本身就是主畫面，頁首是既有的「帳號膠囊」。
+- `login.html`：登入入口頁。
+- `90day.html`：側欄 `.back-home` 與手機右上 `.home-fab` 文案本來就是 `← 回主畫面`；`body:has(.sidebar.open) .home-fab{display:none}` 依賴原 class，故不動。
+- `insurance-needs.html`：**必須保留 `id="topbar"`**（`body.pdfing #topbar{display:none}` 與 `assets/client-theme.js` 的 `getElementById('topbar')||querySelector('.topbar')` 都靠它）。
+- `estate-planning.html`：**必須保留 `.topbar` class**（`assets/client-theme.js` 把深色／大字切換鈕注入此處）。
+
+**新增頁面時**：`<head>` 的 inline `<style>` 之後加 `<link rel="stylesheet" href="./assets/cg-ui.css">`（子站用 `../assets/cg-ui.css`）；
+topbar 用 `.cg-topbar`，回主畫面一律 `<a class="cg-back" href="./index.html">← 回主畫面</a>`；
+有新增資源要同步加進 `sw.js` 的 `ASSETS`，並把 `CACHE` 升版（`guardian-vNN`），否則已安裝 PWA 的裝置拿不到新樣式。
+
+---
+
 ## 五、看不到最新修改？清掉 Service Worker 快取
 
 `sw.js` 已改成「**偵測到 localhost 就自動卸載、完全不快取**」，正常情況不會再發生。

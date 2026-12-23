@@ -31,6 +31,8 @@ body{
 header{position:fixed; left:0; right:0; top:0; z-index:100; background:var(--ink); color:#fff;
   padding:env(safe-area-inset-top) 0 0; box-shadow:0 2px 12px rgba(0,0,0,.18)}
 .bar{display:flex; align-items:center; gap:10px; padding:12px 20px}
+/* 共用殼層（assets/cg-ui.css）：沿用墨綠頁首，fixed 由 header 負責，故只補配色與安全區 */
+.bar.cg-topbar{--cg-topbar-bg:var(--ink);--cg-topbar-fg:#fff;--cg-topbar-line:rgba(255,255,255,.10);padding-top:10px;}
 .nav-link{color:#cfe3dd; text-decoration:none; font-size:13.5px; white-space:nowrap;
   border:1px solid rgba(255,255,255,.25); border-radius:99px; padding:4px 14px; transition:all .2s}
 .nav-link:hover{background:rgba(255,255,255,.15); color:#fff; border-color:#fff}
@@ -152,6 +154,7 @@ td.num{font-variant-numeric:tabular-nums}
 }
 
 </style>
+<link rel="stylesheet" href="./assets/cg-ui.css">
 <!-- 全站登入守衛：未登入會自動導向 login.html -->
 <script src="./auth-guard.js"></script>
 
@@ -159,11 +162,11 @@ td.num{font-variant-numeric:tabular-nums}
 <body>
 
 <header>
-  <div class="bar">
-    <a class="nav-link" href="./promotion-system.html">透明晉陞說明 →</a>
-    <a class="nav-link" href="./manager-income.html">組織收入試算 →</a>
-    <a class="nav-link" href="./index.html">← 工具總覽</a>
+  <div class="bar cg-topbar">
+    <a class="cg-toplink" href="./promotion-system.html">透明晉陞說明 →</a>
+    <a class="cg-toplink" href="./manager-income.html">組織收入試算 →</a>
     <span class="brand">廣宸團隊 · 南山人壽</span>
+    <a class="cg-back" href="./index.html">← 回主畫面</a>
   </div>
 </header>
 
