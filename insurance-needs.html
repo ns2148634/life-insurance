@@ -254,23 +254,28 @@ html[data-cg-theme="light"] .savemsg.err{color:#a33a2b;border-color:rgba(163,58,
 .pp-ps-l{font-size:8.5px;color:#888;}
 .pp-ps-v{font-size:15px;font-weight:700;color:#8a6a30;}
 .pp-ps-u{font-size:8px;color:#aaa;}
-.pp-pt{width:100%;border-collapse:collapse;font-size:9.5px;}
-.pp-pt thead tr{background:#0d1a26;}
-.pp-pt th{padding:4px 6px;text-align:left;color:#fff;font-weight:600;font-size:9px;}
-.pp-pt td{padding:4px 6px;border-bottom:1px solid #eee;}
+.pp-pt{width:100%;font-size:9.5px;}
+.pp-pt-head,.pp-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,2fr) auto;gap:6px;align-items:start;}
+.pp-pt-head{background:#0d1a26;border-radius:3px 3px 0 0;}
+.pp-pt-head>div{padding:4px 6px;text-align:left;color:#fff;font-weight:600;font-size:9px;}
+.pp-pt-head>div:last-child{text-align:right;}
+.pp-row{padding:4px 6px;border-bottom:1px solid #eee;break-inside:avoid;page-break-inside:avoid;}
+.pp-row>div{min-width:0;}
 .pp-prname{font-weight:600;color:#0d1a26;}
 .pp-pramt{font-weight:700;color:#8a6a30;text-align:right;white-space:nowrap;}
 .pp-sec{margin-bottom:8px;break-inside:avoid;}
 .pp-sec-hd{display:flex;align-items:center;gap:6px;background:#0d1a26;color:#fff;padding:4px 9px;border-radius:4px 4px 0 0;}
 .pp-badge{font-size:8.5px;padding:1px 6px;border:1px solid #c2974f;border-radius:8px;color:#c2974f;}
 .pp-sec-name{font-size:10.5px;font-weight:700;}
-.pp-tbl{width:100%;border-collapse:collapse;font-size:9.5px;}
-.pp-tbl thead tr{background:#f0e8d0;}
-.pp-tbl th{padding:3px 6px;text-align:left;color:#5a4010;font-weight:700;border-bottom:1px solid #d4c080;font-size:8.5px;}
-.pp-tbl td{padding:3px 6px;border-bottom:1px solid #eee;}
-.pp-rn{font-weight:700;color:#0d1a26;width:32%;}
-.pp-rneed{color:#c8410b;font-weight:600;width:34%;}
-.pp-rplan{color:#0a4a2a;font-weight:600;width:34%;}
+.pp-tbl{width:100%;font-size:9.5px;}
+.pp-tbl-head,.pp-rrow{display:grid;grid-template-columns:32% 34% 34%;align-items:start;}
+.pp-tbl-head{background:#f0e8d0;border-bottom:1px solid #d4c080;}
+.pp-tbl-head>div{padding:3px 6px;text-align:left;color:#5a4010;font-weight:700;font-size:8.5px;}
+.pp-rrow{border-bottom:1px solid #eee;break-inside:avoid;page-break-inside:avoid;}
+.pp-rrow>div{padding:3px 6px;min-width:0;}
+.pp-rn{font-weight:700;color:#0d1a26;}
+.pp-rneed{color:#c8410b;font-weight:600;}
+.pp-rplan{color:#0a4a2a;font-weight:600;}
 .pp-footer{margin-top:10px;padding-top:6px;border-top:1px solid #ddd;display:flex;justify-content:space-between;font-size:8.5px;color:#999;}
 
 /* ═══════════════════════════════
@@ -381,6 +386,14 @@ body.pdfing #botnav,body.pdfing #pbar,body.pdfing #topbar{display:none!important
 /* 注意：#printArea 必須留在文檔流（position:static），
    因為 html2pdf 會複製一份 #printArea 放進自己的 container 再截圖，
    若用 absolute 會讓該 container 高度變 0 → 產生空白 PDF。 */
+/* 匯出 PDF 期間解除 html/body/#shell/#canvas 的固定高度與 overflow 裁切，
+   否則 html2canvas 截圖時會依視窗高度把報表下方內容裁掉 */
+html.pdfing,html.pdfing body{
+  position:static!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+  width:auto!important;height:auto!important;overflow:visible!important;
+}
+html.pdfing #shell{height:auto!important;min-height:0!important;transform:none!important;overflow:visible!important;}
+html.pdfing #canvas{flex:none!important;height:auto!important;overflow:visible!important;padding:0!important;}
 body.pdfing #canvas{visibility:hidden;}
 body.pdfing #printArea{display:block!important;position:static;left:auto;top:auto;width:100%;background:#fff;}
 /* 手機直向收斂 */
@@ -752,9 +765,9 @@ body.pdfing #printArea{display:block!important;position:static;left:auto;top:aut
         <div class="psel-lbl">重大疾病 / 癌症 商品選擇</div>
         <div class="psel-opts">
           <label><input type="radio" name="critProd" value="TSDD" checked onchange="onProdChange()"><span>10TSDD（預設）</span></label>
-          <label><input type="radio" name="critProd" value="TDD" onchange="onProdChange()"><span>10TDD（保額＝需求額度）</span></label>
+          <label><input type="radio" name="critProd" value="TDD" onchange="onProdChange()"><span>10TDD（給付＝保額×1.6）</span></label>
         </div>
-        <div class="psel-note">10TSDD：以投保保額計收保費，給付金額＝投保保額 ×4（等於需求額度）。10TDD：保額直接等於需求額度，依 10TDD 年繳費率表（每 10 萬元保險金額）計收。切換後請再按「計算年繳保費」。</div>
+        <div class="psel-note">10TSDD：以投保保額計收保費，給付金額＝投保保額 ×4（等於需求額度）。10TDD：給付金額＝投保保額 ×1.6（160%），保額＝需求額度÷1.6，依 10TDD 年繳費率表（每 10 萬元保險金額）計收。切換後請再按「計算年繳保費」。</div>
       </div>
       <table class="ntbl" id="ntbl"></table>
       <button class="calcbtn" id="calcbtn" onclick="calcPremium()">計算年繳保費 →</button>
@@ -816,6 +829,8 @@ body.pdfing #printArea{display:block!important;position:static;left:auto;top:aut
 var TLTC={15:[50,40],16:[51,41],17:[52,42],18:[53,43],19:[54,44],20:[55,45],21:[57,46],22:[58,46],23:[60,47],24:[61,47],25:[63,48],26:[64,48],27:[66,49],28:[67,49],29:[69,50],30:[70,50],31:[73,52],32:[76,53],33:[79,55],34:[82,56],35:[85,58],36:[88,59],37:[91,61],38:[94,62],39:[97,64],40:[100,65],41:[112,73],42:[119,81],43:[126,86],44:[136,89],45:[148,94],46:[164,102],47:[182,113],48:[196,126],49:[208,137],50:[220,145],51:[250,181],52:[280,210],53:[310,242],54:[340,277],55:[370,319],56:[400,358],57:[430,394],58:[460,429],59:[490,465],60:[520,500]};
 var TSDD={20:[370,400],21:[419,444],22:[468,488],23:[517,532],24:[566,576],25:[615,620],26:[664,664],27:[713,708],28:[762,752],29:[811,796],30:[860,840],31:[974,931],32:[1088,1022],33:[1202,1113],34:[1316,1204],35:[1430,1295],36:[1544,1386],37:[1658,1477],38:[1772,1568],39:[1886,1659],40:[2000,1750],41:[2190,1880],42:[2380,2010],43:[2570,2140],44:[2760,2270],45:[2950,2400],46:[3140,2530],47:[3330,2660],48:[3520,2790],49:[3710,2920],50:[3900,3050],51:[4337,3354],52:[4774,3658],53:[5211,3962],54:[5648,4266],55:[6085,4570],56:[6522,4874],57:[6959,5178],58:[7396,5482],59:[7833,5786],60:[8270,6090],61:[8807,6480],62:[9344,6870],63:[9881,7260],64:[10418,7650],65:[10955,8040],66:[11492,8430],67:[12029,8820],68:[12566,9210],69:[13103,9600],70:[13640,9990]};
 // 10TDD 重大疾病定期險｜年繳費率表（每 10 萬元保險金額，單位：新台幣元）可投保年齡 20–70 歲
+// 給付倍率：給付金額＝投保保額 ×1.6（160%），故依需求額度換算保額＝需求額度 ÷1.6
+var TDD_PAYOUT=1.6;
 var TDD={20:[84,92],21:[91,105],22:[100,115],23:[110,118],24:[123,161],25:[139,180],26:[158,210],27:[181,240],28:[208,271],29:[241,306],30:[278,342],31:[323,379],32:[373,420],33:[429,461],34:[488,507],35:[552,554],36:[619,606],37:[692,662],38:[771,719],39:[852,776],40:[940,830],41:[1031,879],42:[1131,927],43:[1237,974],44:[1352,1024],45:[1475,1077],46:[1609,1134],47:[1757,1193],48:[1919,1258],49:[2106,1331],50:[2335,1415],51:[2576,1500],52:[2869,1601],53:[3195,1712],54:[3481,1832],55:[3768,1961],56:[4054,2104],57:[4341,2264],58:[4627,2447],59:[4914,2605],60:[5200,2940],61:[5640,3226],62:[6080,3512],63:[6520,3798],64:[6960,4084],65:[7400,4370],66:[7840,4656],67:[8280,4942],68:[8720,5228],69:[9160,5514],70:[9600,5800]};
 var HIR={0:[176,154],1:[176,154],2:[176,154],3:[176,154],4:[176,154],5:[122,108],6:[113,99],7:[104,88],8:[92,78],9:[84,69],10:[75,58],11:[72,56],12:[72,55],13:[67,54],14:[65,52],15:[63,49],16:[66,52],17:[66,53],18:[71,54],19:[73,56],20:[75,59],21:[79,63],22:[82,67],23:[85,72],24:[87,78],25:[92,83],26:[93,93],27:[97,101],28:[100,114],29:[104,122],30:[107,133],31:[112,134],32:[116,136],33:[122,138],34:[127,137],35:[131,139],36:[138,142],37:[144,143],38:[152,144],39:[157,145],40:[164,148],41:[176,150],42:[186,151],43:[199,156],44:[209,157],45:[221,160],46:[225,166],47:[227,172],48:[231,177],49:[234,182],50:[238,189],51:[252,193],52:[268,200],53:[283,207],54:[297,211],55:[312,218],56:[328,227],57:[344,236],58:[361,244],59:[376,253],60:[394,262],61:[414,284],62:[436,305],63:[458,328],64:[480,349],65:[500,370],66:[537,397],67:[573,422],68:[609,449],69:[644,476],70:[681,501],71:[716,537],72:[749,573],73:[785,610],74:[818,645],75:[853,682]};
 var HSA=[{max:25,m:3750,f:3750},{max:30,m:3750,f:5600},{max:35,m:3750,f:7200},{max:40,m:4910,f:7250},{max:45,m:7170,f:7400},{max:50,m:9300,f:8500},{max:55,m:11900,f:9800},{max:60,m:15300,f:12000},{max:65,m:21500,f:16400}];
@@ -1308,7 +1323,7 @@ function pamrPlan(v){
 // ── 共用：需求列（S4「保障需求總覽」與 PDF 報告共用同一份，確保與前一頁一致） ──
 // 使用者把某項金額清空（＝不需要）時，該列不輸出；總表與保費一起同步
 function buildNeedRows(s,uv,critProd){
-  var critPlan=(critProd==='TDD')?uv.critical:Math.round(uv.critical/4*10)/10;
+  var critPlan=(critProd==='TDD')?Math.round(uv.critical/TDD_PAYOUT*10)/10:Math.round(uv.critical/4*10)/10;
   function m(v,u){return needText(v,u);}
   var rows=[];
   function addRow(cat,name,need,plan,prod){rows.push({cat:cat,name:name,need:need,plan:plan,prod:prod});}
@@ -1376,7 +1391,8 @@ function buildPremiumItems(s,uv,critProd){
   if(cn>0){
     if(critProd==='TDD'){
       var tddR=TDD[Math.min(age,70)];
-      if(tddR)add('10TDD 重大疾病定期險','保額'+cn+'萬，'+ageLbl,tddR[gi]*(cn/10));
+      var td=Math.round(cn/TDD_PAYOUT*10)/10;
+      if(tddR)add('10TDD 重大疾病定期險','投保'+td+'萬、給付'+cn+'萬，'+ageLbl,tddR[gi]*(td/10));
     }else{
       var tsddR=TSDD[Math.min(age,70)];
       if(tsddR){var tc=Math.round(cn/4*10)/10;add('10TSDD 重大疾病定期險','投保'+tc+'萬、給付'+cn+'萬，'+ageLbl,tsddR[gi]*(tc/10));}
@@ -1438,8 +1454,8 @@ function exportPDF(){
   }
 
   var premRowsHTML='';
-  premItems.forEach(function(it){premRowsHTML+='<tr><td class="pp-prname">'+it.name+'</td><td>'+it.detail+'</td><td class="pp-pramt">'+fmtN(it.prem)+' 元</td></tr>';});
-  if(!premRowsHTML)premRowsHTML='<tr><td colspan="3" style="text-align:center;color:#999;">目前沒有選擇任何保障項目</td></tr>';
+  premItems.forEach(function(it){premRowsHTML+='<div class="pp-row"><div class="pp-prname">'+it.name+'</div><div>'+it.detail+'</div><div class="pp-pramt">'+fmtN(it.prem)+' 元</div></div>';});
+  if(!premRowsHTML)premRowsHTML='<div class="pp-row"><div style="grid-column:1 / -1;text-align:center;color:#999;">目前沒有選擇任何保障項目</div></div>';
 
   var needRows=buildNeedRows(s,uv,critProd);
   var grouped={};rankOrder.forEach(function(r,i){grouped[r]={idx:i,rows:[]};});
@@ -1448,8 +1464,8 @@ function exportPDF(){
   rankOrder.forEach(function(cat){
     var grp=grouped[cat];var rowsHTML='';
     if(!grp||!grp.rows.length)return;   // 該分類全部清空（＝不需要）就不輸出區塊
-    grp.rows.forEach(function(r){rowsHTML+='<tr><td class="pp-rn">'+r.name+'</td><td class="pp-rneed">'+r.need+'</td><td class="pp-rplan">'+r.plan+'</td></tr>';});
-    sectHTML+='<div class="pp-sec"><div class="pp-sec-hd"><span class="pp-badge">第'+(grp.idx+1)+'優先</span><span class="pp-sec-name">'+catIco[cat]+' '+catName[cat]+'</span></div><table class="pp-tbl"><thead><tr><th>保障項目</th><th>需求金額</th><th>建議保額</th></tr></thead><tbody>'+rowsHTML+'</tbody></table></div>';
+    grp.rows.forEach(function(r){rowsHTML+='<div class="pp-rrow"><div class="pp-rn">'+r.name+'</div><div class="pp-rneed">'+r.need+'</div><div class="pp-rplan">'+r.plan+'</div></div>';});
+    sectHTML+='<div class="pp-sec"><div class="pp-sec-hd"><span class="pp-badge">第'+(grp.idx+1)+'優先</span><span class="pp-sec-name">'+catIco[cat]+' '+catName[cat]+'</span></div><div class="pp-tbl"><div class="pp-tbl-head"><div>保障項目</div><div>需求金額</div><div>建議保額</div></div>'+rowsHTML+'</div></div>';
   });
   if(!sectHTML)sectHTML='<div class="pp-sec"><div style="font-size:11px;color:#999;">目前沒有需要的保障項目（可回「方法與選擇」填寫金額）。</div></div>';
 
@@ -1457,7 +1473,7 @@ function exportPDF(){
   var today=new Date();
   var ds=today.getFullYear()+'/'+(today.getMonth()+1)+'/'+today.getDate();
 
-  var premSec=(s.age&&s.age>=15)?('<div class="pp-prem"><h2>保費試算</h2><div class="pp-ps-grid"><div class="pp-ps-box"><div class="pp-ps-l">年繳保費</div><div class="pp-ps-v">'+fmtN(premTotal)+'</div><div class="pp-ps-u">元/年</div></div><div class="pp-ps-box"><div class="pp-ps-l">月均保費</div><div class="pp-ps-v">'+fmtN(Math.round(premTotal/12))+'</div><div class="pp-ps-u">元/月</div></div><div class="pp-ps-box"><div class="pp-ps-l">每日保費</div><div class="pp-ps-v">'+fmtN(Math.round(premTotal/365))+'</div><div class="pp-ps-u">元/日</div></div></div><table class="pp-pt"><thead><tr><th>商品</th><th>說明</th><th>年繳</th></tr></thead><tbody>'+premRowsHTML+'</tbody></table></div>'):'<div class="pp-prem"><h2>保費試算</h2><div style="font-size:11px;color:#999;">尚未計算保費，請先在上方填入出生年月日並點擊「計算年繳保費」。</div></div>';
+  var premSec=(s.age&&s.age>=15)?('<div class="pp-prem"><h2>保費試算</h2><div class="pp-ps-grid"><div class="pp-ps-box"><div class="pp-ps-l">年繳保費</div><div class="pp-ps-v">'+fmtN(premTotal)+'</div><div class="pp-ps-u">元/年</div></div><div class="pp-ps-box"><div class="pp-ps-l">月均保費</div><div class="pp-ps-v">'+fmtN(Math.round(premTotal/12))+'</div><div class="pp-ps-u">元/月</div></div><div class="pp-ps-box"><div class="pp-ps-l">每日保費</div><div class="pp-ps-v">'+fmtN(Math.round(premTotal/365))+'</div><div class="pp-ps-u">元/日</div></div></div><div class="pp-pt"><div class="pp-pt-head"><div>商品</div><div>說明</div><div>年繳</div></div>'+premRowsHTML+'</div></div>'):'<div class="pp-prem"><h2>保費試算</h2><div style="font-size:11px;color:#999;">尚未計算保費，請先在上方填入出生年月日並點擊「計算年繳保費」。</div></div>';
 
   var html='<div class="pp-wrap">'
     +'<div class="pp-hd"><div><div class="pp-brand">Guardian · 宸功保險</div><div class="pp-title">保障規劃報告</div></div>'
@@ -1473,24 +1489,32 @@ function exportPDF(){
     +'<div class="pp-footer"><span>本報告為保障需求分析，實際保費依投保時年齡健康狀況及費率為準。</span><span>宸功保險 '+ds+'</span></div>'
     +'</div>';
 
-  document.getElementById('printArea').innerHTML=html;
+  var pa=document.getElementById('printArea');
+  pa.innerHTML=html;
   var btnPdf=document.getElementById('pdfbtn');
   var btnTxt='📄 匯出保障規劃報告（PDF）';
-  function pdfDone(){document.body.classList.remove('pdfing');if(btnPdf){btnPdf.disabled=false;btnPdf.textContent=btnTxt;}}
+  function pdfDone(){
+    document.body.classList.remove('pdfing');
+    document.documentElement.classList.remove('pdfing');
+    if(btnPdf){btnPdf.disabled=false;btnPdf.textContent=btnTxt;}
+  }
   if(typeof window.html2pdf!=='function'){window.print();return;}
   var t2=new Date(),p2=function(x){return x<10?'0'+x:''+x;};
   var fname='保障規劃報告'+(s.name?'_'+s.name:'')+'_'+t2.getFullYear()+p2(t2.getMonth()+1)+p2(t2.getDate())+'.pdf';
   if(btnPdf){btnPdf.disabled=true;btnPdf.textContent='⏳ 產生 PDF 中…';}
   document.body.classList.add('pdfing');
+  document.documentElement.classList.add('pdfing');
   window.scrollTo(0,0);
+  // 版面重排後量測報表實際高度，設定截圖視窗高度，避免報表下方內容被視窗高度裁切
+  var reportH=Math.max(pa.scrollHeight,pa.offsetHeight,1200);
   html2pdf().set({
     margin:[9,9,11,9],
     filename:fname,
     image:{type:'jpeg',quality:0.97},
-    html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:1123},
+    html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:1123,windowHeight:Math.max(1600,Math.ceil(reportH*1.6)+200),scrollX:0,scrollY:0},
     jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},
-    pagebreak:{mode:['legacy']}
-  }).from(document.getElementById('printArea')).save()
+    pagebreak:{mode:['css','legacy'],avoid:['.pp-hd','.pp-principle','.pp-ps-grid','.pp-sec','.pp-row','.pp-rrow','.pp-prem h2','.pp-needs h2','.pp-footer']}
+  }).from(pa).save()
     .then(function(){pdfDone();})
     .catch(function(){pdfDone();alert('PDF 產生失敗，已改用列印功能。');window.print();});
 }
